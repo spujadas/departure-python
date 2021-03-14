@@ -75,6 +75,9 @@ class BoardText:
         output_pixels = []
         x_size = 0
         for i, text_part in enumerate(text_row):
+            if len(text_part) == 0:  # continue if this tab was ignored
+                continue
+
             tab_pos, tab_type = self.tabs[i]
             text, colour = text_part[:2]
             if len(text_part) == 3:
