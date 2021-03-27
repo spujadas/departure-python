@@ -16,13 +16,13 @@ class ViewModelNationalRail(view_model.ViewModel):
 
 
 class ViewModelContentsNationalRail(view_model.ViewModelContents):
-    def pixels_header(self, station_name):
+    def pixels_header(self, station_name: str):
         return self.board_text.colour_text_tabbed_row_pixels([
             [station_name, "purple"],
             [], [], [],
             ["National Rail", "purple"]])
 
-    def contents_header(self, station_name):
+    def contents_header(self, station_name: str):
         return self.pixels_header(station_name)
 
     def pixels_service_overview(self, service, pos: int, destination_max_width: int):
@@ -93,7 +93,7 @@ class ViewModelContentsNationalRail(view_model.ViewModelContents):
             return [], (0, 0)
 
         if len(trains) == 2:  # 2nd train (if only 2 trains)
-            return self.pixels_service_overview(trains[1], 2)
+            return self.pixels_service_overview(trains[1], 2, destination_max_width)
 
         # default: 2nd train onwards (if more than 2 trains)
         return self.board_text.colour_text_tabbed_rows_pixels(
