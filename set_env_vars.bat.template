@@ -6,6 +6,9 @@ set TFL_APP_KEY=xxx
 rem National Rail
 set LDB_TOKEN=xxx
 
+rem RATP (proxy with authorised IP address)
+rem set RATP_PROXY_SERVER=http://server:port
+
 rem SNCF
 set SNCF_KEY=xxx
 

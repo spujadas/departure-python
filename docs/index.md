@@ -51,7 +51,13 @@ Before running `departure` or `departure-web`, set the following environment var
 - London Underground (TfL Tube) – Set the `TFL_APP_KEY` environment variable to your TfL Unified API application key.
 - National Rail – Set the `LDB_TOKEN` environment variable to your National Rail token.
 - Nederlandse Spoorwegen – Set the `NS_API_KEY` environment variable to your NS API key.
-- RATP – No environment variable is needed, but all calls must be made from the authorised IP address that you provided when you registered.
+- RATP – No environment variable is needed, but all calls must be made from the authorised IP address that you provided when you registered. If you want to make the calls from another IP address, then:
+  - Install an HTTP proxy server (e.g. [lighttpd](https://www.lighttpd.net/), [nginx](https://nginx.org/)) on the machine with the authorised IP address.
+  - Configure the proxy server to proxy all HTTP requests to *opendata-tr.ratp.fr* on port 80.
+    Example for lighttpd:
+    `server.modules += ("mod_proxy")`
+    `proxy.server  = ("" => (("host" => "opendata-tr.ratp.fr","port" => 80)))`
+  - Set the `RATP_PROXY_SERVER` environment variable to the URL of your proxy server (e.g. http://myserver.mydomain:8080)
 - SNCF – Set the `SNCF_KEY` environment variable to your SNCF API authentication key.
 - Transilien – Set the `TRANSILIEN_USER` and `TRANSILIEN_PASSWORD` environment variables to your Transilien API credentials.
 

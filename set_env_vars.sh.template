@@ -4,6 +4,9 @@ export TFL_APP_KEY=xxx
 # National Rail
 export LDB_TOKEN=xxx
 
+# RATP (proxy with authorised IP address)
+# export RATP_PROXY_SERVER=http://server:port
+
 # SNCF
 export SNCF_KEY=xxx
 
