@@ -31,7 +31,11 @@ def print_timetable(timetable, current_stop_point_id):
             continue
 
         # print timetable after current stop
-        if stop_point["amended_departure_time"] == stop_point["base_departure_time"]:
+        if "base_departure_time" not in stop_point:
+            stop_points.append(
+                f'{stop_point["name"]} ({stop_point["amended_departure_time"]})'
+            )
+        elif stop_point["amended_departure_time"] == stop_point["base_departure_time"]:
             stop_points.append(
                 f'{stop_point["name"]} ({stop_point["base_departure_time"]})'
             )
@@ -47,7 +51,9 @@ def print_timetable(timetable, current_stop_point_id):
 def list_trains(trains):
     for train in trains:
         print(f'{train["headsign"]} {train["direction"]} ', end="")
-        if train["time"] == train["base_time"]:
+        if "base_time" not in train:
+            print(f'+{train["time"]}', end="")
+        elif train["time"] == train["base_time"]:
             print(f'{train["time"]}', end="")
         else:
             print(f'*{train["time"]} ({train["base_time"]})', end="")
