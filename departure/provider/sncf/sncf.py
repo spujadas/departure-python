@@ -36,10 +36,6 @@ def timetable_from_disruptions(disruptions):
     ]
 
     for impacted_stop in impacted_stops:
-        # rewrite times from '162300' to '16:23'
-        base_departure_time = impacted_stop["base_departure_time"]
-        base_departure_time = f"{base_departure_time[:2]}:{base_departure_time[2:4]}"
-
         # determine (and rewrite) amended departure time
         if (impacted_stop["departure_status"] == "delayed") or (
             impacted_stop["departure_status"] == "unchanged"
@@ -53,14 +49,19 @@ def timetable_from_disruptions(disruptions):
         else:  # 'added' - FIXME? may crash as never seen before
             amended_departure_time = "??:??"
 
-        timetable.append(
-            {
-                "id": impacted_stop["stop_point"]["id"],
-                "name": impacted_stop["stop_point"]["name"],
-                "base_departure_time": base_departure_time,
-                "amended_departure_time": amended_departure_time,
-            }
-        )
+        timetable_item = {
+            "id": impacted_stop["stop_point"]["id"],
+            "name": impacted_stop["stop_point"]["name"],
+            "amended_departure_time": amended_departure_time,
+        }
+
+        if "base_departure_time" in impacted_stop:
+            # rewrite times from '162300' to '16:23'
+            base_departure_time = impacted_stop["base_departure_time"]
+            base_departure_time = f"{base_departure_time[:2]}:{base_departure_time[2:4]}"
+            timetable_item["base_departure_time"] = base_departure_time
+
+        timetable.append(timetable_item)
 
     return timetable
 
@@ -131,9 +132,6 @@ def next_trains(stop_area_id: str, timetable_for_all_trains: bool = False):
     for i, current_departure in enumerate(departures["departures"]):
         # extract time for later rewrite (see below)
         departure_date_time = current_departure["stop_date_time"]["departure_date_time"]
-        base_departure_date_time = current_departure["stop_date_time"][
-            "base_departure_date_time"
-        ]
 
         # remove city from direction, e.g. "Lyon-Part-Dieu (Lyon)" => "Lyon-Part-Dieu"
         direction = current_departure["display_informations"]["direction"]
@@ -146,12 +144,20 @@ def next_trains(stop_area_id: str, timetable_for_all_trains: bool = False):
             "direction": direction,
             "headsign": current_departure["display_informations"]["headsign"],
             # extract times from date (formatted as "20200822T203600")
-            "base_time": f"{base_departure_date_time[-6:-4]}:{base_departure_date_time[-4:-2]}",
             "time": f"{departure_date_time[-6:-4]}:{departure_date_time[-4:-2]}",
             "commercial_mode": current_departure["display_informations"][
                 "commercial_mode"
             ],
         }
+
+        # add base departure time if available
+        if "base_departure_date_time" in current_departure["stop_date_time"]:
+            base_departure_date_time = current_departure["stop_date_time"][
+                "base_departure_date_time"
+            ]
+            # extract times from date (formatted as "20200822T203600")
+            train_data["base_time"] = f"{base_departure_date_time[-6:-4]}:{base_departure_date_time[-4:-2]}"
+            
 
         # get timetables for 2nd and following trains if requested
         if i == 0 or timetable_for_all_trains:

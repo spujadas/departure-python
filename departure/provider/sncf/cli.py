@@ -55,7 +55,9 @@ def next_departures(stop_area_id, timetable_for_all_trains):
 
 @click.command(name="board")
 @click.argument("stop_area_id")
-def start_board(stop_area_id):
+@click.option("--layout", type=click.Choice(['192', '256', '256h'], case_sensitive=False), default='192',
+    help='Board layout (default: 192). Valid values are 192 (192x32, 3 rows), 256 (256x64, 4 equal-size rows), 256h (256x64, 3 equal-size rows + 1 high row).')
+def start_board(stop_area_id, layout):
     """Update a departure board with departures at station STOP_AREA_ID.
 
     Use search to find the STOP_AREA_ID for a station."""
@@ -65,13 +67,19 @@ def start_board(stop_area_id):
     except commons.SncfException as e:
         logger.error("error: %s", str(e))
 
+    view_model_instances = {
+        '192': view_model.ViewModelSncf_192_32_3_ProtocolBuffers,
+        '256': view_model.ViewModelSncf_256_51_4_ProtocolBuffers,
+        '256h': view_model.ViewModelSncf_256_51_4_ProtocolBuffers,  # reserved for future use
+    }
+
     # start board
     board_client_instance = board_client.BoardClient()
 
     threading.Thread(
         target=board_client_instance.run,
         args=[
-            view_model.ViewModelSncf_192_32_3_Rows_To_ProtocolBuffers,
+            view_model_instances[layout],
             data_updater.DataUpdaterSncf,
             {
                 "stop_area_id": stop_area_id,
