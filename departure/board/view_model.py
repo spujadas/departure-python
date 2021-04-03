@@ -56,7 +56,7 @@ class ViewModelProtocolBuffers(ViewModelRenderer):
             continue_movement=False,
         )
 
-    def board_section_update_request_1st_train_overview(self, section_index: int, content_pixels, content_size):
+    def board_section_update_request_train_overview(self, section_index: int, content_pixels, content_size):
         return departure_pb2.BoardSectionUpdateRequest(
             section_index=section_index,
             content=departure_pb2.BoardSectionContent(

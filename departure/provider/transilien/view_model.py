@@ -21,7 +21,7 @@ class ViewModelTransilien(view_model.ViewModel):
 class ViewModelTransilien_192_32(ViewModelTransilien):
     def __init__(self):
         self.board_text = contents.BoardText(
-            font=contents.read_bdf_font("fonts/6x10_condensed.bdf"),
+            font=contents.read_bdf_font("fonts/10pt_condensed.bdf"),
             colour_map={
                 "orange": (255, 204, 0),
                 "red": (255, 0, 0),

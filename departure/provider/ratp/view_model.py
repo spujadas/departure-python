@@ -201,12 +201,12 @@ class ViewModelRatp_192_32_3_ProtocolBuffers(view_model.ViewModel):
 
         # section 0: 1st mission
         grpc_request_data.append(
-            self.view_model_renderer.board_section_update_request_1st_train_overview(0, section_0_content_pixels, section_0_content_size)
+            self.view_model_renderer.board_section_update_request_train_overview(0, section_0_content_pixels, section_0_content_size)
         )
 
         # section 1: 2nd mission
         grpc_request_data.append(
-            self.view_model_renderer.board_section_update_request_1st_train_overview(1, section_1_content_pixels, section_1_content_size)
+            self.view_model_renderer.board_section_update_request_train_overview(1, section_1_content_pixels, section_1_content_size)
         )
 
         # section 2: 3rd mission onwards or disruptions
@@ -305,12 +305,12 @@ class ViewModelRatp_256_51_4_ProtocolBuffers(view_model.ViewModel):
 
         # section 1: 1st mission
         grpc_request_data.append(
-            self.view_model_renderer.board_section_update_request_1st_train_overview(1, section_1_content_pixels, section_1_content_size)
+            self.view_model_renderer.board_section_update_request_train_overview(1, section_1_content_pixels, section_1_content_size)
         )
 
         # section 2: 2nd mission
         grpc_request_data.append(
-            self.view_model_renderer.board_section_update_request_1st_train_overview(2, section_2_content_pixels, section_2_content_size)
+            self.view_model_renderer.board_section_update_request_train_overview(2, section_2_content_pixels, section_2_content_size)
         )
 
         # section 3: 3rd train onwards or disruptions

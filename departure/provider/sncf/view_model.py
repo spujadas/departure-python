@@ -193,7 +193,7 @@ class ViewModelSncf_192_32_3_ProtocolBuffers(view_model.ViewModel):
 
         # section 0: 1st train
         grpc_request_data.append(
-            self.view_model_renderer.board_section_update_request_1st_train_overview(0, section_0_content_pixels, section_0_content_size)
+            self.view_model_renderer.board_section_update_request_train_overview(0, section_0_content_pixels, section_0_content_size)
         )
 
         # section 1: calling points of 1st train
@@ -299,7 +299,7 @@ class ViewModelSncf_256_51_4_ProtocolBuffers(view_model.ViewModel):
 
         # section 1: 1st train
         grpc_request_data.append(
-            self.view_model_renderer.board_section_update_request_1st_train_overview(1, section_1_content_pixels, section_1_content_size)
+            self.view_model_renderer.board_section_update_request_train_overview(1, section_1_content_pixels, section_1_content_size)
         )
 
         # section 2: calling points of 1st train
