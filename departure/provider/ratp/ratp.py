@@ -131,4 +131,20 @@ def next_departures(line_id: str, station_id: str, direction_sens: str) -> dict:
     else:
         perturbations = ""
 
-    return {"missions": missions, "perturbations": perturbations}
+    # get station name if exists in requested direction
+    other_direction_sens_map = {'A': 'R', 'R': 'A'}
+    if response.argumentStation['geoPoint'+direction_sens] is not None:
+        station_name = response.argumentStation['geoPoint'+direction_sens]['name']
+    # otherwise get it in other direction if available
+    elif response.argumentStation['geoPoint'+other_direction_sens_map[direction_sens]] is not None:
+        station_name = response.argumentStation['geoPoint'+other_direction_sens_map[direction_sens]]['name']
+    # otherwise make it empty
+    else:
+        station_name = ""
+
+    return {
+        "station_name": station_name,
+        "line_code": response.argumentLine.code,
+        "missions": missions,
+        "perturbations": perturbations
+    }

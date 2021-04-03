@@ -107,7 +107,9 @@ def next_departures(line_id, line_station_id, direction):
 @click.argument("line_id")
 @click.argument("line_station_id")
 @click.argument("direction_code")
-def start_board(line_id, line_station_id, direction_code):
+@click.option("--layout", type=click.Choice(['192', '256', '256h'], case_sensitive=False), default='192',
+    help='Board layout (default: 192). Valid values are 192 (192x32, 3 rows), 256 (256x64, 4 equal-size rows), 256h (256x64, 3 equal-size rows + 1 high row).')
+def start_board(line_id, line_station_id, direction_code, layout):
     """Update a departure board with departures at station LINE_STATION_ID, on line
     LINE_ID in direction DIRECTION_CODE.
 
@@ -115,6 +117,11 @@ def start_board(line_id, line_station_id, direction_code):
     command to find the LINE_STATION_ID for a station on a specific line, and the
     direction command to find the DIRECTION_CODEs for a line.
     """
+    view_model_instances = {
+        '192': view_model.ViewModelRatp_192_32_3_ProtocolBuffers,
+        '256': view_model.ViewModelRatp_256_51_4_ProtocolBuffers,
+        '256h': view_model.ViewModelRatp_256_51_4_ProtocolBuffers,  # reserved for future use
+    }
 
     # start board
     board_client_instance = board_client.BoardClient()
@@ -122,7 +129,7 @@ def start_board(line_id, line_station_id, direction_code):
     threading.Thread(
         target=board_client_instance.run,
         args=[
-            view_model.ViewModelRatp_192_32_3_Rows_To_ProtocolBuffers,
+            view_model_instances[layout],
             data_updater.DataUpdaterRatp,
             {
                 "line_id": line_id,
