@@ -131,8 +131,11 @@ class ViewModelContentsSncf_192_32_3(ViewModelContentsSncf):
                 "green": (0, 255, 0),
                 "white": (255, 255, 255),
             },
-            tabs=[[0, "l"], [19, "l"], [45, "l"], [255, "r"]],
+            tabs=[[0, "l"], [19, "l"], [45, "l"], [191, "r"]],
         )
+
+        self.destination_max_width = 106
+        self.row_height = 11
 
     def next_content(self, data):
         # empty board if called with None
@@ -143,7 +146,7 @@ class ViewModelContentsSncf_192_32_3(ViewModelContentsSncf):
         (
             section_0_content_pixels,
             section_0_content_size,
-        ) = self.contents_1st_train_overview(data['trains'], 106)
+        ) = self.contents_1st_train_overview(data['trains'], self.destination_max_width)
 
         # section 1 (middle): 1st train details (calling points)
         (
@@ -155,7 +158,7 @@ class ViewModelContentsSncf_192_32_3(ViewModelContentsSncf):
         (
             section_2_content_pixels,
             section_2_content_size,
-        ) = self.contents_following_trains_overview(data['trains'], 11, 106)
+        ) = self.contents_following_trains_overview(data['trains'], self.row_height, self.destination_max_width)
 
         return (
             section_0_content_pixels,
@@ -208,6 +211,7 @@ class ViewModelSncf_192_32_3_ProtocolBuffers(view_model.ViewModel):
         # send gRPC message
         self.view_model_renderer.send_grpc_message(grpc_request_data)
 
+
 # pylint: disable=abstract-method
 class ViewModelContentsSncf_256_51_4(ViewModelContentsSncf):
     def __init__(self):
@@ -223,6 +227,10 @@ class ViewModelContentsSncf_256_51_4(ViewModelContentsSncf):
             tabs=[[0, "l"], [24, "l"], [56, "l"], [255, "r"]],
         )
 
+        self.station_name_max_width = 222
+        self.destination_max_width = 166
+        self.row_height = 13
+
     def next_content(self, data):
         # empty board if called with None
         if data is None or data['trains'] is None:
@@ -232,13 +240,13 @@ class ViewModelContentsSncf_256_51_4(ViewModelContentsSncf):
         (
             section_0_content_pixels,
             section_0_content_size,
-        ) = self.contents_header(data['request']['stop_area_name'], 222)
+        ) = self.contents_header(data['request']['stop_area_name'], self.station_name_max_width)
         
         # section 1: 1st train overview
         (
             section_1_content_pixels,
             section_1_content_size,
-        ) = self.contents_1st_train_overview(data['trains'], 166)
+        ) = self.contents_1st_train_overview(data['trains'], self.destination_max_width)
 
         # section 2: 1st train details (calling points)
         (
@@ -250,7 +258,7 @@ class ViewModelContentsSncf_256_51_4(ViewModelContentsSncf):
         (
             section_3_content_pixels,
             section_3_content_size,
-        ) = self.contents_following_trains_overview(data['trains'], 13, 166)
+        ) = self.contents_following_trains_overview(data['trains'], self.row_height, self.destination_max_width)
 
         return (
             section_0_content_pixels,
@@ -262,6 +270,7 @@ class ViewModelContentsSncf_256_51_4(ViewModelContentsSncf):
             section_3_content_pixels,
             section_3_content_size,
         )
+
 
 class ViewModelSncf_256_51_4_ProtocolBuffers(view_model.ViewModel):
     def __init__(self, board_manager_stub: departure_pb2_grpc.BoardManagerStub):
