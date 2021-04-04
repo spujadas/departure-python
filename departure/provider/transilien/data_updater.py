@@ -4,7 +4,7 @@ import logging
 
 import departure.board.data_updater as data_updater
 from departure.commons.log import log_function_stdout_to_debug
-from . import view_model, transilien, ui
+from . import view_model, transilien, ui, data
 
 logger = logging.getLogger(__name__)
 
@@ -19,7 +19,12 @@ class DataUpdaterTransilien(data_updater.DataUpdater):
     ):
         super().__init__(target_view_model, data_refresh_delay_in_s, end_event)
         self.station_id = station_id
-        self.trains = None
+        self.previous_trains = None
+        self.request_data = {
+            'station_id': station_id,
+            'station_name': data.STATIONS[station_id]['nom'],
+        }
+
 
     def update(self):
         update_start_time = time.monotonic()
@@ -31,10 +36,13 @@ class DataUpdaterTransilien(data_updater.DataUpdater):
         log_function_stdout_to_debug(logger, ui.list_trains, trains)
 
         # update board only if there were changes
-        if trains == self.trains:
+        if trains == self.previous_trains:
             logger.info("no change - no update sent to board")
         else:
-            self.view_model.update(trains)
-            self.trains = trains
+            self.view_model.update({
+                'request': self.request_data,
+                'trains': trains,
+            })
+            self.previous_trains = trains
 
         logger.info("data refresh duration %s", time.monotonic() - update_start_time)

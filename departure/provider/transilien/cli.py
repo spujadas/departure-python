@@ -54,12 +54,20 @@ def next_trains(station_id):
 
 @click.command(name="board")
 @click.argument("station_id")
-def start_board(station_id):
+@click.option("--layout", type=click.Choice(['192', '256', '256h'], case_sensitive=False), default='192',
+    help='Board layout (default: 192). Valid values are 192 (192x32, 3 rows), 256 (256x64, 4 equal-size rows), 256h (256x64, 3 equal-size rows + 1 high row).')
+def start_board(station_id, layout):
     """
     Update a departure board with trains at station STATION_ID.
 
     Use search to find the STATION_ID for a station.
     """
+
+    view_model_instances = {
+        '192': view_model.ViewModelTransilien_192_32_3_ProtocolBuffers,
+        '256': view_model.ViewModelTransilien_256_51_4_ProtocolBuffers,
+        '256h': view_model.ViewModelTransilien_256_51_4_ProtocolBuffers,  # reserved for future use
+    }
 
     try:
         transilien.check_params(station_id)
@@ -73,7 +81,7 @@ def start_board(station_id):
     threading.Thread(
         target=board_client_instance.run,
         args=[
-            view_model.ViewModelTransilien_192_32_3_Rows_To_ProtocolBuffers,
+            view_model_instances[layout],
             data_updater.DataUpdaterTransilien,
             {
                 "station_id": station_id,
