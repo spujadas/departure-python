@@ -57,7 +57,7 @@ async def start_client(station: Station, request: Request):
     threading.Thread(
         target=request.app.board_client.run,
         args=[
-            view_model.ViewModelSncf_192_32_3_Rows_To_ProtocolBuffers,
+            view_model.ViewModelSncf_192_32_3_ProtocolBuffers,
             data_updater.DataUpdaterSncf,
             {"stop_area_id": stop_area_id},
         ],

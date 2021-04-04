@@ -76,7 +76,7 @@ async def start_client(station_direction: StationDirection, request: Request):
     threading.Thread(
         target=request.app.board_client.run,
         args=[
-            view_model.ViewModelTflTube_192_32_3_Rows_To_ProtocolBuffers,
+            view_model.ViewModelTflTube_192_32_3_ProtocolBuffers,
             data_updater.DataUpdaterTflTube,
             {
                 "line_id": station_direction.line_id,

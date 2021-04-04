@@ -117,6 +117,7 @@ def start_board(line_id, line_station_id, direction_code, layout):
     command to find the LINE_STATION_ID for a station on a specific line, and the
     direction command to find the DIRECTION_CODEs for a line.
     """
+    
     view_model_instances = {
         '192': view_model.ViewModelRatp_192_32_3_ProtocolBuffers,
         '256': view_model.ViewModelRatp_256_51_4_ProtocolBuffers,
