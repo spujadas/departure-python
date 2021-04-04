@@ -658,7 +658,7 @@ def _stations(data_path, stations_data_filename):
     for line_id in lines:
         stations = add_line_data_to_stations_dict(_stations, line_id)
 
-    # read data from file
+    # write data to file
     with open(stations_data_file_path, "w") as stations_file:
         json.dump(_stations, stations_file)
 

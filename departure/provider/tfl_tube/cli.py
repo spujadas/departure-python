@@ -125,7 +125,9 @@ def at_station(line_ids=None, station_id=None, direction=None):
 @click.argument("line_id")
 @click.argument("station_id")
 @click.argument("direction_id")
-def start_board(line_id, station_id, direction_id):
+@click.option("--layout", type=click.Choice(['192', '256', '256h'], case_sensitive=False), default='192',
+    help='Board layout (default: 192). Valid values are 192 (192x32, 3 rows), 256 (256x64, 4 equal-size rows), 256h (256x64, 3 equal-size rows + 1 high row).')
+def start_board(line_id, station_id, direction_id, layout):
     """Update a departure board with departures at station STATION_ID, on line
     LINE_ID in direction DIRECTION_CODE.
 
@@ -138,6 +140,11 @@ def start_board(line_id, station_id, direction_id):
     For example you can use 'next ce oxc w' to find the next Westbound departures on
     the Central line at Oxford Circus.
     """
+    view_model_instances = {
+        '192': view_model.ViewModelTflTube_192_32_3_ProtocolBuffers,
+        '256': view_model.ViewModelTflTube_256_51_4_ProtocolBuffers,
+        '256h': view_model.ViewModelTflTube_256_51_4_ProtocolBuffers,  # reserved for future use
+    }
 
     line_id = ui.expanded_line_id(line_id)
     station_id = ui.expanded_station_id(station_id)
@@ -155,7 +162,7 @@ def start_board(line_id, station_id, direction_id):
     threading.Thread(
         target=board_client_instance.run,
         args=[
-            view_model.ViewModelTflTube_192_32_3_Rows_To_ProtocolBuffers,
+            view_model_instances[layout],
             data_updater.DataUpdaterTflTube,
             {"line_id": line_id, "station_id": station_id, "direction": direction},
         ],
