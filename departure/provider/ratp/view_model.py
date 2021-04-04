@@ -115,7 +115,7 @@ class ViewModelContentsRatp_192_32_3(ViewModelContentsRatp):  # pylint: disable=
         self.display_width = 192
         self.row_height = 11
 
-    def next_content(self, data):
+    def next_content(self, data: dict):
         # empty board if called with None
         if data is None or data['departures'] is None:
             return [], (0, 0), [], (0, 0), [], (0, 0)
@@ -185,7 +185,7 @@ class ViewModelRatp_192_32_3_ProtocolBuffers(view_model.ViewModel):
         self.view_model_contents = ViewModelContentsRatp_192_32_3()
         self.view_model_renderer = ViewModelProtocolBuffersRatp(board_manager_stub=board_manager_stub, row_height=11)
 
-    def update(self, data):  # pylint: disable=arguments-differ
+    def update(self, data: dict):  # pylint: disable=arguments-differ
         grpc_request_data = []
 
         (
@@ -241,7 +241,6 @@ class ViewModelContentsRatp_256_51_4(ViewModelContentsRatp):  # pylint: disable=
             return [], (0, 0), [], (0, 0), [], (0, 0), [], (0, 0)
 
         # section 0: header
-        # TODO resolve names
         (
             section_0_content_pixels,
             section_0_content_size,

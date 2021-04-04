@@ -74,6 +74,7 @@ class BoardText:
 
         output_pixels = []
         x_size = 0
+
         for i, text_part in enumerate(text_row):
             if len(text_part) == 0:  # continue if this tab was ignored
                 continue

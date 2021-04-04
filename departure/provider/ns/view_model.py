@@ -199,7 +199,7 @@ class ViewModelNS_192_32_3_ProtocolBuffers(view_model.ViewModel):
 
         # section 1: calling points of 1st train
         grpc_request_data.append(
-            self.view_model_renderer.board_section_update_request_1st_train_details(1, section_1_content_pixels, section_1_content_size, 192)
+            self.view_model_renderer.board_section_update_request_train_details(1, section_1_content_pixels, section_1_content_size, 192)
         )
 
         # section 2: 2nd train onwards
@@ -301,7 +301,7 @@ class ViewModelNS_256_51_4_ProtocolBuffers(view_model.ViewModel):
 
         # section 2: calling points of 1st train
         grpc_request_data.append(
-            self.view_model_renderer.board_section_update_request_1st_train_details(2, section_2_content_pixels, section_2_content_size, 256)
+            self.view_model_renderer.board_section_update_request_train_details(2, section_2_content_pixels, section_2_content_size, 256)
         )
 
         # section 3: 2nd train onwards
