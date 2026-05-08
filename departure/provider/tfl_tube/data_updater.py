@@ -25,13 +25,12 @@ class DataUpdaterTflTube(data_updater.DataUpdater):
         self.direction = direction
         self.previous_trains = None
         self.request_data = {
-            'line_id': line_id,
-            'line_name': data.lines[line_id]['name'],
-            'station_id': station_id,
-            'station_name': data.STATIONS[station_id]['name'],
-            'direction': direction,
+            "line_id": line_id,
+            "line_name": data.lines[line_id]["name"],
+            "station_id": station_id,
+            "station_name": data.STATIONS[station_id]["name"],
+            "direction": direction,
         }
-
 
     def update(self):
         update_start_time = time.monotonic()
@@ -46,10 +45,12 @@ class DataUpdaterTflTube(data_updater.DataUpdater):
         if trains == self.previous_trains:
             logger.info("no change - no update sent to board")
         else:
-            self.view_model.update({
-                'request': self.request_data,
-                'trains': trains,
-            })
+            self.view_model.update(
+                {
+                    "request": self.request_data,
+                    "trains": trains,
+                }
+            )
             self.previous_trains = trains
 
         logger.info("data refresh duration %s", time.monotonic() - update_start_time)

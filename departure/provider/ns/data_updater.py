@@ -21,10 +21,9 @@ class DataUpdaterNS(data_updater.DataUpdater):
         self.station_ns_code = station_ns_code
         self.previous_trains = None
         self.request_data = {
-            'station_ns_code': station_ns_code,
-            'station_name': data.STATIONS_BY_NS_CODE[station_ns_code]['name_long']
+            "station_ns_code": station_ns_code,
+            "station_name": data.STATIONS_BY_NS_CODE[station_ns_code]["name_long"],
         }
-
 
     def update(self):
         update_start_time = time.monotonic()
@@ -45,10 +44,7 @@ class DataUpdaterNS(data_updater.DataUpdater):
         if trains == self.previous_trains:
             logger.info("no change - no update sent to board")
         else:
-            self.view_model.update({
-                'request': self.request_data,
-                'trains': trains
-            })
+            self.view_model.update({"request": self.request_data, "trains": trains})
             self.previous_trains = trains
 
         logger.info("data refresh duration %s", time.monotonic() - update_start_time)

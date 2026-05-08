@@ -21,8 +21,8 @@ class DataUpdaterNationalRail(data_updater.DataUpdater):
         self.station_id = station_id
         self.previous_services = None
         self.request_data = {
-            'station_id': station_id,
-            'station_name': data.STATIONS[station_id]
+            "station_id": station_id,
+            "station_name": data.STATIONS[station_id],
         }
 
     def update(self):
@@ -39,10 +39,9 @@ class DataUpdaterNationalRail(data_updater.DataUpdater):
             if services == self.previous_services:
                 logger.info("no change - no update sent to board")
             else:
-                self.view_model.update({
-                    'request': self.request_data,
-                    'services': services
-                })
+                self.view_model.update(
+                    {"request": self.request_data, "services": services}
+                )
                 self.previous_services = services
 
         except ConnectionError:

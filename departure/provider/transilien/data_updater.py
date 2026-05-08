@@ -21,10 +21,9 @@ class DataUpdaterTransilien(data_updater.DataUpdater):
         self.station_id = station_id
         self.previous_trains = None
         self.request_data = {
-            'station_id': station_id,
-            'station_name': data.STATIONS[station_id]['nom'],
+            "station_id": station_id,
+            "station_name": data.STATIONS[station_id]["nom"],
         }
-
 
     def update(self):
         update_start_time = time.monotonic()
@@ -39,10 +38,12 @@ class DataUpdaterTransilien(data_updater.DataUpdater):
         if trains == self.previous_trains:
             logger.info("no change - no update sent to board")
         else:
-            self.view_model.update({
-                'request': self.request_data,
-                'trains': trains,
-            })
+            self.view_model.update(
+                {
+                    "request": self.request_data,
+                    "trains": trains,
+                }
+            )
             self.previous_trains = trains
 
         logger.info("data refresh duration %s", time.monotonic() - update_start_time)

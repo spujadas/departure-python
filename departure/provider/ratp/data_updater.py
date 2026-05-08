@@ -25,11 +25,10 @@ class DataUpdaterRatp(data_updater.DataUpdater):
         self.direction = direction
         self.previous_departures = None
         self.request_data = {
-            'line_id': line_id,
-            'line_station_id': line_station_id,
-            'direction': direction,
+            "line_id": line_id,
+            "line_station_id": line_station_id,
+            "direction": direction,
         }
-
 
     def update(self):
         update_start_time = time.monotonic()
@@ -56,10 +55,12 @@ class DataUpdaterRatp(data_updater.DataUpdater):
         if departures == self.previous_departures:
             logger.info("no change - no update sent to board")
         else:
-            self.view_model.update({
-                'request': self.request_data,
-                'departures': departures,
-            })
+            self.view_model.update(
+                {
+                    "request": self.request_data,
+                    "departures": departures,
+                }
+            )
             self.previous_departures = departures
 
         logger.info("data refresh duration %s", time.monotonic() - update_start_time)

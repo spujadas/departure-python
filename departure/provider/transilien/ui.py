@@ -28,10 +28,7 @@ def list_stations(stations=None):
 def list_trains(trains):
     print(
         tabulate(
-            [
-                [train["mission"], train["time"], train["terminus"]]
-                for train in trains
-            ],
-            tablefmt="plain"
+            [[train["mission"], train["time"], train["terminus"]] for train in trains],
+            tablefmt="plain",
         )
     )

@@ -21,10 +21,9 @@ class DataUpdaterSncf(data_updater.DataUpdater):
         self.stop_area_id = stop_area_id
         self.previous_trains = None
         self.request_data = {
-            'stop_area_id': stop_area_id,
-            'stop_area_name': data.STATIONS[stop_area_id]['nom']
+            "stop_area_id": stop_area_id,
+            "stop_area_name": data.STATIONS[stop_area_id]["nom"],
         }
-
 
     def update(self):
         update_start_time = time.monotonic()
@@ -39,10 +38,7 @@ class DataUpdaterSncf(data_updater.DataUpdater):
         if trains == self.previous_trains:
             logger.info("no change - no update sent to board")
         else:
-            self.view_model.update({
-                'request': self.request_data,
-                'trains': trains
-            })
+            self.view_model.update({"request": self.request_data, "trains": trains})
             self.previous_trains = trains
 
         logger.info("data refresh duration %s", time.monotonic() - update_start_time)

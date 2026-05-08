@@ -1,11 +1,10 @@
 import logging
+from typing import List
 
 import departure.board.view_model as view_model
 import departure.board.contents as contents
 import departure.commons.helpers as helpers
 
-# type hinting
-import departure.board.departure_pb2_grpc as departure_pb2_grpc
 
 logger = logging.getLogger(__name__)
 
@@ -17,10 +16,9 @@ class ViewModelSncf(view_model.ViewModel):
 
 class ViewModelContentsSncf(view_model.ViewModelContents):
     def pixels_header(self, station_name: str, station_max_width: int):
-        return self.board_text.colour_text_tabbed_row_pixels([
-            [station_name, "purple", station_max_width],
-            [], [],
-            ["SNCF", "purple"]])
+        return self.board_text.colour_text_tabbed_row_pixels(
+            [[station_name, "purple", station_max_width], [], [], ["SNCF", "purple"]]
+        )
 
     def contents_header(self, station_name: str, station_max_width: int):
         return self.pixels_header(station_name, station_max_width)
@@ -103,7 +101,9 @@ class ViewModelContentsSncf(view_model.ViewModelContents):
         else:  # otherwise: calling points of 1st train
             return self.pixels_train_details(trains[0])
 
-    def contents_following_trains_overview(self, trains, row_height: int, destination_max_width: int):
+    def contents_following_trains_overview(
+        self, trains, row_height: int, destination_max_width: int
+    ):
         if len(trains) < 2:  # nothing if fewer than 2 trains
             return [], (0, 0)
 
@@ -137,79 +137,37 @@ class ViewModelContentsSncf_192_32_3(ViewModelContentsSncf):
         self.destination_max_width = 106
         self.row_height = 11
 
-    def next_content(self, data):
-        # empty board if called with None
-        if data is None or data['trains'] is None:
-            return [], (0, 0), [], (0, 0), [], (0, 0)
+    def next_content(self, data) -> List[view_model.SectionUpdate]:
+        S = view_model.SectionAnimation
+        if data is None or data["trains"] is None:
+            return [
+                view_model.SectionUpdate(0, [], (0, 0)),
+                view_model.SectionUpdate(1, [], (0, 0), S.SCROLL_H, 192),
+                view_model.SectionUpdate(2, [], (0, 0)),
+            ]
 
-        # section 0 (top): 1st train overview
-        (
-            section_0_content_pixels,
-            section_0_content_size,
-        ) = self.contents_1st_train_overview(data['trains'], self.destination_max_width)
-
-        # section 1 (middle): 1st train details (calling points)
-        (
-            section_1_content_pixels,
-            section_1_content_size,
-        ) = self.contents_1st_train_details(data['trains'])
-
-        # section 2 (bottom): 2nd and following train overview
-        (
-            section_2_content_pixels,
-            section_2_content_size,
-        ) = self.contents_following_trains_overview(data['trains'], self.row_height, self.destination_max_width)
-
-        return (
-            section_0_content_pixels,
-            section_0_content_size,
-            section_1_content_pixels,
-            section_1_content_size,
-            section_2_content_pixels,
-            section_2_content_size,
+        p0, s0 = self.contents_1st_train_overview(data["trains"], self.destination_max_width)
+        p1, s1 = self.contents_1st_train_details(data["trains"])
+        p2, s2 = self.contents_following_trains_overview(
+            data["trains"], self.row_height, self.destination_max_width
         )
+        a2 = S.SCROLL_V if len(data["trains"]) > 2 else S.STATIC
+
+        return [
+            view_model.SectionUpdate(0, p0, s0),
+            view_model.SectionUpdate(1, p1, s1, S.SCROLL_H, 192),
+            view_model.SectionUpdate(2, p2, s2, a2),
+        ]
 
 
-class ViewModelProtocolBuffersSncf(view_model.ViewModelProtocolBuffers):
+class ViewModelWebSocketSncf(view_model.ViewModelWebSocket):
     pass
 
 
-class ViewModelSncf_192_32_3_ProtocolBuffers(view_model.ViewModel):
-    def __init__(self, board_manager_stub: departure_pb2_grpc.BoardManagerStub):
+class ViewModelSncf_192_32_3_WebSocket(view_model.ViewModel):
+    def __init__(self, ws):
         self.view_model_contents = ViewModelContentsSncf_192_32_3()
-        self.view_model_renderer = ViewModelProtocolBuffersSncf(board_manager_stub=board_manager_stub, row_height=11)
-
-    # pylint: disable=arguments-differ
-    def update(self, data):
-        grpc_request_data = []
-        (
-            section_0_content_pixels,
-            section_0_content_size,
-            section_1_content_pixels,
-            section_1_content_size,
-            section_2_content_pixels,
-            section_2_content_size,
-        ) = self.view_model_contents.next_content(data)
-
-        # section 0: 1st train
-        grpc_request_data.append(
-            self.view_model_renderer.board_section_update_request_train_overview(0, section_0_content_pixels, section_0_content_size)
-        )
-
-        # section 1: calling points of 1st train
-        grpc_request_data.append(
-            self.view_model_renderer.board_section_update_request_train_details(1, section_1_content_pixels, section_1_content_size, 192)
-        )
-
-        # section 2: 2nd train onwards
-        # v-scroll if more than 2 trains
-        vertical_scroll = data is not None and data['trains'] is not None and len(data['trains']) > 2
-        grpc_request_data.append(
-            self.view_model_renderer.board_section_update_request_following_trains_overview(2, vertical_scroll, section_2_content_pixels, section_2_content_size)
-        )
-
-        # send gRPC message
-        self.view_model_renderer.send_grpc_message(grpc_request_data)
+        self.view_model_renderer = ViewModelWebSocketSncf(ws, row_height=11)
 
 
 # pylint: disable=abstract-method
@@ -231,89 +189,35 @@ class ViewModelContentsSncf_256_51_4(ViewModelContentsSncf):
         self.destination_max_width = 166
         self.row_height = 13
 
-    def next_content(self, data):
-        # empty board if called with None
-        if data is None or data['trains'] is None:
-            return [], (0, 0), [], (0, 0), [], (0, 0), [], (0, 0)
+    def next_content(self, data) -> List[view_model.SectionUpdate]:
+        S = view_model.SectionAnimation
+        if data is None or data["trains"] is None:
+            return [
+                view_model.SectionUpdate(0, [], (0, 0)),
+                view_model.SectionUpdate(1, [], (0, 0)),
+                view_model.SectionUpdate(2, [], (0, 0), S.SCROLL_H, 256),
+                view_model.SectionUpdate(3, [], (0, 0)),
+            ]
 
-        # section 0: header
-        (
-            section_0_content_pixels,
-            section_0_content_size,
-        ) = self.contents_header(data['request']['stop_area_name'], self.station_name_max_width)
-        
-        # section 1: 1st train overview
-        (
-            section_1_content_pixels,
-            section_1_content_size,
-        ) = self.contents_1st_train_overview(data['trains'], self.destination_max_width)
-
-        # section 2: 1st train details (calling points)
-        (
-            section_2_content_pixels,
-            section_2_content_size,
-        ) = self.contents_1st_train_details(data['trains'])
-
-        # section 3: 2nd and following train overview
-        (
-            section_3_content_pixels,
-            section_3_content_size,
-        ) = self.contents_following_trains_overview(data['trains'], self.row_height, self.destination_max_width)
-
-        return (
-            section_0_content_pixels,
-            section_0_content_size,
-            section_1_content_pixels,
-            section_1_content_size,
-            section_2_content_pixels,
-            section_2_content_size,
-            section_3_content_pixels,
-            section_3_content_size,
+        p0, s0 = self.contents_header(
+            data["request"]["stop_area_name"], self.station_name_max_width
         )
+        p1, s1 = self.contents_1st_train_overview(data["trains"], self.destination_max_width)
+        p2, s2 = self.contents_1st_train_details(data["trains"])
+        p3, s3 = self.contents_following_trains_overview(
+            data["trains"], self.row_height, self.destination_max_width
+        )
+        a3 = S.SCROLL_V if len(data["trains"]) > 2 else S.STATIC
+
+        return [
+            view_model.SectionUpdate(0, p0, s0),
+            view_model.SectionUpdate(1, p1, s1),
+            view_model.SectionUpdate(2, p2, s2, S.SCROLL_H, 256),
+            view_model.SectionUpdate(3, p3, s3, a3),
+        ]
 
 
-class ViewModelSncf_256_51_4_ProtocolBuffers(view_model.ViewModel):
-    def __init__(self, board_manager_stub: departure_pb2_grpc.BoardManagerStub):
+class ViewModelSncf_256_51_4_WebSocket(view_model.ViewModel):
+    def __init__(self, ws):
         self.view_model_contents = ViewModelContentsSncf_256_51_4()
-        self.view_model_renderer = ViewModelProtocolBuffersSncf(board_manager_stub=board_manager_stub, row_height=13)
-
-    # pylint: disable=arguments-differ
-    def update(self, data):
-        grpc_request_data = []
-
-        (
-            section_0_content_pixels,
-            section_0_content_size,
-            section_1_content_pixels,
-            section_1_content_size,
-            section_2_content_pixels,
-            section_2_content_size,
-            section_3_content_pixels,
-            section_3_content_size,
-        ) = self.view_model_contents.next_content(data)
-
-        # section 0: header
-        grpc_request_data.append(
-            self.view_model_renderer.board_section_update_request_header(0, section_0_content_pixels, section_0_content_size)
-        )
-
-        # section 1: 1st train
-        grpc_request_data.append(
-            self.view_model_renderer.board_section_update_request_train_overview(1, section_1_content_pixels, section_1_content_size)
-        )
-
-        # section 2: calling points of 1st train
-        grpc_request_data.append(
-            self.view_model_renderer.board_section_update_request_train_details(2, section_2_content_pixels, section_2_content_size, 256)
-        )
-
-        # section 3: 2nd train onwards
-        # v-scroll if more than 2 trains
-        vertical_scroll = data is not None and data['trains'] is not None and len(data['trains']) > 2
-        grpc_request_data.append(
-            self.view_model_renderer.board_section_update_request_following_trains_overview(3, vertical_scroll, section_3_content_pixels, section_3_content_size)
-        )
-
-        # send gRPC message
-        self.view_model_renderer.send_grpc_message(grpc_request_data)
-
+        self.view_model_renderer = ViewModelWebSocketSncf(ws, row_height=13)

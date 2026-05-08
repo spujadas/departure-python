@@ -4,6 +4,7 @@ import departure.board.board as board
 import departure.board.movement as movement
 import departure.board.departure_pb2 as departure_pb2
 import departure.board.protobuf as protobuf
+import departure.board.messages as messages
 
 
 class BoardUpdater:
@@ -172,3 +173,51 @@ class BoardUpdater_192_32_3_Rows_From_ProtocolBuffers(BoardUpdater_192_32_3_Rows
         return departure_pb2.BoardSectionsUpdateResponse(
             status=sections_update_response
         )
+
+
+class BoardUpdater_192_32_3_Rows_From_Messages(BoardUpdater_192_32_3_Rows):
+    """Accepts the new wire message types (msgpack) instead of protobuf."""
+
+    def update(
+        self,
+        request: messages.BoardSectionsUpdateRequest,
+    ) -> messages.BoardSectionsUpdateResponse:
+
+        sections_update_data = {}
+        sections_update_response = []
+
+        prefixes = {0: "top_section_", 1: "middle_section_", 2: "bottom_section_"}
+
+        for req in request.requests:
+            prefix = prefixes.get(req.section_index)
+            if prefix is None:
+                sections_update_response.append(
+                    messages.SectionStatus(
+                        section_index=req.section_index, status="noexists"
+                    )
+                )
+                continue
+
+            sections_update_data[prefix + "content"] = board.BoardSectionContent(
+                content_pixels=messages.bytes_to_pixels(
+                    req.content.pixels, req.content.w, req.content.h
+                ),
+                content_w=req.content.w,
+                content_h=req.content.h,
+                repeat_x=req.content.repeat_x,
+                repeat_y=req.content.repeat_y,
+            )
+
+            section_movement = messages.build_movement(req.movements)
+            if section_movement is not None:
+                sections_update_data[prefix + "movement"] = section_movement
+
+            sections_update_data[prefix + "continue_movement"] = req.continue_movement
+
+            sections_update_response.append(
+                messages.SectionStatus(section_index=req.section_index, status="ok")
+            )
+
+        self.update_sections(**sections_update_data)
+
+        return messages.BoardSectionsUpdateResponse(statuses=sections_update_response)

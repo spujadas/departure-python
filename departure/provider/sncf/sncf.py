@@ -58,7 +58,9 @@ def timetable_from_disruptions(disruptions):
         if "base_departure_time" in impacted_stop:
             # rewrite times from '162300' to '16:23'
             base_departure_time = impacted_stop["base_departure_time"]
-            base_departure_time = f"{base_departure_time[:2]}:{base_departure_time[2:4]}"
+            base_departure_time = (
+                f"{base_departure_time[:2]}:{base_departure_time[2:4]}"
+            )
             timetable_item["base_departure_time"] = base_departure_time
 
         timetable.append(timetable_item)
@@ -156,8 +158,9 @@ def next_trains(stop_area_id: str, timetable_for_all_trains: bool = False):
                 "base_departure_date_time"
             ]
             # extract times from date (formatted as "20200822T203600")
-            train_data["base_time"] = f"{base_departure_date_time[-6:-4]}:{base_departure_date_time[-4:-2]}"
-            
+            train_data[
+                "base_time"
+            ] = f"{base_departure_date_time[-6:-4]}:{base_departure_date_time[-4:-2]}"
 
         # get timetables for 2nd and following trains if requested
         if i == 0 or timetable_for_all_trains:

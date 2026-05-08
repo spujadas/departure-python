@@ -65,7 +65,7 @@ class BoardText:
             )
             output_pixels += [(x + x_size, y, c) for x, y, c in pixels]
             x_size += size[0]
-        y_size = size[1]
+            y_size = size[1]
         return output_pixels, (x_size, y_size)
 
     def colour_text_tabbed_row_pixels(self, text_row):

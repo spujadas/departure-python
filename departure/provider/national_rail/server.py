@@ -61,7 +61,7 @@ async def start_client(station: Station, request: Request):
     threading.Thread(
         target=request.app.board_client.run,
         args=[
-            view_model.ViewModelNationalRail_192_32_3_ProtocolBuffers,
+            view_model.ViewModelNationalRail_192_32_3_WebSocket,
             data_updater.DataUpdaterNationalRail,
             {"station_id": station_code},
         ],

@@ -14,13 +14,14 @@ def soap_service():
     client = soap_client()
 
     # if RATP_PROXY_SERVER is set, go through proxy server with authorised IP address
-    if 'RATP_PROXY_SERVER' in os.environ:
+    if "RATP_PROXY_SERVER" in os.environ:
         service = client.create_service(
             "{http://wsiv.ratp.fr}WsivSOAP11Binding",
-            f"{os.environ['RATP_PROXY_SERVER']}/wsiv/services/Wsiv")
+            f"{os.environ['RATP_PROXY_SERVER']}/wsiv/services/Wsiv",
+        )
 
         return service
-    
+
     # otherwise connect to RATP server directly
     return client.service
 
@@ -31,9 +32,7 @@ def get_lines_realtime_realm():
 
 
 def get_lines_by_code(code_query):
-    return soap_service().getLines(
-        line={"code": f"*{code_query}*", "realm": "r"}
-    )
+    return soap_service().getLines(line={"code": f"*{code_query}*", "realm": "r"})
 
 
 def get_directions(line_id):

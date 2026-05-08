@@ -70,7 +70,7 @@ async def start_client(station: Station, request: Request):
     threading.Thread(
         target=request.app.board_client.run,
         args=[
-            view_model.ViewModelNS192x32x3ToProtocolBuffers,
+            view_model.ViewModelNS_192_32_3_WebSocket,
             data_updater.DataUpdaterNS,
             {"station_code": station_code},
         ],
