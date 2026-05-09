@@ -16,7 +16,9 @@ router = APIRouter()
 
 class StopRequest(BaseModel):
     monitoring_ref: str
-    line_ref: str = None
+    line_refs: Optional[List[str]] = None
+    modes: Optional[List[str]] = None
+    direction: Optional[str] = None
 
 
 @router.get("/stops/{query}")
@@ -35,6 +37,7 @@ async def next_departures(
     line_ref: Optional[str] = None,
     line_refs: Optional[List[str]] = Query(default=None),
     modes: Optional[List[str]] = Query(default=None),
+    direction: Optional[str] = None,
 ):
     effective_line_refs = line_refs or ([line_ref] if line_ref else None)
     try:
@@ -42,6 +45,7 @@ async def next_departures(
             monitoring_ref,
             line_refs=effective_line_refs,
             modes=modes,
+            direction=direction,
         )
     except commons.IdfmException as e:
         logger.warning(str(e))
@@ -62,7 +66,9 @@ async def start_client(stop_request: StopRequest, request: Request):
             data_updater.DataUpdaterIdfm,
             {
                 "monitoring_ref": stop_request.monitoring_ref,
-                "line_ref": stop_request.line_ref,
+                "line_refs": stop_request.line_refs,
+                "modes": stop_request.modes,
+                "direction": stop_request.direction,
             },
         ],
     ).start()

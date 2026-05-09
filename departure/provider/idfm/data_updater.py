@@ -16,11 +16,15 @@ class DataUpdaterIdfm(data_updater.DataUpdater):
         data_refresh_delay_in_s: int,
         end_event: threading.Event,
         monitoring_ref: str,
-        line_ref: str = None,
+        line_refs: list = None,
+        modes: list = None,
+        direction: str = None,
     ):
         super().__init__(target_view_model, data_refresh_delay_in_s, end_event)
         self.monitoring_ref = monitoring_ref
-        self.line_ref = line_ref
+        self.line_refs = line_refs
+        self.modes = modes
+        self.direction = direction
         self.previous_departures = None
 
     def update(self):
@@ -28,7 +32,12 @@ class DataUpdaterIdfm(data_updater.DataUpdater):
         logger.info("data refresh started at %s", update_start_time)
 
         try:
-            departures = idfm.next_departures(self.monitoring_ref, self.line_ref)
+            departures = idfm.next_departures(
+                self.monitoring_ref,
+                line_refs=self.line_refs,
+                modes=self.modes,
+                direction=self.direction,
+            )
         except commons.IdfmException as e:
             logger.warning("%s - monitoring_ref %s", str(e), self.monitoring_ref)
             return

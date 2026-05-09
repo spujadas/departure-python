@@ -26,36 +26,53 @@ class ViewModelContentsIdfm(view_model.ViewModelContents):
     def contents_header(self, station_name: str, station_max_width: int, line_code: str):
         return self.pixels_header(station_name, station_max_width, line_code)
 
-    def text_array_departure(self, departure: dict, pos: int, destination_max_width: int):
+    @staticmethod
+    def _is_multiline(data: dict) -> bool:
+        codes = {d["line_code"] for d in data.get("departures", [])}
+        return len(codes) > 1
+
+    def _label(self, departure: dict, pos: int, show_line: bool) -> list:
+        if show_line:
+            return [departure["line_code"], "orange"]
+        return [helpers.ordinal_fr(pos), "orange"]
+
+    def text_array_departure(
+        self, departure: dict, pos: int, destination_max_width: int, show_line: bool = False
+    ):
+        label = self._label(departure, pos, show_line)
         if departure["mission_code"]:
             # RER / suburban: show mission code then time - destination
             return [
-                [helpers.ordinal_fr(pos), "orange"],
+                label,
                 [departure["mission_code"], "white"],
                 [departure["time"] + " - " + departure["destination"], "orange"],
             ]
         # metro / bus / tram: show destination then time
         return [
-            [helpers.ordinal_fr(pos), "orange"],
+            label,
             [departure["destination"], "orange", destination_max_width],
             ["", "orange"],
             [departure["time"], "white"],
         ]
 
-    def pixels_departure(self, departure: dict, pos: int, destination_max_width: int):
+    def pixels_departure(
+        self, departure: dict, pos: int, destination_max_width: int, show_line: bool = False
+    ):
         return self.board_text.colour_text_tabbed_row_pixels(
-            self.text_array_departure(departure, pos, destination_max_width)
+            self.text_array_departure(departure, pos, destination_max_width, show_line)
         )
 
     def contents_1st_departure(self, data: dict, destination_max_width: int):
         if not data["departures"]:
             return self.board_text.colour_text_pixels([["Pas de service", "orange"]])
-        return self.pixels_departure(data["departures"][0], 1, destination_max_width)
+        show_line = self._is_multiline(data)
+        return self.pixels_departure(data["departures"][0], 1, destination_max_width, show_line)
 
     def contents_2nd_departure(self, data: dict, destination_max_width: int):
         if len(data["departures"]) < 2:
             return [], (0, 0)
-        return self.pixels_departure(data["departures"][1], 2, destination_max_width)
+        show_line = self._is_multiline(data)
+        return self.pixels_departure(data["departures"][1], 2, destination_max_width, show_line)
 
     def contents_following_departures(
         self, data: dict, display_width: int, row_height: int, destination_max_width: int
@@ -69,12 +86,14 @@ class ViewModelContentsIdfm(view_model.ViewModelContents):
         if len(data["departures"]) < 3:
             return [], (0, 0)
 
+        show_line = self._is_multiline(data)
+
         if len(data["departures"]) == 3:
-            return self.pixels_departure(data["departures"][2], 3, destination_max_width)
+            return self.pixels_departure(data["departures"][2], 3, destination_max_width, show_line)
 
         return self.board_text.colour_text_tabbed_rows_pixels(
             [
-                self.text_array_departure(d, i + 3, destination_max_width)
+                self.text_array_departure(d, i + 3, destination_max_width, show_line)
                 for i, d in enumerate(data["departures"][2:])
             ],
             row_height=row_height,

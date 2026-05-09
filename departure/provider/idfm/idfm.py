@@ -1,4 +1,5 @@
 import datetime
+import unicodedata
 
 import pytz
 
@@ -68,11 +69,21 @@ def _navitia_id_to_monitoring_ref(navitia_id: str) -> str:
     return f"STIF:StopPoint:Q:{navitia_id}:"
 
 
+def _is_stif_ref(s: str) -> bool:
+    return s.upper().startswith("STIF:")
+
+
+def _normalize(s: str) -> str:
+    """Lowercase and strip accents for fuzzy substring matching."""
+    return unicodedata.normalize("NFD", s).encode("ascii", "ignore").decode().lower()
+
+
 def next_departures(
     monitoring_ref: str,
     line_ref: str = None,
     line_refs: list = None,
     modes: list = None,
+    direction: str = None,
 ) -> dict:
     commons.check_env_vars()
 
@@ -83,10 +94,14 @@ def next_departures(
     if line_ref and not line_refs:
         line_refs = [line_ref]
 
-    # Push a single-line filter to the API; fetch everything else and filter client-side
+    # Split into full STIF refs and human-friendly codes (e.g. "L", "A", "304")
+    stif_line_refs = [lr for lr in (line_refs or []) if _is_stif_ref(lr)]
+    code_filters = {lr.upper() for lr in (line_refs or []) if not _is_stif_ref(lr)}
+
+    # Push a single STIF ref to the API; fetch everything else and filter client-side
     api_line_ref = None
-    if line_refs and len(line_refs) == 1 and not modes:
-        api_line_ref = line_refs[0]
+    if stif_line_refs and len(stif_line_refs) == 1 and not code_filters and not modes:
+        api_line_ref = stif_line_refs[0]
 
     # Build set of Navitia commercial_mode IDs that match the requested modes
     allowed_commercial_modes = None
@@ -123,14 +138,19 @@ def next_departures(
         else:
             dep_line_ref = ""
 
-        # Client-side line filtering (applies only when multiple lines or modes requested)
-        if line_refs and dep_line_ref not in line_refs:
+        # STIF-ref client-side filter (when multiple STIF refs were requested)
+        if stif_line_refs and dep_line_ref not in stif_line_refs and not code_filters:
             continue
 
         # Navitia lookup gives human-readable code and commercial_mode for mode filtering
         line_info = _fetch_line_info(dep_line_ref) if dep_line_ref else {}
         dep_line_code = line_info.get("code", "")
         dep_modality = line_info.get("modality", "")
+
+        # Human code filter (e.g. "L", "A", "304") — applied after Navitia code lookup
+        if code_filters or stif_line_refs:
+            if dep_line_code.upper() not in code_filters and dep_line_ref not in stif_line_refs:
+                continue
 
         if allowed_commercial_modes and dep_modality not in allowed_commercial_modes:
             continue
@@ -159,6 +179,18 @@ def next_departures(
             "modality": dep_modality,
         })
 
+    # Collect unique destinations per line before direction filter (for CLI hint)
+    directions: dict = {}
+    for d in departures:
+        lc = d["line_code"] or "?"
+        if d["destination"] not in directions.get(lc, []):
+            directions.setdefault(lc, []).append(d["destination"])
+
+    # Direction filter: case-insensitive accent-normalised substring of destination
+    if direction:
+        needle = _normalize(direction)
+        departures = [d for d in departures if needle in _normalize(d["destination"])]
+
     # Top-level line_code for the 256-wide board header (single-line context only)
     top_line_code = ""
     if line_refs and len(line_refs) == 1 and departures:
@@ -169,6 +201,7 @@ def next_departures(
         "line_code": top_line_code,
         "departures": departures,
         "perturbations": "",
+        "directions": directions if not direction else {},
     }
 
 
