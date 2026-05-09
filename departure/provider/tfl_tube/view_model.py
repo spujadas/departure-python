@@ -66,7 +66,7 @@ class ViewModelContentsTflTube(view_model.ViewModelContents):
 
         # 3rd train if only 3 trains
         if len(next_trains) == 3:
-            return self.pixels_single_line(next_trains[1], "3")
+            return self.pixels_single_line(next_trains[2], "3")
 
         # 3rd-4th trains if more than 3 trains
         return self.board_text.colour_text_tabbed_rows_pixels(
@@ -118,7 +118,7 @@ class ViewModelContentsTflTube_192_32_3(ViewModelContentsTflTube):
         p0, s0 = self.contents_1st_train(next_trains)
         p1, s1 = self.contents_2nd_train(next_trains)
         p2, s2 = self.contents_following_trains(next_trains, self.row_height)
-        a2 = S.SCROLL_V if len(next_trains) > 2 else S.STATIC
+        a2 = S.SCROLL_V if len(next_trains) > 3 else S.STATIC
 
         return [
             view_model.SectionUpdate(0, p0, s0),
@@ -170,7 +170,7 @@ class ViewModelContentsTflTube_256_51_4(ViewModelContentsTflTube):
         p1, s1 = self.contents_1st_train(next_trains)
         p2, s2 = self.contents_2nd_train(next_trains)
         p3, s3 = self.contents_following_trains(next_trains, self.row_height)
-        a3 = S.SCROLL_V if len(next_trains) > 2 else S.STATIC
+        a3 = S.SCROLL_V if len(next_trains) > 3 else S.STATIC
 
         return [
             view_model.SectionUpdate(0, p0, s0),
