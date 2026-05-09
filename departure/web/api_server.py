@@ -11,10 +11,8 @@ from starlette.responses import FileResponse
 
 import departure.provider.national_rail.server as national_rail_server
 import departure.provider.idfm.server as idfm_server
-import departure.provider.ratp.server as ratp_server
 import departure.provider.sncf.server as sncf_server
 import departure.provider.tfl_tube.server as tfl_tube_server
-import departure.provider.transilien.server as transilien_server
 import departure.provider.ns.server as ns_server
 from departure.board import board_client
 from departure.commons.log import init_logging
@@ -33,10 +31,8 @@ app.board_client = board_client.BoardClient()
 ### API routes first
 app.include_router(national_rail_server.router, prefix="/national-rail")
 app.include_router(idfm_server.router, prefix="/idfm")
-app.include_router(ratp_server.router, prefix="/ratp")
 app.include_router(sncf_server.router, prefix="/sncf")
 app.include_router(tfl_tube_server.router, prefix="/tfl-tube")
-app.include_router(transilien_server.router, prefix="/transilien")
 app.include_router(ns_server.router, prefix="/ns")
 
 
