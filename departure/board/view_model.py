@@ -110,17 +110,13 @@ class ViewModelWebSocket(ViewModelRenderer):
     def send_sections(self, section_updates: List[SectionUpdate]) -> None:
         self.send_message([self._build_request(su) for su in section_updates])
 
-    def send_message(
-        self, requests_data
-    ):  # noqa: E501  # call this; send_grpc_message is a deprecated alias
+    def send_message(self, requests_data):
         req = messages.BoardSectionsUpdateRequest(requests=requests_data)
         try:
             self.ws.send(messages.encode(req))
-            self.ws.recv()  # consume response (status check can be added here)
+            self.ws.recv()
         except Exception:  # pylint: disable=broad-except
             logger.warning("connection to board failed")
-
-    send_grpc_message = send_message  # deprecated — rename call sites to send_message
 
 
 class ViewModel:

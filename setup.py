@@ -27,8 +27,6 @@ setup(
     },
     install_requires=[
         "requests",
-        "protobuf",
-        "grpcio",
         "bdflib",
         "click",
         "uvicorn",

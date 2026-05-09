@@ -72,7 +72,7 @@ async def start_client(station: Station, request: Request):
         args=[
             view_model.ViewModelNS_192_32_3_WebSocket,
             data_updater.DataUpdaterNS,
-            {"station_code": station_code},
+            {"station_ns_code": station_code},
         ],
     ).start()
 

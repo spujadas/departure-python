@@ -2,8 +2,6 @@ import threading
 
 import departure.board.board as board
 import departure.board.movement as movement
-import departure.board.departure_pb2 as departure_pb2
-import departure.board.protobuf as protobuf
 import departure.board.messages as messages
 
 
@@ -115,63 +113,6 @@ class BoardUpdater_192_32_3_Rows_Native(BoardUpdater_192_32_3_Rows):
             bottom_section_content,
             bottom_section_movement,
             bottom_section_continue_movement,
-        )
-
-
-class BoardUpdater_192_32_3_Rows_From_ProtocolBuffers(BoardUpdater_192_32_3_Rows):
-    def update(
-        self,
-        board_sections_update_request: departure_pb2.BoardSectionsUpdateRequest,
-    ) -> departure_pb2.BoardSectionsUpdateResponse:
-
-        sections_update_data = {}
-        sections_update_response = []
-
-        for req in board_sections_update_request.requests:
-            if req.section_index == 0:
-                section_prefix = "top_section_"
-            elif req.section_index == 1:
-                section_prefix = "middle_section_"
-            elif req.section_index == 2:
-                section_prefix = "bottom_section_"
-            else:  # invalid section
-                sections_update_response.append(
-                    # pylint: disable=E1101
-                    departure_pb2.BoardSectionOperationStatus(
-                        section_index=req.section_index,
-                        status=departure_pb2.BoardSectionOperationStatus.SECTION_NOEXISTS,
-                    )
-                )
-                continue
-
-            # content
-            sections_update_data[
-                section_prefix + "content"
-            ] = protobuf.deserialise_BoardSectionContent(req.content)
-
-            # movement
-            section_movement = protobuf.deserialise_RepeatedMovement(req.movement)
-            if section_movement is not None:
-                sections_update_data[section_prefix + "movement"] = section_movement
-
-            # continue movement
-            sections_update_data[
-                section_prefix + "continue_movement"
-            ] = req.continue_movement
-
-            # response
-            # pylint: disable=E1101
-            sections_update_response.append(
-                departure_pb2.BoardSectionOperationStatus(
-                    section_index=req.section_index,
-                    status=departure_pb2.BoardSectionOperationStatus.OK,
-                )
-            )
-
-        self.update_sections(**sections_update_data)
-
-        return departure_pb2.BoardSectionsUpdateResponse(
-            status=sections_update_response
         )
 
 
