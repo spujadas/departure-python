@@ -26,10 +26,10 @@ def api_request(url: str):
         logger.warning("SNCF API HTTP request error: %s", str(e))
         return None
 
-    # process response
     if response.status_code == 200:
         return json.loads(response.content.decode("utf-8"))
 
+    logger.warning("SNCF API HTTP %d: %s", response.status_code, response.text[:200])
     return None
 
 

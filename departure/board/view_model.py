@@ -70,11 +70,12 @@ class ViewModelWebSocket(ViewModelRenderer):
     def _build_request(self, su: SectionUpdate) -> messages.BoardSectionUpdateRequest:
         if su.animation == SectionAnimation.SCROLL_H:
             w, h = su.size
+            total_w = w + su.right_padding
             return messages.BoardSectionUpdateRequest(
                 section_index=su.index,
                 content=messages.BoardSectionContent(
-                    pixels=messages.pixels_to_bytes(su.pixels, w, h),
-                    w=w + su.right_padding,
+                    pixels=messages.pixels_to_bytes(su.pixels, total_w, h),
+                    w=total_w,
                     h=h,
                     repeat_x=True,
                     repeat_y=False,

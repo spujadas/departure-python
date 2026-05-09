@@ -1,0 +1,3270 @@
+  stop area id  name
+--------------  -------------------------------------------------------
+      71742170  Gare routière de Canfranc
+      82001000  Luxembourg
+      85015008  Martigny
+      85015610  Vernayaz
+      85015628  Salvan
+      85015636  Les Marecottes
+      85015644  Tretien
+      85015651  Finhaut
+      85015669  Le Châtelard Gietroz
+      85303032  Les Fumeaux
+      85303347  La Médettaz
+      87000028  Sevenans
+      87000032  Le Mans Hospital
+      87000042  Mancelles
+      87000043  Massy ZAC de la Bonde
+      87000044  Champlan
+      87000045  Bailly
+      87000046  Saint Cyr ZAC
+      87000047  Massy ZAC du Pileu
+      87000048  Achères Chène Feuillu
+      87000050  La Couronne
+      87001479  Aéroport Charles de Gaulle 2 TGV
+      87009696  La Douzillère
+      87109306  Lille CHR
+      87111278  Porte de Clichy
+      87111849  Marne-la-Vallée Chessy
+      87111864  Balsièges Bourg
+      87113001  Paris Est
+      87113209  Pantin
+      87113217  Noisy-le-Sec
+      87113407  Bondy
+      87113472  Le Raincy - Villemomble - Montfermeil
+      87113514  Gagny
+      87113522  Le Chénay Gagny
+      87113696  Rosny Bois Perrier
+      87113704  Rosny-sous-Bois
+      87113712  Val de Fontenay
+      87113746  Nogent - Le Perreux
+      87113779  Les Boullereaux Champigny
+      87113795  Villiers-sur-Marne - Le Plessis-Trévise
+      87113803  Les Yvris Noisy-le-Grand
+      87113845  Les Coquetiers
+      87113852  Les Pavillons-sous-Bois
+      87113860  Gargan
+      87113878  Allée de la Tour Rendez-Vous
+      87113886  L'Abbaye
+      87113894  Freinville Sevran
+      87115873  Champbenoist Poigny
+      87116012  Gretz-Armainvilliers
+      87116020  Ozoir-la-Ferrière
+      87116038  Roissy-en-Brie
+      87116046  Émerainville - Pontault-Combault
+      87116079  Verneuil-l'Étang
+      87116087  Mormant
+      87116095  Nangis
+      87116103  Meaux
+      87116111  Chelles - Gournay
+      87116137  Longueville
+      87116160  Provins
+      87116178  Sainte-Colombe Septveilles
+      87116210  Tournan
+      87116228  Marles-en-Brie
+      87116244  Mortcerf
+      87116269  Guérard - La Celle-sur-Morin
+      87116277  Faremoutiers - Pommeuse
+      87116285  Mouroux
+      87116293  Vaires - Torcy
+      87116301  Coulommiers
+      87116319  Lagny - Thorigny
+      87116327  Esbly
+      87116343  Chailly-Boissy-Le Châtel
+      87116368  St-Siméon
+      87116384  Jouy-sur-Morin-Le Marais
+      87116392  La Ferté-Gaucher
+      87116400  Montry - Condé
+      87116491  Trilport
+      87116509  Changis - Saint-Jean
+      87116517  La Ferté-sous-Jouarre
+      87116558  Nanteuil - Saâcy
+      87116566  Nogent-l'Artaud - Charly
+      87116574  Chézy-sur-Marne
+      87116582  Château-Thierry
+      87116616  Isles - Armentières - Congis
+      87116632  Lizy-sur-Ourcq
+      87116640  Crouy-sur-Ourcq
+      87116665  Mareuil-sur-Ourcq
+      87116673  La Ferté-Milon
+      87116681  Neuilly-Saint-Front
+      87116699  Oulchy - Breny
+      87116731  Couilly - Saint-Germain - Quincy
+      87116749  Villiers Montbarbin
+      87116772  Crécy-la-Chapelle
+      87116897  Les Champs-Forts
+      87118000  Troyes
+      87118158  Romilly-sur-Seine
+      87118190  Nogent-sur-Seine
+      87118257  Vendeuvre
+      87118299  Bar-sur-Aube
+      87131961  Brion - Montréal-la-Cluse
+      87141002  Nancy
+      87141010  Jarville-la-Malgrange
+      87141036  Foug
+      87141044  Toul
+      87141051  Fontenoy-sur-Moselle
+      87141069  Liverdun
+      87141077  Frouard
+      87141085  Champigneulles
+      87141093  Laneuveville-devant-Nancy
+      87141101  Varangéville - Saint-Nicolas
+      87141119  Dombasle-sur-Meurthe
+      87141127  Rosières-aux-Salines
+      87141135  Blainville - Damelevières
+      87141143  Mont-sur-Meurthe
+      87141150  Lunéville
+      87141200  Einvaux
+      87141218  Bayon
+      87141291  Neufchâteau
+      87141374  Saint-Clément - Laronxe
+      87141382  Chenevières
+      87141390  Ménil Flin
+      87141408  Azerailles
+      87141416  Baccarat
+      87141424  Bertrichamps
+      87141432  Thiaville
+      87141473  Houdemont
+      87141481  Ludres
+      87141499  Messein
+      87141507  Neuves-Maisons
+      87141523  Pont-Saint-Vincent
+      87141531  Bainville-sur-Madon
+      87141549  Xeuilley
+      87141556  Pierreville
+      87141564  Pulligny - Autrey
+      87141572  Ceintrey
+      87141598  Tantonville
+      87141606  Vézelise
+      87141622  Praye sous Vaudémont
+      87141648  Diarville
+      87141788  Pompey
+      87141796  Marbache
+      87141804  Belleville
+      87141812  Dieulouard
+      87141820  Pont-à-Mousson
+      87142000  Chaumont
+      87142091  Langres
+      87142109  Lorraine TGV
+      87142125  Culmont - Chalindrey
+      87142224  Bologne
+      87142232  Vignory
+      87142240  Froncles
+      87142265  Gudmont
+      87142273  Donjeux
+      87142364  Andilly
+      87142406  Merrey
+      87142497  Damblain
+      87143024  Vraincourt
+      87144006  Épinal
+      87144014  Saint-Dié-des-Vosges
+      87144030  Docelles - Cheniménil
+      87144048  Lépanges
+      87144055  Charmes
+      87144063  Vincey
+      87144071  Châtel - Nomexy
+      87144089  Igney
+      87144097  Thaon
+      87144105  Raves - Ban-de-Laveline
+      87144121  Xertigny
+      87144147  Bains-les-Bains
+      87144154  Bruyères
+      87144162  Laveline-devant-Bruyères
+      87144188  Biffontaine
+      87144196  Corcieux Vanémont
+      87144204  Poussay
+      87144212  Mirecourt
+      87144220  Hymont - Mattaincourt
+      87144279  Vittel
+      87144287  Contrexéville
+      87144295  Martigny-les-Bains
+      87144303  Lamarche
+      87144311  Rozières-sur-Mouzon
+      87144329  Lesseux - Frapelle
+      87144345  Provenchères-sur-Fave
+      87144386  Colroy - Lubine
+      87144410  Arches
+      87144428  Pouxeux
+      87144436  Éloyes
+      87144451  Remiremont
+      87144477  Saint-Léonard
+      87144626  Raon-l'Étape
+      87144642  Étival-Clairefontaine
+      87144683  Saint-Michel-sur-Meurthe
+      87146217  Saint-Nabord
+      87147322  Meuse TGV
+      87151167  Gare routière de Candé
+      87151589  Le Chatelard Frontière
+      87159947  Ker Lann
+      87164780  Stade de France Saint-Denis
+      87164798  La Plaine Stade de France - Saint-Denis - Aubervilliers
+      87171009  Reims
+      87171256  Montbré
+      87171264  Trois-Puits
+      87171272  Reims Maison Blanche
+      87171298  Muizon
+      87171314  Jonchery-sur-Vesle
+      87171322  Breuil - Romain
+      87171330  Fismes
+      87171348  Bazoches
+      87171355  Mont-Notre-Dame
+      87171371  Fère-en-Tardenois
+      87171462  Bazancourt
+      87171512  Dormans
+      87171553  Épernay
+      87171561  Ay
+      87171579  Avenay
+      87171587  Germaine
+      87171595  Rilly-la-Montagne
+      87171611  Val-de-Vesle
+      87171629  Prunay
+      87171637  Sillery
+      87171645  Sept-Saulx
+      87171702  Aguilcourt - Variscourt
+      87171710  Courcy - Brimont
+      87171728  Loivre
+      87171736  Guignicourt
+      87171744  Amifontaine
+      87171751  Saint-Erme
+      87171769  Coucy-lès-Eppes
+      87171926  Champagne-Ardenne TGV
+      87172007  Charleville-Mézières
+      87172023  Nouzonville
+      87172031  Joigny-sur-Meuse
+      87172049  Bogny-sur-Meuse
+      87172056  Monthermé
+      87172064  Deville
+      87172072  Laifour
+      87172080  Revin
+      87172098  Fumay
+      87172106  Haybes
+      87172114  Vireux-Molhain
+      87172122  Aubrives
+      87172130  Givet
+      87172155  Mohon
+      87172171  Poix-Terron
+      87172189  Lumes
+      87172213  Nouvion-sur-Meuse
+      87172221  Vrigne-Meuse
+      87172239  Donchery
+      87172254  Sedan
+      87172262  Amagne - Lucquy
+      87172270  Rethel
+      87172353  Carignan
+      87172544  Liart
+      87172858  Anchamps
+      87172874  Fépin
+      87174003  Châlons-en-Champagne
+      87174276  Vitry-le-François
+      87174326  Blesme - Haussignémont
+      87174409  Mourmelon-le-Petit
+      87174433  Bouy
+      87174441  Saint-Hilaire-au-Temple
+      87174821  Suippes
+      87174870  Sainte-Menehould
+      87175000  Saint-Dizier
+      87175018  Revigny
+      87175042  Bar-le-Duc
+      87175067  Nançois - Tronville
+      87175075  Fronville
+      87175091  Joinville
+      87175117  Chevillon
+      87175133  Bayard
+      87175141  Eurville
+      87175208  Villiers-en-Lieu
+      87175216  St-Eulien
+      87175240  Lérouville
+      87175257  Commercy
+      87175711  Les Islettes
+      87175737  Clermont-en-Argonne
+      87175778  Verdun
+      87175794  Étain
+      87175828  Pagny-sur-Meuse
+      87181016  Saint-Louis la Chaussée
+      87181024  Hasenrain
+      87181032  Brunstatt
+      87181040  Flaxlanden
+      87181057  Tagolsheim
+      87181065  Walheim
+      87181073  Ballersdorf
+      87181081  Valdieu
+      87181131  Graffenwald
+      87181222  Colmar Saint-Joseph
+      87181289  Vieux-Thann Zone Industrielle
+      87181552  Saint-Gilles Lycée Haut-Rhin
+      87182014  Colmar
+      87182055  Mulhouse Dornach
+      87182063  Mulhouse
+      87182071  Rixheim
+      87182089  Habsheim
+      87182105  Sierentz
+      87182113  Bartenheim
+      87182139  Saint-Louis
+      87182196  Zillisheim
+      87182204  Illfurth
+      87182238  Altkirch
+      87182253  Dannemarie
+      87182279  Ribeauvillé
+      87182329  Herrlisheim-près-Colmar
+      87182337  Rouffach
+      87182345  Logelbach
+      87182352  Turckheim
+      87182360  Walbach
+      87182378  Wihr-au-Val - Soultzbach
+      87182386  Gunsbach - Griesbach
+      87182394  Munster
+      87182402  Ranspach
+      87182410  Cernay
+      87182543  Luttenbach-près-Munster
+      87182550  Vieux-Thann
+      87182568  Thann
+      87182576  Bitschwiller
+      87182584  Willer-sur-Thur
+      87182592  Moosch
+      87182600  Saint-Amarin
+      87182618  Wesserling
+      87182626  Fellering
+      87182634  Oderen
+      87182642  Kruth
+      87182659  Breitenbach
+      87182667  Lutterbach
+      87182675  Richwiller
+      87182683  Wittelsheim
+      87182691  Staffelfelden
+      87182709  Bollwiller
+      87182717  Raedersheim
+      87182725  Merxheim
+      87182733  Muhlbach-sur-Munster
+      87182816  Metzeral
+      87182824  Ile Napoléon
+      87182840  Bantzenheim
+      87182881  Thann Saint-Jacques
+      87184002  Belfort
+      87184200  Bas Évette
+      87184242  Trois Chênes
+      87184259  Chèvremont
+      87184267  Petit-Croix
+      87184275  Montreux-Vieux
+      87184408  Meroux
+      87184424  Morvillars
+      87184432  Grandvillars
+      87184440  Delle
+      87184507  Héricourt
+      87184523  Montbéliard
+      87184531  Voujeaucourt
+      87184556  Colombier-Fontaine
+      87184572  L'Isle-sur-le-Doubs
+      87184622  Clerval
+      87185009  Vesoul
+      87185249  Lure
+      87185314  Ronchamp
+      87185348  Champagney
+      87185595  Luxeuil-les-Bains
+      87185629  Aillevillers
+      87191007  Thionville
+      87191098  Walygator parc
+      87191106  Maizières-lès-Metz
+      87191114  Hagondange
+      87191130  Uckange
+      87191163  Hettange-Grande
+      87191239  Hayange
+      87191304  Yutz
+      87191312  Kuntzig
+      87191320  Distroff
+      87191338  Metzervisse
+      87191346  Kédange
+      87191353  Hombourg-Budange
+      87191379  Ébersviller
+      87191387  Anzeling
+      87191395  Freistroff
+      87191460  Sarreguemines-Est
+      87191601  Basse-Ham
+      87191619  Koenigsmacker
+      87191627  Malling
+      87191635  Sierck-les-Bains
+      87191643  Apach
+      87191684  Auboué
+      87191692  Homécourt
+      87191700  Joeuf
+      87191718  Moyeuvre-Grande
+      87191734  Rombas - Clouange
+      87191742  Gandrange - Amnéville
+      87192039  Metz Ville
+      87192070  Metz Nord
+      87192088  Woippy
+      87192203  Peltre
+      87192211  Courcelles-sur-Nied
+      87192229  Sanry-sur-Nied
+      87192237  Rémilly
+      87192286  Morhange
+      87192302  Bénestroff
+      87192401  Ars-sur-Moselle
+      87192419  Ancy-sur-Moselle
+      87192427  Novéant-sur-Moselle
+      87192435  Onville
+      87192468  Pagny-sur-Moselle
+      87192476  Vandières
+      87192658  Baroncourt
+      87192666  Conflans - Jarny
+      87192724  Hatrize
+      87192732  Valleroy - Moineville
+      87193003  Forbach
+      87193177  Bouzonville
+      87193250  Béning
+      87193276  Hombourg-Haut
+      87193318  Saint-Avold
+      87193342  Teting
+      87193359  Faulquemont
+      87193383  Herny
+      87193516  Farébersviller
+      87193524  Farschviller
+      87193540  Hundling
+      87193615  Sarreguemines
+      87193623  Rémelfing
+      87193631  Sarreinsming
+      87193649  Zetting
+      87193656  Wittring
+      87193664  Kalhausen
+      87193672  Herbitzheim
+      87193714  Sarralbe
+      87193771  Woelfling-lès-Sarreguemines
+      87193789  Rohrbach-lès-Bitche
+      87193797  Petit-Réderching
+      87193805  Enchenberg
+      87193813  Lemberg
+      87193821  Bitche
+      87194001  Longwy
+      87194209  Montmédy
+      87194274  Longuyon
+      87194357  Audun-le-Roman
+      87194555  Audin-le-Tiche
+      87208553  Casino Lacroix Laval
+      87212027  Strasbourg
+      87212100  Mundolsheim
+      87212118  Vendenheim
+      87212126  Stephansfeld
+      87212134  Brumath
+      87212142  Mommenheim
+      87212159  Schwindratzheim
+      87212167  Hochfelden
+      87212175  Wilwisheim
+      87212183  Dettwiller
+      87212191  Strasbourg Roethig
+      87212209  Steinbourg
+      87212217  Zornhoff Monswiller
+      87212225  Saverne
+      87212241  Graffenstaden
+      87212258  Geispolsheim
+      87212266  Fegersheim - Lipsheim
+      87212274  Limersheim
+      87212308  Bischheim
+      87212316  La Wantzenau
+      87212324  Kilstett
+      87212332  Gambsheim
+      87212340  Herrlisheim
+      87212357  Drusenheim
+      87212365  Sessenheim
+      87212373  Rountzenheim
+      87212407  Roeschwoog
+      87212415  Roppenheim
+      87212423  Beinheim
+      87212431  Seltz
+      87212449  Munchhausen
+      87212456  Mothern
+      87212464  Lauterbourg
+      87213058  Haguenau
+      87213108  Schweighouse-sur-Moder
+      87213165  Obermodern
+      87213207  Mertzwiller
+      87213223  Gundershoffen
+      87213249  Reichshoffen
+      87213256  Niederbronn-les-Bains
+      87213405  Walbourg
+      87213413  Hoelschloch
+      87213421  Soultz-sous-Forêts
+      87213447  Hoffen
+      87213454  Hunspach
+      87213462  Riedseltz
+      87213470  Wissembourg
+      87213603  Marienthal
+      87213611  Bischwiller
+      87213660  Kurtzenhouse
+      87213678  Weyersheim
+      87213686  Hoerdt
+      87213744  Wingen-sur-Moder
+      87213785  Ingwiller
+      87214056  Sélestat
+      87214106  Ebersheim
+      87214114  Kogenheim
+      87214122  Benfeld
+      87214130  Matzenheim
+      87214148  Erstein
+      87214205  Scherwiller
+      87214213  Dambach-la-Ville
+      87214221  Epfig
+      87214239  Eichhoffen
+      87214247  Barr
+      87214254  Gertwiller
+      87214270  Goxwiller
+      87214288  Obernai
+      87214296  Bischoffsheim
+      87214320  Rosheim
+      87214338  Dorlisheim
+      87214502  Lingolsheim
+      87214510  Holtzheim
+      87214528  Entzheim Aéroport
+      87214536  Duppigheim
+      87214544  Duttlenheim
+      87214551  Dachstein
+      87214577  Molsheim
+      87214585  Mutzig
+      87214593  Gresswiller
+      87214627  Heiligenberg - Mollkirch
+      87214635  Urmatt
+      87214643  Mullerhof
+      87214650  Lutzelhouse
+      87214676  Wisches
+      87214684  Russ Hersbach
+      87214692  Schirmeck - La Broque
+      87214726  Rothau
+      87214734  Fouday
+      87214742  Saint-Blaise-la-Roche Poutay
+      87214759  Saulxures
+      87214775  Bourg-Bruche
+      87214783  Saales
+      87215012  Sarrebourg
+      87215079  Réding
+      87215103  Igney - Avricourt
+      87215160  Lutzelbourg
+      87215335  Berthelming
+      87215459  Sarre-Union
+      87215483  Schopperten
+      87215491  Keskastel
+      87215632  Oermingen
+      87215640  Voellerdingen
+      87215657  Domfessel
+      87215665  Diemeringen
+      87215699  Tieffenbach - Struth
+      87223263  Lille Europe
+      87235317  Ravezies
+      87249789  La Ferrière
+      87271007  Paris Gare du Nord
+      87271015  Saint-Denis
+      87271023  Paris Gare du Nord
+      87271031  Paris Gare du Nord
+      87271122  Épinay - Villetaneuse
+      87271148  Épinay-sur-Seine
+      87271163  Pierrefitte - Stains
+      87271171  La Barre Ormesson
+      87271205  Gennevilliers
+      87271247  Saint-Ouen
+      87271304  La Courneuve - Aubervilliers
+      87271395  Le Bourget
+      87271403  Drancy
+      87271411  Aulnay-sous-Bois
+      87271429  Sevran - Livry
+      87271437  Vert Galant
+      87271445  Sevran Beaudottes
+      87271452  Villepinte
+      87271460  Aéroport Charles de Gaulle 1
+      87271478  Le Blanc-Mesnil
+      87271486  Parc des Expositions
+      87271494  Aéroport Charles de Gaulle 2 TGV
+      87271510  Villeparisis - Mitry-le-Neuf
+      87271528  Mitry - Claye
+      87271536  Dammartin - Juilly - Saint-Mard
+      87271551  Le Plessis-Belleville
+      87271577  Nanteuil-le-Haudouin
+      87271585  Ormoy-Villers
+      87271593  Crépy-en-Valois
+      87271601  Vaumoise
+      87271734  Villers-Cotterêts
+      87271775  Longpont
+      87271783  Vierzy
+      87271817  Soissons
+      87271874  Crouy
+      87271882  Margival
+      87272013  Jaux
+      87272021  Villaines
+      87272039  Seugy
+      87272047  Compans
+      87272054  Thieux - Nantouillet
+      87272062  Choisy-au-Bac
+      87272096  Esches
+      87272146  Les Grésillons
+      87272195  Longueil-Annel
+      87272203  Pont-l'Évêque-sur-Oise
+      87272286  Corcy
+      87276006  Creil
+      87276022  Enghien-les-Bains
+      87276030  Champ de Courses d'Enghien
+      87276055  Ermont - Eaubonne
+      87276063  Cernay
+      87276071  Franconville - Le Plessis-Bouchard
+      87276089  Montigny - Beauchamp
+      87276097  Pierrelaye
+      87276105  Saint-Ouen-l'Aumône
+      87276113  Chantilly - Gouvieux
+      87276139  Pontoise
+      87276147  Épluches
+      87276154  Pont Petit
+      87276162  Chaponval
+      87276170  Saint-Gratien
+      87276188  Sannois
+      87276196  Garges - Sarcelles
+      87276204  Laigneville
+      87276212  Liancourt - Rantigny
+      87276220  Villiers-le-Bel - Gonesse - Arnouville
+      87276238  Les Noues
+      87276246  Goussainville
+      87276253  Louvres
+      87276261  Survilliers - Fosses
+      87276279  Orry-la-Ville - Coye
+      87276287  La Borne Blanche
+      87276303  Longueil-Sainte-Marie
+      87276311  Chevrières
+      87276329  Pont-Sainte-Maxence
+      87276345  Deuil - Montmagny
+      87276352  Rieux - Angicourt
+      87276360  Groslay
+      87276378  Villers-Saint-Paul
+      87276386  Sarcelles - Saint-Brice
+      87276394  Écouen - Ézanville
+      87276402  Saint-Leu-d'Esserent
+      87276410  Précy-sur-Oise
+      87276436  Domont
+      87276444  Boran-sur-Oise
+      87276451  Bruyères-sur-Oise
+      87276469  Persan - Beaumont
+      87276485  Bouffémont - Moisselles
+      87276493  Montsoult - Maffliers
+      87276501  Presles - Courcelles
+      87276519  Champagne-sur-Oise
+      87276527  L'Isle-Adam - Parmain
+      87276535  Valmondois
+      87276543  Auvers-sur-Oise
+      87276550  Belloy - Saint-Martin
+      87276568  Viarmes
+      87276576  Luzarches
+      87276584  Ermont Halte
+      87276592  Gros Noyer Saint-Prix
+      87276600  Saint-Leu-la-Forêt
+      87276618  Montataire
+      87276626  Vaucelles
+      87276634  Taverny
+      87276642  Bessancourt
+      87276659  Frépillon
+      87276667  Méry-sur-Oise
+      87276675  Mériel
+      87276691  Compiègne
+      87276717  Bornel - Belle-Église
+      87276725  Chambly
+      87276733  Le Meux - Lacroix-Saint-Ouen
+      87276741  Thourotte
+      87276758  Nointel - Mours
+      87276766  Ribécourt
+      87276774  Ourscamps
+      87276782  Noyon
+      87278259  Mérignac Arlac
+      87281006  Dunkerque
+      87281055  Croix l'Allumette
+      87281071  Calais - Fréthun
+      87281105  Bergues
+      87281113  Esquelbecq
+      87281121  Arnèke
+      87281139  Cassel
+      87281246  Gravelines
+      87281279  Bourbourg
+      87281311  Grande-Synthe
+      87281337  Courghain
+      87281402  Coudekerque-Branche
+      87281410  Pont d'Ardres
+      87281428  Audruicq
+      87281436  Watten - Éperlecques
+      87281444  Saint-Omer
+      87281451  Renescure
+      87281469  Ebblinghem
+      87281873  Magenta
+      87281899  Haussmann Saint-Lazare
+      87282624  Lyon Jean Macé
+      87286005  Lille Flandres
+      87286062  Hellemmes
+      87286096  Haubourdin
+      87286112  Loos lez Lille
+      87286146  Armentières
+      87286161  Steenwerck
+      87286179  Bailleul
+      87286187  La Madeleine
+      87286195  Saint-André
+      87286203  Strazeele
+      87286229  Wambrechies
+      87286245  Quesnoy-sur-Deûle
+      87286260  Comines
+      87286278  Pérenchies
+      87286302  Hazebrouck
+      87286401  Santes
+      87286419  Wavrin
+      87286427  La Fontaine
+      87286435  Don - Sainghin
+      87286500  Phalempin
+      87286518  Seclin
+      87286526  Wattignies - Templemars
+      87286534  Ronchin
+      87286542  Tourcoing
+      87286567  Rosult
+      87286575  Landas
+      87286583  Orchies
+      87286609  Nomain
+      87286625  Templeuve
+      87286641  Fretin
+      87286716  Croix - Wasquehal
+      87286732  Roubaix
+      87286740  Tressin
+      87286781  Cysoing
+      87286807  Genech
+      87286815  Nomain Ouvignies
+      87286831  Pont de bois
+      87286849  Lesquin
+      87286856  Annappes
+      87286864  Ascq
+      87286872  Baisieux
+      87287102  Lezennes
+      87287128  Mont de Terre
+      87287151  Nieppe
+      87287169  Marquette
+      87287185  Deûlémont
+      87287193  Sainte-Marguerite
+      87287219  Anstaing
+      87287235  Bouvines
+      87287243  Cobrieux
+      87287250  Lille Porte de Douai
+      87287276  Ennevelin
+      87287292  Nortkerque
+      87287300  Ruminghem
+      87295006  Maubeuge
+      87295014  Jeumont
+      87295022  Recquignies
+      87295048  Fourmies
+      87295055  Anor
+      87295063  Hirson
+      87295220  Le Cateau
+      87295535  Louvroil
+      87295543  Sous le Bois
+      87295568  Hautmont
+      87295600  Aulnoye-Aymeries
+      87295642  Landrecies
+      87295667  Ors
+      87295709  Sains-du-Nord
+      87295725  Avesnelles
+      87295733  Avesnes
+      87295774  Dompierre
+      87295790  Leval
+      87295808  Berlaimont
+      87295857  Le Quesnoy
+      87296004  Saint-Quentin
+      87296012  Laon
+      87296095  Marle sur Serre
+      87296129  Vervins
+      87296145  Origny-en-Thiérache
+      87296152  Crépy - Couvron
+      87296178  Clacy - Mons
+      87296244  Busigny
+      87296269  Bohain
+      87296293  Fresnoy-le-Grand
+      87296418  Montescourt
+      87296434  Mennessis
+      87296442  Tergnier
+      87296459  Appilly
+      87296566  Anizy - Pinon
+      87296608  Versigny
+      87296616  Chauny
+      87296632  La Fère
+      87296871  Flavy-le-Martel
+      87297051  Viry-Noureuil
+      87297069  Jussy
+      87297085  La Bouteille
+      87297101  La Neuville-sous-Laon
+      87297119  Verneuil-sur-Serre
+      87297143  Dercy - Froidmont
+      87297150  Voyenne
+      87297283  Vauxaillon
+      87297291  Barenton-Bugny
+      87297515  Les Bons Pères
+      87297523  Hachette
+      87297531  Saint-Hilaire
+      87300822  Belfort - Montbéliard TGV
+      87300863  Besançon Franche-Comté TGV
+      87303875  Ingersheim Cité Scolaire
+      87313049  Longueau
+      87313056  Corbie
+      87313064  Méricourt - Ribemont
+      87313072  Albert
+      87313080  Saint-Roch
+      87313098  Ailly-sur-Somme
+      87313106  Picquigny
+      87313114  Hangest-sur-Somme
+      87313122  Longpré-les-Corps-Saints
+      87313130  Pont-Remy
+      87313213  Boves
+      87313221  Ailly-sur-Noye
+      87313239  La Faloise
+      87313247  Breteuil
+      87313262  Gannes
+      87313270  Saint-Just-en-Chaussée
+      87313288  Saint-Remy-en-l'Eau
+      87313296  Avrechy
+      87313304  Clermont de l'Oise
+      87313320  Moreuil
+      87313338  Hargicourt - Pierrepont
+      87313346  Montdidier
+      87313353  Tricot
+      87313379  Namps - Quevauvillers
+      87313387  Estrées-Saint-Denis
+      87313395  Poix-de-Picardie
+      87313403  Rémy
+      87313437  Villers-Bretonneux
+      87313445  Marcelcave
+      87313452  Guillaucourt
+      87313460  Rosières
+      87313478  Chaulnes
+      87313486  Nesle
+      87313494  Ham
+      87313510  Beauvais
+      87313544  Cramoisy
+      87313551  Cires-lès-Mello
+      87313569  Balagny Saint-Épin
+      87313577  Mouy - Bury
+      87313585  Hermes - Berthecourt
+      87313593  Villers-Saint-Sépulcre
+      87313601  Rochy-Condé
+      87313668  Méru
+      87313676  Laboissière - Le Déluge
+      87313684  Saint-Sulpice - Auteuil
+      87313692  Herchies
+      87313700  Milly-sur-Thérain
+      87313718  Saint-Omer-en-Chaussée
+      87313726  Marseille-en-Beauvaisis
+      87313734  Grandvilliers
+      87313742  Feuquières - Broquiers
+      87313759  Abancourt
+      87313767  Aumale
+      87313809  Blangy-sur-Bresle
+      87313817  Longroy - Gamaches
+      87313833  Formerie
+      87313841  Fouilloy
+      87313874  Amiens
+      87313882  TGV Haute Picardie
+      87315044  Daours
+      87316034  Blangy-Glisy
+      87316042  Lamotte-Brebières
+      87316059  Heilly
+      87316067  Buire-sur-l'Ancre
+      87316075  Dreuil-lès-Amiens
+      87316109  Dommartin - Remiencourt
+      87316125  Thézy-Glimont
+      87316190  Famechon
+      87316208  Wacquemoulin
+      87316281  Wiencourt-l'Équipée
+      87316315  Curchy-Dreslincourt
+      87316398  Heilles - Mouchy
+      87316406  Montreuil-sur-Thérain
+      87316422  Villers sur Thère
+      87316455  Achy
+      87316463  Fontaine-Lavaganne
+      87316471  Grez-Gaudechart
+      87316497  Moliens
+      87316596  Ste-Segrée
+      87316604  Aubin-Saint-Vaast
+      87316679  Pihen
+      87316687  Le Haut Banc
+      87316745  Acheux - Franleu
+      87316752  Feuquerolles
+      87316760  Eu-la-Mouillette
+      87317016  Boulogne Tintelleries
+      87317057  Rang-du-Fliers - Verton - Berck
+      87317065  Étaples - Le Touquet
+      87317081  Dannes - Camiers
+      87317099  Neufchâtel-Hardelot
+      87317107  Hesdigneul
+      87317115  Pont de Briques
+      87317123  Wimille - Wimereux
+      87317164  Montreuil sur Mer
+      87317180  Brimeux
+      87317198  Beaurainville
+      87317206  Maresquel
+      87317222  Hesdin
+      87317230  Auchy-lès-Hesdin
+      87317248  Blangy-sur-Ternoise
+      87317255  Anvin
+      87317263  Calais Ville
+      87317305  Les Fontinettes
+      87317321  Caffiers
+      87317339  Marquise - Rinxent
+      87317362  Abbeville
+      87317396  Noyelles-sur-Mer
+      87317404  Rue
+      87317487  Quesnoy-le-Montant
+      87317495  Chépy - Valines
+      87317503  Feuquières - Fressenneville
+      87317511  Woincourt
+      87317529  Le Tréport - Mers-les-Bains
+      87317537  Eu
+      87317586  Boulogne
+      87317610  Beau Marais
+      87318964  Avignon TGV
+      87319012  Aix-en-Provence TGV
+      87321745  Penhoët
+      87322347  Traou Nez
+      87323675  Montluçon Rimard
+      87324095  Futuroscope
+      87324335  Hirson Écoles
+      87328021  Les Cauquillous
+      87328195  Thésée
+      87328328  Bibliothèque François Mitterrand
+      87334482  Neuville Université
+      87334490  Cesson-Sévigné
+      87334508  La Poterie
+      87337378  Dives-sur-Mer Port Guillaume
+      87337980  Saint-Ouen-l'Aumône Liesse
+      87338517  Hoenheim Tram
+      87338525  Krimmeri Meinau
+      87338590  Monte-Carlo Country Club
+      87342006  Béthune
+      87342014  Arras
+      87342030  Miraumont
+      87342048  Achiet
+      87342063  Courcelles-le-Comte
+      87342071  Boisleux
+      87342089  Roeux
+      87342097  Biache-Saint-Vaast
+      87342105  Bully - Grenay
+      87342113  Vitry-en-Artois
+      87342121  Mazingarbe
+      87342139  Noeux
+      87342154  Achicourt
+      87342188  Maroeuil
+      87342196  Mont-St-Éloi
+      87342204  Fouquereuil
+      87342212  Frévin-Capelle
+      87342220  Chocques
+      87342238  Lillers
+      87342246  Aubigny-en-Artois
+      87342253  Savy-Berlette
+      87342261  Ham-en-Artois
+      87342279  Isbergues
+      87342287  Thiennes
+      87342295  Steenbecque
+      87342303  Tincques
+      87342311  Ligny-St-Flochel
+      87342337  Saint-Pol-sur-Ternoise
+      87342402  Beuvry lès Béthune
+      87342410  Cuinchy
+      87342436  La Bassée
+      87342451  Salomé
+      87342469  Marquillies
+      87342501  La Beuvrière
+      87342527  Farbus
+      87342535  Vis à Marles
+      87342543  Calonne-Ricouart
+      87342550  Pernes - Camblain
+      87342576  Vimy
+      87342584  Avion
+      87342592  Bailleul-Sir-Berthoult
+      87343004  Valenciennes
+      87343103  Saint-Amand-les-Eaux
+      87343160  Beuvrages
+      87343210  Le Poirier Université
+      87343301  Wallers
+      87343319  Raismes
+      87343400  Trith-Saint-Léger
+      87343418  Prouvy - Thiant
+      87343459  Denain
+      87343475  Lourches
+      87345009  Douai
+      87345025  Lens
+      87345033  Loos-en-Gohelle
+      87345041  Liévin
+      87345108  Brebières Sud
+      87345116  Corbehem
+      87345124  Pont de Sallaumines
+      87345132  Coron de Méricourt
+      87345140  Billy-Montigny
+      87345157  Hénin-Beaumont
+      87345165  Dourges
+      87345207  Pont de la Deûle
+      87345215  Sallaumines
+      87345223  Leforest
+      87345231  Loison-sous-Lens
+      87345249  Ostricourt
+      87345256  Libercourt
+      87345264  Pont-à-Vendin
+      87345272  Meurchin
+      87345280  Bauvin - Provin
+      87345306  Montigny-en-Ostrevent
+      87345314  Somain
+      87345389  Bouchain
+      87345397  Iwuy
+      87345405  Sin-le-Noble
+      87345413  Cantin
+      87345421  Arleux
+      87345439  Brunémont
+      87345447  Aubigny-au-Bac
+      87345454  Oisy-le-Verger
+      87345462  Fressies
+      87345470  Sancourt
+      87345496  Escaudoeuvres
+      87345520  Cambrai
+      87345546  Maurois
+      87345553  Bertry
+      87345561  Caudry
+      87345587  Cattenières
+      87345595  Wambaix
+      87352047  Champagnole Paul-Émile Victor
+      87353573  Le Toec
+      87353581  Les Ramassiers
+      87353599  Saint-Martin du Touch
+      87354589  Saint-Sébastien Pas Enchantés
+      87354597  Saint-Sébastien Frêne Rond
+      87366922  Saint-Germain-en-Laye Bel-Air - Fourqueux
+      87381012  Péreire Levallois
+      87381020  Neuilly Porte Maillot
+      87381038  Avenue Foch
+      87381046  Avenue Henri Martin
+      87381079  Bois-Colombes
+      87381087  Colombes
+      87381095  Le Stade
+      87381111  Pont Cardinet
+      87381129  Clichy - Levallois
+      87381137  Asnières-sur-Seine
+      87381145  Osny
+      87381152  Boissy-l'Aillerie
+      87381160  Montgeroult - Courcelles
+      87381178  Us
+      87381186  Santeuil - Le Perchay
+      87381194  Chars
+      87381202  Lavilletertre
+      87381210  Liancourt-Saint-Pierre
+      87381228  Chaumont-en-Vexin
+      87381236  Trie-Château
+      87381244  Gisors
+      87381269  Sérifontaine
+      87381293  Gournay - Ferrières
+      87381418  Éragny - Neuville
+      87381426  Saint-Ouen-l'Aumône Quartier de l'Église
+      87381459  Conflans Fin d'Oise
+      87381475  Chanteloup-les-Vignes
+      87381483  Maurecourt
+      87381491  Andrésy
+      87381509  Mantes-la-Jolie
+      87381558  Juziers
+      87381566  Gargenville
+      87381574  Issou - Porcheville
+      87381582  Limay
+      87381590  Mantes Station
+      87381616  Ménerville
+      87381624  Bréval
+      87381632  Gilles-Guainville
+      87381657  Achères Ville
+      87381715  Mareil-sur-Mauldre
+      87381723  Maule
+      87381731  Nézel - Aulnay
+      87381798  Val d'Argenteuil
+      87381806  Triel-sur-Seine
+      87381814  Vaux-sur-Seine
+      87381822  Thun le Paradis
+      87381830  Meulan - Hardricourt
+      87381848  Argenteuil
+      87381863  Cormeilles-en-Parisis
+      87381871  La Frette - Montigny
+      87381889  Herblay
+      87381897  Conflans-Sainte-Honorine
+      87381905  Cergy Préfecture
+      87382002  Bécon les Bruyères
+      87382200  Courbevoie
+      87382218  La Défense
+      87382259  Garches - Marnes-la-Coquette
+      87382267  Vaucresson
+      87382333  Chaville Rive Droite
+      87382341  Sèvres - Ville-d'Avray
+      87382358  Saint-Cloud
+      87382366  Le Val d'Or
+      87382374  Suresnes Mont Valérien
+      87382382  Puteaux
+      87382432  La Celle-Saint-Cloud
+      87382440  Bougival
+      87382457  Louveciennes
+      87382465  Marly-le-Roi
+      87382473  L'Étang-la-Ville
+      87382481  Saint-Nom-la-Bretèche Forêt de Marly
+      87382499  Cergy Saint-Christophe
+      87382655  Cergy le Haut
+      87382804  Saint-Germain-en-Laye Grande Ceinture
+      87382812  Mareil-Marly
+      87382861  Versailles Rive Droite
+      87382879  Montreuil
+      87382887  Viroflay Rive Droite
+      87383281  Massy - Verrières
+      87384008  Paris Saint-Lazare
+      87386003  La Garenne-Colombes
+      87386052  Achères Grand Cormier
+      87386300  Les Vallées
+      87386318  Nanterre Université
+      87386409  Houilles - Carrières-sur-Seine
+      87386417  Sartrouville
+      87386425  Maisons-Laffitte
+      87386540  Munster Badischhof
+      87386573  Poissy
+      87386649  Villennes-sur-Seine
+      87386656  Vernouillet - Verneuil
+      87386664  Les Clairières de Verneuil
+      87386680  Les Mureaux
+      87386730  Aubergenville Élisabethville
+      87386763  Épône - Mézières
+      87387001  Évreux Normandie
+      87387092  Bueil
+      87387142  La Bonneville-sur-Iton
+      87387159  Conches
+      87387175  Romilly-la-Puthenaye
+      87387183  Beaumont-le-Roger
+      87391003  Paris Montparnasse
+      87391102  Paris Montparnasse
+      87391300  Morre
+      87391532  Vanves - Malakoff
+      87391565  Clamart
+      87393009  Versailles Chantiers
+      87393033  Invalides
+      87393041  Pont de l'Alma
+      87393058  Champ de Mars Tour Eiffel
+      87393066  Javel
+      87393074  Issy
+      87393082  Meudon Val Fleury
+      87393108  Meudon
+      87393116  Bellevue
+      87393124  Sèvres Rive Gauche
+      87393157  Versailles Château Rive Gauche
+      87393165  Porchefontaine
+      87393173  Chaville - Vélizy
+      87393207  Chaville Rive Gauche
+      87393215  Viroflay Rive Gauche
+      87393223  Saint-Cyr
+      87393256  La Verrière
+      87393272  Coignières
+      87393280  Les Essarts-le-Roi
+      87393298  Le Perray
+      87393306  Issy Val de Seine
+      87393314  Rambouillet
+      87393322  Pont du Garigliano - Hôpital Européen Georges Pompidou
+      87393348  Gazeran
+      87393363  Beynes
+      87393405  Fontenay-le-Fleury
+      87393413  Villepreux - Les Clayes
+      87393421  Plaisir - Grignon
+      87393439  Garancières - La Queue
+      87393447  Orgerus - Béhoust
+      87393454  Tacoignières - Richebourg
+      87393462  Houdan
+      87393470  Marchezais - Broué
+      87393488  Dreux
+      87393504  Petit Jouy Les Loges
+      87393512  Jouy-en-Josas
+      87393520  Saint-Germain - Saint-Rémy
+      87393538  Vauboyen
+      87393546  Bièvres
+      87393553  Nonancourt
+      87393561  Igny
+      87393579  Massy - Palaiseau
+      87393587  Tillières-sur-Avre
+      87393595  Verneuil-sur-Avre
+      87393603  Bourth
+      87393611  Longjumeau
+      87393629  Plaisir - Les Clayes
+      87393637  Chilly-Mazarin
+      87393645  Gravigny Balizy
+      87393652  Petit Vaux
+      87393702  Massy TGV
+      87393835  Trappes
+      87393843  Saint-Quentin en Yvelines - Montigny-le-Bretonneux
+      87393876  Noisy-le-Roi
+      87393884  Villiers - Neauphle - Pontchartrain
+      87393892  Montfort-l'Amaury - Méré
+      87394007  Chartres
+      87394015  Lucé
+      87394114  Épernon
+      87394130  Maintenon
+      87394148  Saint-Piat
+      87394155  Jouy
+      87394171  La Villette Saint-Prest
+      87394205  Amilly Ouerray
+      87394213  Saint-Aubin - Saint-Luperce
+      87394221  Courville-sur-Eure
+      87394247  Pontgouin
+      87394254  La Loupe
+      87394270  Bretoncelles
+      87394288  Condé-sur-Huisne
+      87394296  Nogent-le-Rotrou
+      87394403  La Taye
+      87394411  Bailleau-le-pin
+      87394429  Magny - Blandainville
+      87394437  Illiers-Combray
+      87394452  Brou
+      87394486  Arrou
+      87394494  Courtalain - Saint-Pellerin
+      87396002  Le Mans
+      87396028  Neuville
+      87396036  La Guierche
+      87396044  Montbizot
+      87396051  Teillé
+      87396077  Vivoin - Beaumont
+      87396093  La Hutte Coulombiers
+      87396200  Domfront
+      87396218  Conlie
+      87396226  Crissé
+      87396234  Sillé-le-Guillaume
+      87396259  Rouessé-Vassé
+      87396275  Champagné
+      87396283  Saint-Mars-la-Brière
+      87396291  Montfort-le-Gesnois
+      87396309  Connerré - Beillé
+      87396317  Sceaux - Boëssé
+      87396325  La Ferté-Bernard
+      87396333  Le Theil - La Rouge
+      87396358  Voivres
+      87396366  La Suze
+      87396374  Noyen
+      87396408  Sablé-sur-Sarthe
+      87396549  Arnage
+      87396556  Laigné - Saint-Gervais
+      87396564  Écommoy
+      87396572  Aubigné-Racan
+      87396580  Mayet
+      87396598  Vaas
+      87396606  Château-du-Loir
+      87396895  Clermont la Rotonde
+      87400986  Magneux - Courlandon
+      87401323  Mouans-Sartoux
+      87402297  Colmar Mésanges
+      87411017  Rouen Rive Droite
+      87411173  Elbeuf - Saint-Aubin
+      87411181  Tourville
+      87411207  Oissel
+      87411215  Saint-Étienne-du-Rouvray
+      87411223  Sotteville
+      87411249  Maromme
+      87411256  Malaunay - Le Houlme
+      87411264  Barentin
+      87411272  Pavilly
+      87411280  Motteville
+      87411389  Forges-les-Eaux
+      87411413  Saint-Martin-du-Vivier
+      87411439  Morgny
+      87411447  Longuerue - Vieux-Manoir
+      87411454  Montérolier - Buchy
+      87411462  Sommery
+      87411470  Serqueux
+      87411801  Montville
+      87411819  Clères
+      87413013  Le Havre
+      87413203  Le Havre Graville
+      87413302  Harfleur
+      87413310  Saint-Laurent - Gainneville
+      87413328  Étainhus - Saint-Romain
+      87413336  Virville - Manneville
+      87413344  Bréauté - Beuzeville
+      87413351  Bolbec - Nointot
+      87413377  Foucart - Alvimare
+      87413385  Yvetot
+      87413526  Grainville-Ymauville
+      87413534  Les Ifs
+      87413542  Fécamp
+      87413708  Harfleur Halte
+      87413716  Jacques Monod la Demi-Lieue
+      87413724  Montivilliers
+      87413732  Épouville
+      87413740  Rolleville
+      87415018  Dieppe
+      87415125  Saint-Aubin-sur-Scie
+      87415141  Longueville-sur-Scie
+      87415158  Auffay
+      87415166  Saint-Victor
+      87415323  Bourgtheroulde - Thuit-Hébert
+      87415349  Glos - Montfort
+      87415364  Brionne
+      87415604  Vernon - Giverny
+      87415620  Gaillon - Aubevoye
+      87415646  Saint-Pierre-du-Vauvray
+      87415661  Pont-de-l'Arche
+      87415679  Port-Villez
+      87415877  Val-de-Reuil
+      87415885  Rosny-sur-Seine
+      87415893  Bonnières
+      87417444  Franchet d'Esperey
+      87417501  Lancey
+      87431791  Rougemont Chanteloup
+      87437798  La Rochelle Porte Dauphine
+      87437806  Aytré Plage
+      87439554  Vitrolles Aéroport Marseille Provence
+      87440602  ST Joseph le Castellas
+      87443648  Vaudagne
+      87444000  Caen
+      87444042  Bretteville - Norrey
+      87444059  Audrieu
+      87444067  Bayeux
+      87444083  Le Molay-Littry
+      87444182  Frénouville - Cagny
+      87444190  Moult - Argences
+      87444208  Mézidon - Canon
+      87444216  Saint-Pierre-sur-Dives
+      87444232  Couliboeuf
+      87444265  Lisieux
+      87444299  Bernay
+      87444315  Serquigny
+      87444323  Le Grand Jardin
+      87444349  Pont-l'Évêque
+      87444372  Trouville - Deauville
+      87444380  Blonville-sur-Mer - Benerville
+      87444398  Villers-sur-Mer
+      87444406  Houlgate
+      87444414  Dives - Cabourg
+      87444539  Argentan
+      87444547  Écouché
+      87444562  Surdon
+      87444570  Nonant-le-Pin
+      87444588  Le Merlerault
+      87444604  Sainte-Gauburge
+      87444620  Rai - Aube
+      87444638  L'Aigle
+      87444695  Sées
+      87444711  Alençon
+      87444877  Cherbourg
+      87446179  Saint-Cyprien Arènes
+      87447003  Saint-Lô
+      87447110  Coutances
+      87447144  Carantilly - Marigny
+      87447185  Pont-Hébert
+      87447219  Lison
+      87447243  Carentan
+      87447250  Chef-du-Pont-Ste-Mère
+      87447284  Valognes
+      87447623  Cérences
+      87447649  Folligny
+      87447680  Granville
+      87447698  Villedieu-les-Poêles
+      87447714  Saint-Sever
+      87448001  Flers
+      87448084  Briouze
+      87448092  Bellou-en-Houlme
+      87448159  Vire
+      87448514  Avranches
+      87462085  Chamonix Aiguille du Midi
+      87465146  Gare routière d'Oloron-Saint-Marie - Impôts
+      87465153  Gare routière d'Oloron Station
+      87465161  Gare routière d'Arros-de-Nay
+      87465179  Gare routière de Sarrance Pont
+      87465187  Gare routière de Bedous Parking
+      87465195  Gare routière de Bedous Suberlache
+      87465245  Gare routière de Pont d'Esquit
+      87465252  Gare routière de Pont de Lescun
+      87465260  Gare routière d'Eygun
+      87465278  Gare routière d'Urdos Douane
+      87465302  Gare routière de Peyranère
+      87465310  Gare routière de Somport Station
+      87471003  Rennes
+      87471029  Vern
+      87471037  Bruz
+      87471045  Betton
+      87471052  Saint-Jacques-de-la-Lande
+      87471060  L'Hermitage - Mordelles
+      87471078  Montfort-sur-Meu
+      87471086  Montauban-de-Bretagne
+      87471094  La Brohinière
+      87471102  Breteil
+      87471144  Laillé
+      87471151  Guichen - Bourg-des-Comptes
+      87471169  Saint-Senoux - Pléchâtel
+      87471177  Pléchâtel
+      87471185  Messac - Guipry
+      87471201  Fougeray - Langon
+      87471219  Beslé
+      87471227  Massérac
+      87471300  Redon
+      87471318  Saint-Armel
+      87471326  Corps-Nuds
+      87471334  Janzé
+      87471342  Le Theil-de-Bretagne
+      87471359  Retiers
+      87471367  Martigné-Ferchaud
+      87471391  Pontchaillou
+      87471458  Chevaigné
+      87471508  Vitré
+      87471516  Les Lacs
+      87471524  Châteaubourg
+      87471532  Servon
+      87471540  Noyal - Acigné
+      87472605  Thann Centre
+      87472639  Zu Rhein
+      87473009  Saint-Brieuc
+      87473058  Quédillac
+      87473066  Caulnes
+      87473074  Broons
+      87473082  Plénée-Jugon
+      87473090  Plestan
+      87473108  Lamballe
+      87473116  Yffiniac
+      87473124  La Méaugon
+      87473132  Plouvara - Plerneuf
+      87473140  Châtelaudren - Plouagat
+      87473165  Belle-Isle - Bégard
+      87473181  Plouaret Trégor
+      87473199  Plounérin
+      87473207  Guingamp
+      87473223  Lannion
+      87473264  Landébia
+      87473272  Plancoët
+      87473314  St-Julien (Côtes-d'Armor)
+      87473322  Plaintel
+      87473330  Quintin
+      87473348  Le Pas
+      87473355  Ploeuc-L'Hermitage
+      87473363  Uzel
+      87473371  La Motte
+      87473389  Loudéac
+      87473504  Carhaix
+      87473512  Moustéru
+      87473520  Pont-Melvez
+      87473538  Plougonver
+      87473546  Callac
+      87473553  Le Pénity
+      87473561  Carnoët - Locarn
+      87473579  Coat Guégan
+      87473587  Les Mais
+      87473801  Gourland
+      87473819  Trégonneau - Squiffiec
+      87473827  Brélidy - Plouec
+      87473835  Pontrieux Halte
+      87473843  Pontrieux
+      87473850  Lancerf
+      87473868  Paimpol
+      87473876  Frynaudour
+      87474007  Brest
+      87474015  Dirinon
+      87474056  Pont-de-Buis
+      87474064  Châteaulin
+      87474098  Quimper
+      87474155  Rosporden
+      87474189  Bannalec
+      87474213  Kerhuon
+      87474221  La Forest-Landerneau
+      87474239  Landerneau
+      87474262  La Roche-Maurice
+      87474270  Landivisiau
+      87474296  Guimiliau
+      87474312  Saint-Thégonnec
+      87474320  Pleyber-Christ
+      87474338  Morlaix
+      87474411  Plouigneau
+      87474510  Taulé-Henvic
+      87474569  Saint-Pol-de-Léon
+      87474635  Roscoff
+      87476002  Lorient Bretagne Sud
+      87476200  Auray
+      87476226  Landaul - Mendon
+      87476234  Landévant
+      87476242  Brandérion
+      87476259  Hennebont
+      87476267  Les Sables Blancs
+      87476275  L'Isthme
+      87476309  Gestel
+      87476317  Quimperlé
+      87476408  Belz - Ploemel
+      87476416  Plouharnel - Carnac
+      87476424  Penthièvre
+      87476432  Kerhostin
+      87476440  Saint-Pierre-Quiberon
+      87476457  Quiberon
+      87476606  Vannes
+      87476648  Sainte-Anne
+      87476671  Questembert
+      87476689  Malansac
+      87476754  Sévérac
+      87476762  Saint-Gildas-des-bois
+      87476770  Drefféac
+      87478016  Saint-Germain-sur-Ille
+      87478024  Saint-Médard-sur-Ille
+      87478032  Montreuil-sur-Ille
+      87478040  Dingé
+      87478057  Combourg
+      87478065  Bonnemain
+      87478073  Dol-de-Bretagne
+      87478081  La Fresnais
+      87478099  La Gouesnière - Cancale - Saint-méloir-des-Ondes
+      87478107  Saint-Malo
+      87478123  Plerguer
+      87478131  Miniac
+      87478149  Pleudihen
+      87478156  La Hisse
+      87478164  Dinan
+      87478180  Corseul - Languenan
+      87478263  Pontorson - Mont-Saint-Michel
+      87478404  Laval
+      87478511  Louverné
+      87478537  Montsûrs
+      87478545  Neau
+      87478552  Évron
+      87478560  Voutré
+      87478743  Le Genest
+      87478750  Port-Brillet
+      87478768  Saint-Pierre-la-Cour
+      87481002  Nantes
+      87481036  Rezé Pont Rousseau
+      87481051  Chantenay
+      87481069  La Basse Indre - Saint-Herblain
+      87481143  Thouaré
+      87481150  Mauves-sur-Loire
+      87481168  Le Cellier
+      87481176  Boussay - La Bruffière
+      87481184  Oudon
+      87481192  Ancenis
+      87481200  Bouaye
+      87481218  Port-Saint-Père - Saint-Mars
+      87481226  Sainte-Pazanne
+      87481234  Saint-Hilaire-de-Chaléons
+      87481242  Bourgneuf-en-Retz
+      87481259  Les Moutiers-en-Retz
+      87481267  La Bernerie-en-Retz
+      87481283  Pornic
+      87481366  Machecoul
+      87481390  Challans
+      87481408  Vertou
+      87481416  La Haie-Fouassière
+      87481424  Le Pallet
+      87481432  Gorges
+      87481440  Clisson
+      87481457  Cugand
+      87481465  Montaigu
+      87481564  La Chapelle Centre
+      87481598  Nort-sur-Erdre
+      87481614  Abbaretz
+      87481622  Issé
+      87481648  Châteaubriant
+      87481689  La Croix de Méan
+      87481697  La Baule les Pins
+      87481705  Saint-Nazaire
+      87481713  Montoir-de-Bretagne
+      87481721  Donges
+      87481747  Pornichet
+      87481754  La Baule-Escoublac
+      87481762  Le Pouliguen
+      87481770  Batz-sur-Mer
+      87481788  Le Croisic
+      87481804  Couëron
+      87481812  Saint-Étienne-de-Montluc
+      87481820  Cordemais
+      87481838  Savenay
+      87481846  Pontchâteau
+      87484006  Angers Saint-Laud
+      87484048  Angers Maître École
+      87484113  Écouflant
+      87484139  Le Vieux Briollay
+      87484147  Tiercé
+      87484154  Étriché - Châteauneuf
+      87484162  Le Porage
+      87484170  Morannes
+      87484204  Chalonnes
+      87484246  Chemillé
+      87484303  Cholet
+      87484329  Savennières - Béhuard
+      87484337  La Possonnière
+      87484352  Champtocé-sur-Loire
+      87484360  Ingrandes sur Loire
+      87484386  Varades - Saint-Florent-le-Vieil
+      87485003  La Rochelle
+      87485060  Marans
+      87485102  Angoulins sur Mer
+      87485110  Châtelaillon
+      87485136  Saint-Laurent-de-la-Prée - Fouras
+      87485144  Rochefort
+      87485151  Tonnay-Charente
+      87485185  La Jarrie
+      87485193  Aigrefeuille Le Thou
+      87485227  Surgères
+      87485250  Mauzé
+      87485268  Prin-Deyrançon
+      87485276  Epannes
+      87485300  Niort
+      87485326  Fors
+      87485334  Marigny
+      87485342  Beauvoir-sur-Niort
+      87485359  Prissé-la-Charrière
+      87485474  La Crèche
+      87485490  Saint-Maixent-L'École
+      87485508  La Mothe-Saint-Héray
+      87485524  Pamproux
+      87485532  Rouillé
+      87485540  Lusignan
+      87486019  La Roche-sur-Yon
+      87486126  L'Herbergement - Les Brouzils
+      87486142  Belleville-sur-Vie
+      87486258  Luçon
+      87486308  La Chaize-le-Vicomte
+      87486316  Fougeré
+      87486324  Bournezeau
+      87486332  Chantonnay
+      87486407  Les Clouzeaux
+      87486423  La Mothe-Achard
+      87486431  Olonne-sur-Mer
+      87486449  Les Sables-d'Olonne
+      87486563  Saint-Hilaire-de-Riez
+      87486571  Saint-Gilles-Croix-de-Vie
+      87486894  Torfou
+      87487009  Thouars
+      87487173  Parthenay
+      87487231  Noirterre
+      87487249  Bressuire
+      87487280  Cerizay
+      87487298  St-Mesmin-le-Vieux
+      87487314  Pouzauges
+      87487330  La Meilleraie (Vendée)
+      87487348  Chavagnes-les-Redoux
+      87487355  Sigournais
+      87487603  Saumur
+      87487611  Brion-près-Thouet
+      87487637  Montreuil-Bellay
+      87487843  La Bohalle
+      87487876  Les Rosiers-sur-Loire
+      87487884  La Ménitré
+      87487892  Saint-Mathurin
+      87491001  Saintes
+      87491019  Bords
+      87491035  Saint-Savinien
+      87491043  Taillebourg
+      87491076  Beillant
+      87491100  Pons
+      87491134  Clion sur Seugne
+      87491142  Jonzac
+      87491159  Fontaines-d'Ozillac
+      87491183  Montendre
+      87491191  Bussac
+      87491209  Saint-Mariens - Saint-Yzan
+      87491217  Cavignac
+      87491225  Gauriaguet
+      87491233  Aubie - Saint-Antoine
+      87491241  Saint-André-de-Cubzac
+      87491258  Villeneuve-la-Comtesse
+      87491266  Cubzac-les-Ponts
+      87491274  La Grave d'Ambarès
+      87491282  Sainte-Eulalie - Carbon-Blanc
+      87491290  Loulay
+      87491324  Saint-Hilaire - Brizambourg
+      87491357  Saint-Jean-d'Angély
+      87491449  Cognac
+      87491472  Jarnac
+      87491506  Châteauneuf-sur-Charente
+      87491589  Blaye
+      87491803  Royan
+      87491811  Saujon
+      87492108  Les Ardoines
+      87497461  Gallieni Cancéropôle
+      87517896  Gare routière d'Asasp
+      87517979  Gare routière de Somport
+      87534040  Gare routière de Saint-Mihiel
+      87534057  Gare routière de Pierrefitte-sur-Aire
+      87534065  Gare routière de Lérouville-Centre
+      87534131  Ermont - Eaubonne
+      87534339  Mulhouse Musées
+      87534347  Lutterbach
+      87537050  Gare routière de La-Chapelle-Glain
+      87540179  Dourdan la Forêt
+      87543009  Orléans
+      87543017  Les Aubrais
+      87543033  Cercottes
+      87543041  Chevilly
+      87543058  Artenay
+      87543066  Château-Gaillard
+      87543074  Toury
+      87543082  Boisseaux
+      87543090  Angerville
+      87543116  Saint-Cyr-en-Val la Source
+      87543124  La Ferté-Saint-Aubin
+      87543140  Lamotte-Beuvron
+      87543157  Nouan-le-Fuzelier
+      87543165  Salbris
+      87543181  Boulainvilliers
+      87543199  Theillay
+      87543207  Avenue du Président Kennedy Maison de Radio France
+      87543371  La Chapelle-Saint-Mesmin
+      87545111  Monnerville
+      87545129  Guillerval
+      87545137  Étampes
+      87545145  Étréchy
+      87545152  Chamarande
+      87545160  Lardy
+      87545178  Bouray
+      87545186  Marolles-en-Hurepoix
+      87545194  Brétigny
+      87545202  Saint-Michel-sur-Orge
+      87545210  Sainte-Geneviève-des-Bois
+      87545228  Épinay-sur-Orge
+      87545236  Savigny-sur-Orge
+      87545244  Juvisy
+      87545251  Athis-Mons
+      87545269  Ablon
+      87545277  Villeneuve-le-Roi
+      87545285  Choisy-le-Roi
+      87545293  Vitry-sur-Seine
+      87545301  Ivry-sur-Seine
+      87545350  Saint-Martin d'Étampes
+      87545459  La Norville - Saint-Germain-lès-Arpajon
+      87545467  Arpajon
+      87545475  Égly
+      87545483  Breuillet - Bruyères-le-Châtel
+      87545491  Breuillet Village
+      87545509  Saint-Chéron
+      87545517  Sermaise
+      87545525  Dourdan
+      87545657  Auneau
+      87545707  Voves
+      87545731  Bonneval
+      87545756  Châteaudun
+      87546192  Pont de Rungis Aéroport d'Orly
+      87546200  Orly Ville
+      87546226  Les Saules
+      87546291  Rungis la Fraternelle
+      87546317  Chemin d'Antony
+      87547000  Paris Austerlitz
+      87547026  Paris Austerlitz
+      87547307  Musée d'Orsay
+      87547315  Saint-Michel Notre-Dame
+      87559070  Nevers le Banlay
+      87562421  Aulnat Aéroport
+      87565143  Halte de Fontanil – Lycée de Drap
+      87566919  Lentilly Charpenay
+      87571000  Tours
+      87571216  Vendôme - Villiers-sur-Loir
+      87571240  Saint-Pierre-des-Corps
+      87571273  Montlouis
+      87571406  Montbazon
+      87571414  Veigné
+      87571422  Esvres sur Indre
+      87571430  Cormery
+      87571448  Courcay - Tauxigny
+      87571455  Reignac
+      87571463  Chambourg
+      87571471  Loches
+      87571513  La Membrolle-sur-Choisille
+      87571539  Saint-Antoine-du-Rocher
+      87571547  Neuillé-Pont-Pierre
+      87571554  Saint-Paterne
+      87571604  Ballan
+      87571612  Druye
+      87571638  Azay-le-Rideau
+      87571653  Rivarennes
+      87571687  Chinon
+      87571794  Port Boulet
+      87571802  La Chapelle-sur-Loire
+      87571810  Saint-Patrice
+      87571828  Langeais
+      87571836  Cinq-Mars-la-Pile
+      87571844  Savonnières
+      87571851  Saint-Genouph
+      87571885  Joué-lès-Tours
+      87574004  Blois - Chambord
+      87574111  Chaingy Fourneaux Plage
+      87574129  Saint-Ay
+      87574137  Meung-sur-Loire
+      87574152  Baule
+      87574160  Beaugency
+      87574194  Mer
+      87574236  Suèvres
+      87574244  Menars
+      87574251  La Chaussée-Saint-Victor
+      87574301  Chouzy
+      87574319  Onzain - Chaumont-sur-Loire
+      87574327  Veuves - Monteaux
+      87574335  Limeray
+      87574343  Amboise
+      87574368  Noizay
+      87574434  Véretz - Montlouis
+      87574442  Azay-sur-Cher
+      87574459  Saint-Martin-le-Beau
+      87574475  Bléré la Croix
+      87574491  Chenonceaux
+      87574509  Cloyes
+      87574533  Fréteval - Morée
+      87574541  Pezou
+      87574558  Vendôme
+      87574640  Saint-Amand de Vendôme
+      87574665  Château-Renault
+      87574681  Monnaie
+      87574699  Notre-Dame-d'Oé
+      87574848  Chissay-en-Touraine
+      87574855  Montrichard
+      87574897  Saint-Aignan - Noyers
+      87575001  Poitiers
+      87575035  Monts
+      87575043  Villeperdue
+      87575050  Sainte-Maure - Noyant
+      87575068  Maillé
+      87575076  Port-de-Piles
+      87575118  Les Ormes
+      87575126  Dangé-Saint-Romain
+      87575134  Ingrandes sur Vienne
+      87575142  Châtellerault
+      87575167  Nerpuy
+      87575175  Naintré les Barres
+      87575183  La Tricherie
+      87575191  Dissay
+      87575217  Jaunay-Clan
+      87575225  Chasseneuil-du-Poitou
+      87575233  Grand-Pont-Preuilly
+      87575274  Ligugé
+      87575290  Vivonne
+      87575332  Anché - Voulon
+      87575357  Épanvilliers
+      87575365  Saint-Saviol
+      87575480  Montmorillon
+      87575498  Lathus
+      87575688  St-Antoine
+      87575704  Mignaloux - Nouaillé
+      87575712  St-Julien-L'Ars
+      87575845  Lussac-les-Châteaux
+      87576009  Vierzon
+      87576025  Romorantin Blanc Argent
+      87576082  La Ferté-Imbault
+      87576090  Vierzon Forges
+      87576108  Foëcy
+      87576116  Mehun-sur-Yèvre
+      87576132  Marmagne
+      87576140  Selles-Saint-Denis
+      87576157  Loreux
+      87576165  Villeherviers
+      87576173  Faubourg d'Orléans
+      87576181  Les Quatre Roues
+      87576199  Pruniers
+      87576207  Bourges
+      87576215  Valençay
+      87576223  Chabris
+      87576231  Varennes-sur-Fouzon
+      87576272  Saint-Florent-sur-Cher
+      87576280  Lunery
+      87576298  Châteauneuf-sur-Cher
+      87576306  Bigny
+      87576322  Saint-Amand-Montrond - Orval
+      87576348  Urçay
+      87576355  La Gauterie
+      87576363  Luçay-le-Mâle
+      87576405  Saint-Germain-du-Puy
+      87576439  Avord
+      87576447  Bengy
+      87576454  Nérondes
+      87576470  La Guerche-sur-l'Aubois
+      87576728  Mennetou-sur-Cher
+      87576868  Selles-sur-Cher
+      87576876  Gièvres
+      87576884  Villefranche-sur-Cher
+      87577403  Iteuil
+      87580340  Arenc Euroméditerranée
+      87581009  Bordeaux Saint-Jean
+      87581181  Ludon
+      87581199  Macau
+      87581215  Margaux
+      87581231  Moulis - Listrac
+      87581256  Pauillac
+      87581314  Lesparre
+      87581371  Soulac-sur-Mer
+      87581389  Le Verdon
+      87581397  Pointe de Grave
+      87581538  Caudéran Mérignac
+      87581595  Cenon
+      87581710  Parempuyre
+      87581728  Blanquefort
+      87581736  Bruges
+      87581751  Pessac
+      87581793  Alouette France
+      87581801  Bègles
+      87581835  Villenave-d'Ornon
+      87581850  Bassens
+      87582403  Gazinet Cestas
+      87582429  Pierroton
+      87582437  Croix d'Hins
+      87582445  Marcheprime
+      87582478  Biganos Facture
+      87582536  Ychoux
+      87582551  Labouheyre
+      87582601  Le Teich
+      87582619  Gujan-Mestras
+      87582635  La Hume
+      87582643  La Teste
+      87582668  Arcachon
+      87582684  Cadaujac
+      87582692  Saint-Médard-d'Eyrans
+      87582700  Beautiran
+      87582718  Portets
+      87582726  Arbanats
+      87582734  Podensac
+      87582742  Cérons
+      87582759  Barsac
+      87582767  Preignac
+      87582775  Langon
+      87582825  Saint-Macaire
+      87582833  Saint-Pierre-d'Aurillac
+      87582841  Caudrot
+      87582858  Gironde
+      87582866  La Réole
+      87582882  Lamothe-Landerron
+      87583005  Angoulême
+      87583153  St-Michel-sur-Charente
+      87583203  Ruelle
+      87583427  La Rochefoucauld
+      87583443  Chasseneuil-sur-Bonnieure
+      87583468  Roumazières-Loubert
+      87583674  Montmoreau
+      87583690  Chalais
+      87583823  Luxé
+      87583849  Ruffec
+      87584052  Libourne
+      87584102  Saint-Émilion
+      87584136  Castillon
+      87584151  Lamothe-Montravel
+      87584169  Montcaret
+      87584177  Vélines
+      87584193  Sainte-Foy-la-Grande
+      87584201  Saint-Antoine-de-Breuilh
+      87584235  Gardonne
+      87584243  Lamonzie-Saint-Martin
+      87584250  Prigonrieux-La Force
+      87584268  Bergerac
+      87584391  Creysse-Mouleydier
+      87584417  St-Capraise-de-Lalinde
+      87584425  Couze
+      87584441  Lalinde
+      87584458  Sauveboeuf
+      87584466  Mauzac
+      87584474  Trémolat
+      87584482  Alles-sur-Dordogne
+      87584508  Saint-Denis-de-Pile
+      87584516  Coutras
+      87584532  Les Églisottes
+      87584540  Saint-Aigulin - La Roche-Chalais
+      87584607  Saint-Médard-de-Guizières
+      87584615  Saint-Seurin-sur-l'Isle
+      87584714  Vayres
+      87584722  Saint-Sulpice - Izon
+      87584730  Saint-Loubès
+      87584755  La Gorp
+      87586008  Agen
+      87586107  Port-Sainte-Marie
+      87586131  St-Hilaire
+      87586180  Saint-Nicolas - Saint-Romain
+      87586404  Pont-du-Casse
+      87586412  Laroque
+      87586438  Penne
+      87586446  Trentels Ladignac
+      87586453  Monsempron-Libos
+      87586479  Sainte-Bazeille
+      87586495  Sauveterre-la-Lémance
+      87586545  Marmande
+      87586651  Tonneins
+      87586693  Aiguillon
+      87590299  Nice Pont Michel
+      87590331  Haluchère Batignolles
+      87590349  Babinière
+      87590356  Erdre-Active
+      87590364  La Chapelle - Aulnay
+      87590372  Châteaubriant Tram Train
+      87590828  Sucé-sur-Erdre
+      87592006  Limoges Bénédictins
+      87592022  Limoges Montjovis
+      87592030  Le Palais
+      87592048  Les Bardys
+      87592055  Saint-Priest-Taurion
+      87592063  Brignac
+      87592071  Saint-Léonard-de-Noblat
+      87592097  Saint-Denis-des-Murs
+      87592105  Châteauneuf - Bujaleuf
+      87592121  Eymoutiers Vassivière
+      87592147  Lacelle
+      87592162  Bugeat
+      87592170  Pérols-sur-Vézère
+      87592188  Barsanges
+      87592246  Solignac - Le Vigen
+      87592253  Pierre-Buffière
+      87592279  Magnac - Vicq
+      87592287  Saint-Germain-les-Belles
+      87592295  La Porcherie
+      87592311  Ambazac
+      87592337  La Jonchère
+      87592345  Saint-Sulpice-Laurière
+      87592352  Bersac
+      87592360  Fromental
+      87592378  La Souterraine
+      87592410  Nieul
+      87592428  Peyrilhac - Saint-Jouvent
+      87592444  Nantiat
+      87592451  Vaulry
+      87592485  Bellac
+      87592493  Saint-Sébastien
+      87592501  La Coquille
+      87592543  Le Dorat
+      87592634  L'Aiguille
+      87592667  Aixe-sur-Vienne
+      87592675  Verneuil-sur-Vienne
+      87592683  Saint-Victurnien
+      87592691  Saint-Brice-sur-Vienne
+      87592709  Saint-Junien
+      87592717  Saillat - Chassenon
+      87592725  Nexon
+      87592733  Lafarge
+      87592741  Bussière-Galant
+      87592808  La Meyze
+      87592824  Saint-Yrieix
+      87592840  Coussac-Bonneval
+      87592873  Chabanais
+      87592881  Exideuil
+      87594002  Brive-la-Gaillarde
+      87594085  Jassonneix
+      87594093  Ussel
+      87594119  Corrèze
+      87594135  Montaignac-Saint-Hippolyte
+      87594168  Égletons
+      87594200  Uzerche
+      87594218  Vigeois
+      87594234  Allassac
+      87594275  Meymac
+      87594291  Aix la Marsalouse
+      87594325  Gignac - Cressensac
+      87594333  Souillac
+      87594382  Condat - Le Lardin
+      87594408  Terrasson
+      87594416  La Rivière de Mansac
+      87594424  Larche
+      87594465  Aubazines - Saint-Hilaire
+      87594481  Cornil
+      87594499  Tulle
+      87594556  Turenne
+      87594564  Les Quatre-Routes
+      87594572  Saint-Denis-lès-Martel
+      87594606  Varetz
+      87594614  Le Burg
+      87594622  Saint-Aulaire
+      87594630  Objat
+      87594655  Vignols - Saint-Solve
+      87594663  Pompadour
+      87594671  Lubersac
+      87594739  Vayrac
+      87594747  Bétaille
+      87594754  Puybrun
+      87594762  Bretenoux - Biars
+      87594796  Laval-de-Cère
+      87594820  Masseret
+      87595009  Périgueux
+      87595124  Thiviers
+      87595132  Négrondes
+      87595157  Agonac
+      87595165  Château-l'Évêque
+      87595207  Marsac
+      87595215  La Cave
+      87595223  Razac
+      87595249  Saint-Astier
+      87595264  Saint-Léon-sur-l'Isle
+      87595272  Neuvic
+      87595280  Douzillac
+      87595298  Mussidan
+      87595322  Montpon-Ménestérol
+      87595504  Périgueux Saint-Georges
+      87595512  Niversac
+      87595520  Saint-Pierre-de-Chignac
+      87595538  Milhac-d'Auberoche
+      87595553  Limeyrat
+      87595579  Thenon
+      87595595  La Bachellerie
+      87595702  Les Versannes
+      87595728  Mauzens-et-Miremont
+      87595736  Les Eyzies
+      87595744  Le Bugue
+      87595751  Le Buisson
+      87595769  Siorac-en-Périgord
+      87595777  Saint-Cyprien
+      87595827  Sarlat
+      87595876  Belvès
+      87595892  Villefranche-du-Périgord
+      87597005  Châteauroux
+      87597039  Reuilly
+      87597054  Sainte-Lizaigne
+      87597062  Issoudun
+      87597070  Neuvy-Pailloux
+      87597096  Luant
+      87597104  Lothiers
+      87597112  Chabenet
+      87597120  Argenton-sur-Creuse
+      87597153  Éguzon
+      87597609  Guéret
+      87597625  Marsac
+      87597633  Vieilleville
+      87597674  Montaigut
+      87597708  Busseau sur Creuse
+      87597724  Parsac - Gouzon
+      87597740  Lavaufranche
+      87597781  Lavaveix-les-Mines
+      87597823  Aubusson
+      87597849  Felletin
+      87598219  Le Locle-Col-des-Roches
+      87598755  Limoux Flassian
+      87608802  Créteil Pompadour
+      87611004  Toulouse Matabiau
+      87611038  Muret
+      87611046  Le Fauga
+      87611053  Longages - Noé
+      87611061  Carbonne
+      87611079  Cazères
+      87611087  Martres-Tolosane
+      87611095  Boussens
+      87611103  Saint-Martory
+      87611111  Lestelle
+      87611129  Labarthe-Inard
+      87611137  Saint-Gaudens
+      87611152  Montréjeau - Gourdan-Polignan
+      87611178  Loures - Barbazan
+      87611194  Marignac - Saint-Béat
+      87611236  Luchon
+      87611244  Montauban Ville Bourbon
+      87611301  Saint-Agne
+      87611327  Varilhes
+      87611343  Pamiers
+      87611350  Le Vernet d'Ariège
+      87611368  Saverdun
+      87611376  Cintegabelle
+      87611384  Auterive
+      87611392  Venerque - Le Vernet
+      87611400  Portet Saint-Simon
+      87611434  Lacourtensourt
+      87611459  Lavilledieu
+      87611467  Colomiers
+      87611483  Latour-de-Carol - Enveitg
+      87611491  Porta
+      87611509  Porté-Puymorens
+      87611517  L'Hospitalet près l'Andorre
+      87611525  Mérens-les-Vals
+      87611533  Ax-les-Thermes
+      87611558  Luzenac - Garanou
+      87611574  Les Cabannes
+      87611590  Tarascon-sur-Ariège
+      87611616  Foix
+      87611624  Saint-Jean-de-Verges
+      87611657  Saint-Jory
+      87611665  Castelnau-d'Estrétefonds
+      87611673  Grisolles
+      87611681  Dieupentale
+      87611699  Montbartier
+      87611707  Escalquens
+      87611723  Baziège
+      87611749  Auch
+      87611764  Aubiet
+      87611772  Gimont Cahuzac
+      87611806  L'Isle-Jourdain
+      87611814  Mérenvielle
+      87611822  Brax - Léguevin
+      87611830  Pibrac
+      87611848  Montrabé
+      87611855  Lamagistère
+      87611863  Valence d'Agen
+      87611871  Malause
+      87611889  Moissac
+      87611897  Castelsarrasin
+      87611921  Colomiers Lycée International
+      87611939  Lardenne
+      87611947  Lalande Église
+      87611954  Route de Launaguet
+      87611962  Fenouillet - Saint-Alban
+      87612002  Labège Innopole
+      87612010  Montaudran
+      87612028  Labège Village
+      87613000  Cahors
+      87613026  Floirac (Lot)
+      87613042  Rocamadour - Padirac
+      87613059  Gramat
+      87613067  Flaujac
+      87613075  Assier
+      87613091  Figeac
+      87613109  Capdenac
+      87613141  Gourdon
+      87613174  Dégagnac
+      87613224  Aubin
+      87613232  Cransac
+      87613240  Auzits-Aussibals
+      87613257  Saint-Christophe
+      87613273  Nuces
+      87613323  Lalbenque - Fontanes
+      87613356  Caussade
+      87613380  Réalville
+      87613398  Albias
+      87613422  Rodez
+      87613430  Paraire
+      87613455  Monteils
+      87613463  Najac
+      87613471  Laguépie
+      87613489  Lexos
+      87613497  Viazac
+      87613604  Bagnac
+      87613646  St-Martin-de-Bouillac
+      87613661  Viviez - Decazeville
+      87613802  Cordes - Vindrac
+      87613869  Naussac
+      87613877  Salles-Courbatiès
+      87613885  Villeneuve-d'Aveyron
+      87613893  Villefranche-de-Rouergue
+      87615005  Albi
+      87615013  Villefranche-de-Lauragais
+      87615039  Castelnaudary
+      87615047  Pexiora
+      87615054  Bram
+      87615112  Lézignan-Corbières
+      87615120  Couffoulens - Leuc
+      87615138  Verzeille
+      87615146  Pomas
+      87615161  Limoux
+      87615187  Alet-les-Bains
+      87615195  Albi Madeleine
+      87615203  Couiza - Montazels
+      87615211  Espéraza
+      87615229  Campagne-sur-Aude
+      87615245  Tessonnières
+      87615252  Gaillac
+      87615260  Quillan
+      87615286  Carcassonne
+      87615310  Lisle-sur-Tarn
+      87615328  Rabastens - Coufouleux
+      87615344  Saint-Sulpice
+      87615351  Roquesérière - Buzet
+      87615369  Montastruc-la-Conseillère
+      87615377  Gragnague
+      87615419  Marssac-sur-tarn
+      87615468  Castres
+      87615476  Lavaur
+      87615484  Damiatte - Saint-Paul
+      87615492  Vielmur-sur-Agout
+      87615518  Sémalens
+      87615526  Labruguière
+      87615542  Mazamet
+      87615625  Carmaux
+      87615674  Tanus
+      87615732  Naucelle
+      87615757  Baraqueville Carcenac Peyralès
+      87615773  Luc-Primaube
+      87616011  Avignonet
+      87618058  Pommevic
+      87618082  Golfech
+      87618116  Pins-Justaret
+      87618207  Montlaur
+      87618215  Villenouvelle
+      87618710  Saléchan - Siradan
+      87635581  La Barasse
+      87641001  Montluçon
+      87641043  Lapeyrouse
+      87641050  Louroux-de-Bouble
+      87641068  Bellenaves
+      87641076  Saint-Bonnet-de-Rochefort
+      87641092  St-Éloy
+      87641100  La Bouble
+      87641126  Gouttières
+      87641134  St-Gervais-Chateauneuf
+      87641167  Les Ancizes-St-Georges
+      87641191  La Ville Gozet
+      87641217  Huriel
+      87641241  Eygurande - Merlines
+      87641266  Bourg-Lastic - Messeix
+      87641274  Laqueuille
+      87641290  La Miouze - Rochefort
+      87641316  Pontgibaud
+      87641324  St Ours les Roches
+      87641357  Vallon-en-Sully
+      87641365  Magnette
+      87641373  Les Trillers
+      87641399  Le Vauriat
+      87641407  Chamblet
+      87641415  Commentry
+      87641423  Volvic
+      87641449  Durtol - Nohanent
+      87641464  La Bourboule
+      87641472  Mont-Dore
+      87641795  Lignerolles
+      87641803  Teillet-Argenty
+      87641811  Budelière-Chambon
+      87641829  Évaux-les-Bains
+      87641837  Reterre
+      87641845  Auzances
+      87641878  Létrade
+      87642082  Gare routière de Fresnes-Au-Mont
+      87642090  Gare routière de Saint-Mihiel-Detention
+      87642108  Gare routière de Sampigny-Centre
+      87643908  Gare routière de Chouzy Mairie
+      87645002  Aurillac
+      87645101  Ytrac
+      87645119  Viescamp-sous-Jallès
+      87645135  Laroquebrou
+      87645143  Lamativie
+      87645150  Lacapelle-Viescamp
+      87645168  Maurs
+      87645176  Pers
+      87645184  Boisset
+      87645192  Le Rouget
+      87645432  Polminhac
+      87645440  Vic-sur-Cère
+      87645473  Le Lioran
+      87645481  Murat
+      87645507  Neussargues
+      87654798  Rosa Parks
+      87666115  Gare routière de Souilly
+      87671008  Tarbes
+      87671016  Mont-de-Marsan
+      87671123  Lannemezan
+      87671156  Capvern
+      87671172  Tournay
+      87671313  Ossun
+      87671339  Lourdes
+      87671362  Saint-Pé-de-Bigorre
+      87671479  Arengosse
+      87671487  Ygos
+      87671495  Saint-Martin-d'Oney
+      87672006  Pau
+      87672113  Montaut Bétharram
+      87672139  Coarraze - Nay
+      87672162  Assat
+      87672212  Artix
+      87672253  Orthez
+      87672279  Puyoô
+      87672337  Peyrehorade
+      87672386  Urt
+      87672600  Croix du Prince
+      87672618  Gan
+      87672634  Buzy en Béarn
+      87672709  Ogeu-les-Bains
+      87672725  Oloron-Sainte-Marie
+      87672733  Gare routière de Gurmençon
+      87672741  Lurbe-Saint-Christau
+      87672758  Gare routière d'Escot
+      87672766  Sarrance
+      87672774  Bedous
+      87672782  Gare routière d'Accous
+      87672790  Gare routière de Lescun - Cette-Eygun
+      87672824  Gare routière d'Etsaut
+      87672832  Gare routière d'Urdos
+      87672840  Gare routière de Forges d'Abel
+      87673004  Bayonne
+      87673095  Boucau
+      87673103  Morcenx
+      87673202  Dax
+      87673251  Saubusse
+      87673269  Saint-Geours
+      87673277  Saint-Vincent-de-Tyrosse
+      87673285  Bénesse-Maremne
+      87673293  Labenne
+      87673319  Ondres
+      87673400  Biarritz
+      87673459  Guéthary
+      87673616  Villefranque
+      87673624  Ustaritz
+      87673632  Jatxou
+      87673640  Halsou - Larressore
+      87673657  Cambo-les-Bains
+      87673665  Itxassou
+      87673673  Louhossoa
+      87673699  Bidarray Pont Noblia
+      87673707  Ossès - Saint-Martin-d'Arrossa
+      87673723  Saint-Jean-Pied-de-Port
+      87677005  Hendaye
+      87677104  Les Deux Jumeaux
+      87677120  Saint-Jean-de-Luz - Ciboure
+      87681007  Corbeil-Essonnes
+      87681155  Maisons-Alfort - Alfortville
+      87681247  Le Vert de Maisons
+      87681304  Vigneux-sur-Seine
+      87681312  Viry-Châtillon
+      87681320  Grigny-Val-de-Seine
+      87681338  Ris-Orangis
+      87681346  Orangis Bois de l'Épine
+      87681353  Grand Bourg
+      87681361  Évry
+      87681379  Grigny Centre
+      87681387  Évry - Courcouronnes
+      87681395  Le Bras de Fer
+      87681403  Moulin Galant
+      87681411  Mennecy
+      87681437  Ballancourt
+      87681452  La Ferté-Alais
+      87681478  Boutigny
+      87681486  Maisse
+      87681510  Buno - Gironville
+      87681601  Essonnes Robinson
+      87681619  Villabé
+      87681627  Le Plessis Chenet
+      87681635  Le Coudray-Montceaux
+      87681809  Villeneuve Triage
+      87681825  Villeneuve-Saint-Georges
+      87681858  Villeneuve Prairie
+      87682005  Melun
+      87682104  Montgeron - Crosne
+      87682112  Yerres
+      87682120  Brunoy
+      87682138  Boussy-Saint-Antoine
+      87682146  Combs-la-Ville - Quincy
+      87682153  Lieusaint - Moissy
+      87682161  Cesson
+      87682179  Le Mée
+      87682187  Savigny-le-Temple - Nandy
+      87682203  Bois-le-Roi
+      87682211  Fontainebleau - Avon
+      87682252  Thomery
+      87682278  Moret - Veneux-les-Sablons
+      87682294  Saint-Mammès
+      87682302  Montereau
+      87682401  Livry-sur-Seine
+      87682419  Chartrettes
+      87682427  Fontaine-le-Port
+      87682435  Héricy
+      87682443  Vulaines-sur-Seine - Samoreau
+      87682450  Champagne-sur-Seine
+      87682468  Vernou-sur-Seine
+      87682476  La Grande-Paroisse
+      87682500  Vosves
+      87682518  Boissise-le-Roi
+      87682526  Ponthierry - Pringy
+      87682542  Saint-Fargeau
+      87683003  Sens
+      87683102  Villeneuve-la-Guyard
+      87683128  Champigny
+      87683136  Pont-sur-Yonne
+      87683201  Étigny - Véron
+      87683219  Villeneuve-sur-Yonne
+      87683227  Saint-Julien-du-Sault
+      87683235  Cézy
+      87683243  Joigny
+      87683268  Laroche - Migennes
+      87683318  Saint-Florentin - Vergigny
+      87683508  Cheny
+      87683516  Bonnard-Bassou
+      87683532  Chemilly - Appoigny
+      87683557  Monéteau - Gurgy
+      87683573  Auxerre Saint-Gervais
+      87683607  Augy Vaux
+      87683615  Champs - Saint-Bris
+      87683631  Vincelles
+      87683649  Cravant - Bazarnes
+      87683656  Accolay
+      87683664  Vermenton
+      87683672  Lucy-sur-Cure - Bessy
+      87683680  Arcy-sur-Cure
+      87683706  Voutenay
+      87683722  Sermizelles - Vézelay
+      87683789  Avallon
+      87683847  Mailly-la-Ville
+      87684001  Montargis
+      87684100  Montigny-sur-Loing
+      87684118  Bourron-Marlotte - Grez
+      87684126  Nemours - Saint-Pierre
+      87684191  Bagneaux-sur-Loing
+      87684217  Souppes - Château-Landon
+      87684233  Dordives
+      87684241  Ferrières - Fontenay
+      87684274  Nogent-sur-Vernisson
+      87684290  Gien
+      87684407  Boigneville
+      87684415  Malesherbes
+      87686006  Paris Gare de Lyon
+      87686030  Paris Gare de Lyon
+      87686667  Paris Bercy Bourgogne - Pays d'Auvergne
+      87688887  Montpellier Sud de France
+      87691311  Villechaud
+      87691337  Les Girarmes
+      87691394  La Marche
+      87691436  Garchizy
+      87691469  Vauzelles
+      87691600  Les Perrières
+      87691618  St-Éloi
+      87691949  Bidos
+      87694000  Le Creusot
+      87694109  Le Creusot - Montceau-les-Mines - Montchanin TGV
+      87694141  Étang
+      87694158  Mesvres
+      87694166  Broye
+      87694174  Saint-Symphorien-de-Marmagne
+      87694182  Marmagne sous Creusot
+      87694224  Villedieu-Chanliau
+      87694307  Montchanin
+      87694364  Saint-Léger-sur-Dheune
+      87694380  St-Gilles (Saône-et-Loire)
+      87694398  Cheilly-lès-Maranges
+      87694406  Maison-Dieu (Yonne)
+      87694430  Sincey-lès-Rouvray
+      87694448  La Roche-en-Brenil
+      87694471  Saulieu
+      87694497  Liernais
+      87694521  Manlay
+      87694547  Cordesse - Igornay
+      87694554  Dracy-St-Loup
+      87694570  Autun
+      87694596  Brion - Laizy
+      87694612  Blanzy
+      87694620  Montceau-les-Mines
+      87694638  Galuzot
+      87694646  Ciry-le-Noble
+      87694653  Génelard
+      87694661  Palinges
+      87694687  Paray-le-Monial
+      87694695  Digoin
+      87694711  St-Julien-Changy
+      87694737  La Clayette - Baudemont
+      87694778  Chauffailles
+      87694851  Saint-Agnan
+      87694869  Gilly-sur-Loire
+      87696005  Nevers
+      87696088  Briare
+      87696146  Cosne-sur-Loire
+      87696161  Tracy Sancerre
+      87696179  Pouilly-sur-Loire
+      87696187  Mesves - Bulcy
+      87696195  La Charité-sur-Loire
+      87696203  Tronsanges
+      87696211  Pougues-les-Eaux
+      87696229  Fourchambault
+      87696260  Saincaize
+      87696294  Saint-Pierre-le-Moûtier
+      87696302  Chantenay-Saint-Imbert
+      87696310  Villeneuve-sur-Allier
+      87696328  Moulins sur Allier
+      87696336  Bessay
+      87696351  Varennes-sur-Allier
+      87696401  Montbeugny
+      87696419  Thiel-sur-Acolin
+      87696427  Dompierre Sept Fons
+      87696435  Diou
+      87696450  Imphy
+      87696468  Béard
+      87696476  Sougy
+      87696484  Decize
+      87696492  Cercy-la-Tour
+      87696518  Fours
+      87696534  Luzy
+      87696617  Corbigny
+      87696633  Flez-Cuzy - Tannay
+      87696807  Clamecy
+      87696831  Coulanges-sur-Yonne
+      87696856  Châtel-Censoir
+      87697292  Épinay-sur-Seine
+      87697300  Épinay - Villetaneuse
+      87697318  Villetaneuse Université
+      87697326  Pierrefitte - Stains
+      87697334  Stains la Cerisaie
+      87697342  Dugny - La Courneuve
+      87697359  Le Bourget Tram Train
+      87697540  Gare routière de Pringy - Gare - Arrêt SIBRA
+      87699223  Base Aérienne
+      87700146  Danjoutin
+      87700153  Joncherey
+      87701532  Trélazé
+      87702506  Gare routière de Domaine de Chaumont-sur-Loire
+      87702514  Gare routière du Château-de-Chambord
+      87702522  Gare routière du Zoo de Beauval
+      87703975  Nîmes Pont-du-Gard
+      87710723  Portes-de-Vesoul
+      87710731  Ecole-Valentin
+      87712018  Serrigny
+      87712026  Rully
+      87712182  Neuilly-lès-Dijon
+      87712265  Bretigny - Norges
+      87712323  Lantenay
+      87712331  Velars
+      87712604  Ouges
+      87712620  Longecourt
+      87712679  Chaugey
+      87713008  Dijon Porte Neuve
+      87713040  Dijon
+      87713065  Mâlain
+      87713073  Blaisy-Bas
+      87713081  Verrey
+      87713099  Thenissey
+      87713115  Les Laumes Alésia
+      87713131  Montbard
+      87713156  Nuits sous Ravières
+      87713198  Tonnerre
+      87713313  Genlis
+      87713321  Collonges
+      87713339  Villers-les-Pots
+      87713347  Auxonne
+      87713412  Dole
+      87713503  Gevrey-Chambertin
+      87713511  Vougeot - Gilly-lès-Cîteaux
+      87713529  Nuits-Saint-Georges
+      87713537  Corgoloin
+      87713545  Beaune
+      87713560  Meursault
+      87713578  Chagny
+      87713586  Fontaines - Mercurey
+      87713594  Santenay les Bains
+      87713628  Saulon
+      87713636  Aiserey
+      87713644  Brazey-en-Plaine
+      87713651  Saint-Jean-de-Losne
+      87713669  Pagny
+      87713677  Seurre
+      87713701  Mervans
+      87713735  Louhans
+      87713826  Ruffey
+      87713834  Saint-Julien - Clénay
+      87713842  Gemeaux
+      87713859  Is-sur-Tille
+      87715003  Pontarlier
+      87715102  Andelot
+      87715136  Frasne
+      87715144  La Rivière
+      87715151  Sainte-Colombe
+      87715219  Labergement-Sainte-Marie
+      87715227  Les Longevilles-Rochejean
+      87715326  Champagnole
+      87715383  La Chaux-des-Crotenay
+      87715391  La Chaumusse - Fort-du-Plasne
+      87715417  Saint-Laurent-en-Grandvaux
+      87715433  Morbier
+      87715441  Morez
+      87718007  Besançon Viotte
+      87718015  Besançon Mouillère
+      87718049  Miserey-Salines
+      87718106  Montferrand - Thoraise
+      87718114  Torpes - Boussières
+      87718122  Byans
+      87718130  Liesle
+      87718155  Arbois
+      87718189  Poligny
+      87718197  Saint-Lothain
+      87718213  Domblans - Voiteur
+      87718239  Lons-le-Saunier
+      87718270  Cousance
+      87718296  Saint-Amour
+      87718304  Franois
+      87718312  Dannemarie - Velesmes
+      87718320  Saint-Vit
+      87718338  Ranchot
+      87718353  Labarre
+      87718361  Orchamps
+      87718403  Roche-lez-Beaupré
+      87718411  Novillars
+      87718429  Deluz
+      87718437  Laissey
+      87718460  Baume-les-Dames
+      87718502  Saône
+      87718510  Mamirolle
+      87718528  L'Hôpital-du-Grosbois
+      87718536  Étalans
+      87718544  Le Valdahon
+      87718551  Avoudrey
+      87718577  Gilley
+      87718593  Grand'Combe-Châteleu
+      87718601  Le Valdahon Camp Militaire
+      87718619  Morteau
+      87718833  Mouchard
+      87718841  Arc-et-Senans
+      87718866  Montbarrey
+      87721001  Lyon Vaise
+      87721035  Amplepuis
+      87721043  Saint-Victor - Thizy
+      87721050  Régny
+      87721159  Lyon Saint-Paul
+      87721175  Lyon Gorge de Loup
+      87721225  Collonges - Fontaines
+      87721241  Couzon-au-Mont-d'Or
+      87721266  Albigny - Neuville
+      87721282  Saint-Germain-au-Mont-d'Or
+      87721290  Quincieux
+      87721324  Anse
+      87721332  Villefranche-sur-Saône
+      87721340  Saint-Georges-de-Reneins
+      87721357  Belleville sur Sâone
+      87721415  Chazay - Marcilly
+      87721423  Lozanne
+      87721431  L'Arbresle
+      87721449  Dardilly le Jubin
+      87721456  Saint-Romain-de-Popey
+      87721464  Pontcharra - Saint-Forgeux
+      87721472  Tarare
+      87721480  Dardilly les Mouilles
+      87721506  Écully la Demi-Lune
+      87721514  Tassin
+      87721522  Le Méridien La Ferrière
+      87721530  Charbonnières-les-Bains
+      87721548  La Tour-de-Salvagny
+      87721555  Lentilly
+      87721563  Fleurieux-sur-l'Arbresle
+      87721605  Sain-Bel
+      87721704  Les Flachères
+      87721738  Dommartin - Lissieu
+      87721746  Civrieux-d'Azergues
+      87721753  Châtillon d'Azergues
+      87721761  Chessy
+      87721787  Bois-d'Oingt - Légny
+      87721811  Ternand
+      87721829  Chamelet
+      87721845  Allières
+      87721860  Lamure-sur-Azergues
+      87721894  Poule
+      87722025  Lyon Perrache
+      87722207  Oullins
+      87722231  Pierre-Bénite
+      87722249  Irigny
+      87722264  Vernaison
+      87722298  Grigny le Sablon
+      87722322  Ste-Colombe-les-Vienne-St-Romain-en-Gal
+      87722405  Givors
+      87722439  Givors Canal
+      87722538  Feyzin
+      87722546  Sérézin
+      87722553  Ternay
+      87722561  Chasse-sur-Rhône
+      87722579  Estressin
+      87722587  Vienne
+      87722652  Saint-Clair - Les Roches
+      87722678  Le Péage-de-Roussillon
+      87722702  Francheville
+      87722710  Chaponost
+      87722728  Brignais
+      87722744  Alaï
+      87723197  Lyon Part Dieu
+      87723320  Vénissieux
+      87723353  Saint-Priest
+      87723361  Chandieu Toussieu
+      87723387  Saint-Quentin-Fallavier
+      87723395  La Verpillière
+      87723429  Bourgoin-Jallieu
+      87723452  Cessieu
+      87723478  La Tour-du-Pin
+      87723494  Saint-André-le-Gaz
+      87723502  Crépieux la Pape
+      87723528  Miribel
+      87723536  Saint-Maurice-de-Beynost
+      87723544  Beynost
+      87723551  La Boisse
+      87723569  Montluel
+      87723577  La Valbonne
+      87723585  Meximieux - Pérouges
+      87723700  Sathonay - Rillieux
+      87723718  Les Échets
+      87723726  Mionnay
+      87723734  Saint-André-de-Corcy
+      87723742  Saint-Marcel en Dombes
+      87723759  Villars-les-Dombes
+      87723767  Marlieux - Châtillon
+      87723783  Saint-Paul-de-Varax
+      87723791  Servas - Lent
+      87725002  Chalon-sur-Saône
+      87725614  Sennecey-le-Grand
+      87725622  Tournus
+      87725663  Fleurville - Pont-de-Vaux
+      87725671  Senozan
+      87725689  Mâcon
+      87725705  Mâcon Loché TGV
+      87725713  Crêches-sur-Saône
+      87725721  Pontanevaux
+      87725739  Romanèche-Thorins
+      87725804  Pont-de-Veyle
+      87725812  St Jean sur Veyle
+      87725820  Vonnas
+      87725838  Mézériat
+      87725846  Polliat
+      87725895  Échirolles
+      87726000  Saint-Étienne Châteaucreux
+      87726158  Saint-Étienne La Terrasse
+      87726174  Saint-Étienne Le Clapier
+      87726190  Saint-Étienne Bellevue
+      87726208  Veauche - Saint-Galmier
+      87726216  Bouthéon
+      87726232  La Fouillouse
+      87726307  Saint-Chamond
+      87726331  Rive-de-Gier
+      87726406  Andrézieux
+      87726414  Bonson
+      87726422  Sury-le-Comtal
+      87726430  Saint-Romain-le-Puy
+      87726448  Montbrison
+      87726471  Boën
+      87726703  La Ricamarie
+      87726711  Le Chambon-Feugerolles
+      87726729  Firminy
+      87726737  Fraisses - Unieux
+      87726760  Aurec
+      87726778  Bas - Monistrol
+      87726786  Pont de Lignon
+      87726794  Beauzac
+      87726802  Roanne
+      87726828  Le Coteau
+      87726851  Saint-Jodard
+      87726869  Balbigny
+      87726877  Feurs
+      87726885  Montrond-les-Bains
+      87726901  Saint-Étienne Carnot
+      87728501  Saint-Fons
+      87731828  Lachaud Curmilhac
+      87731885  Alleyras
+      87732008  Vichy
+      87732206  Saint-Germain-des-Fossés
+      87732404  Gannat
+      87732610  Lapalisse-St-Prix
+      87732651  St-Martin-Sail-les-Bains
+      87734004  Clermont-Ferrand
+      87734038  Royat - Chamalières
+      87734046  Gerzat
+      87734053  Riom - Châtel-Guyon
+      87734087  Pont-du-Château
+      87734103  Pontmort
+      87734111  Aubiat
+      87734129  Aigueperse
+      87734152  Sarliève - Cournon
+      87734160  Le Cendre - Orcet
+      87734178  Les Martres-de-Veyre
+      87734186  Vic-le-Comte
+      87734194  Parent - Coudes - Champeix
+      87734202  Issoire
+      87734228  Le Breuil-sur-Couze
+      87734236  Le Saut-du-Loup
+      87734244  Brassac-les-Mines - Sainte-Florine
+      87734251  Arvant
+      87734269  Brioude
+      87734293  Paulhaguet
+      87734301  Saint-Georges-d'Aurac
+      87734319  Langeac
+      87734335  Monistrol-d'Allier
+      87734343  Chapeauroux
+      87734350  Langogne
+      87734368  Luc
+      87734426  Vertaizon
+      87734442  Lezoux
+      87734459  Pont de Dore
+      87734475  Thiers
+      87734509  Noirétable
+      87734673  Darsac
+      87734699  Le Puy-en-Velay
+      87734707  Lavoûte-sur-Loire
+      87734715  Saint-Vincent le Château
+      87734723  Vorey
+      87734731  Chamalières-sur-Loire
+      87734749  Retournac
+      87734871  Massiac - Blesle
+      87741009  Chambéry - Challes-les-Eaux
+      87741074  Culoz
+      87741108  Vions - Chanaz
+      87741116  Chindrieux
+      87741132  Aix-les-Bains le Revard
+      87741140  Viviers-du-Lac
+      87741181  Montmélian
+      87741223  Saint-Pierre-d'Albigny
+      87741231  Chamousset
+      87741256  Aiguebelle
+      87741280  Épierre - Saint-Léger
+      87741306  Saint-Avre - La Chambre
+      87741421  Aiguebelette-le-Lac
+      87741439  Lépin-le-Lac - La Bauche
+      87741447  La Bridoire
+      87741454  Saint-Béron - La Bridoire
+      87741470  Pont-de-Beauvoisin
+      87741496  Les Abrets - Fitilieu
+      87741504  Virieu-le-Grand - Belley
+      87741611  Grésy-sur-Isère
+      87741629  Frontenex
+      87741645  Albertville
+      87741694  Notre-Dame de Briançon
+      87741702  Petit Coeur la Léchère les Bains
+      87741728  Moûtiers - Salins - Brides-les-Bains
+      87741769  Aime - La Plagne
+      87741777  Landry
+      87741793  Bourg-Saint-Maurice
+      87742007  Modane
+      87742031  Ambilly
+      87742320  Saint-Jean-de-Maurienne Arvan
+      87742361  Saint-Michel - Valloire
+      87743005  Bourg-en-Bresse
+      87743104  La Vavrette-Tossiat
+      87743112  Saint-Martin-du-Mont
+      87743120  Pont-d'Ain
+      87743146  Ambronay - Priay
+      87743302  Ceyzériat
+      87743328  Villereversure
+      87743336  Simandre-sur-Suran
+      87743344  Cize - Bolozon
+      87743351  Nurieux
+      87743526  Bellignat
+      87743534  Oyonnax
+      87743591  Molinges
+      87743633  Saint-Claude
+      87743716  Ambérieu-en-Bugey
+      87743740  Saint-Rambert-en-Bugey
+      87743757  Tenay - Hauteville
+      87745000  Bellegarde
+      87745133  Paradis
+      87745380  Pougny - Chancy
+      87745414  Valleiry
+      87745430  Saint-Julien-en-Genevois
+      87745497  Annemasse
+      87745588  Machilly
+      87745596  Bons-en-Chablais
+      87745620  Perrignier
+      87745646  Thonon-les-Bains
+      87745679  Évian-les-Bains
+      87745828  Seyssel - Corbonod
+      87746008  Annecy
+      87746107  Grésy-sur-Aix
+      87746115  Albens
+      87746149  Rumilly
+      87746206  Pringy
+      87746222  Saint-Martin-Bellevue
+      87746248  Groisy - Thorens - La Caille
+      87746305  La Roche-sur-Foron
+      87746313  Saint-Pierre-en-Faucigny
+      87746339  Bonneville
+      87746347  Marignier
+      87746370  Cluses
+      87746412  Magland
+      87746438  Sallanches - Combloux - Megève
+      87746479  Saint-Gervais-les-Bains Le Fayet
+      87746511  Reignier
+      87746701  Chedde
+      87746719  Servoz
+      87746727  Vaudagne
+      87746735  Viaduc sainte-Marie
+      87746743  Les Houches
+      87746750  Taconnaz
+      87746768  Les Bossons
+      87746776  Les Pélerins
+      87746784  Chamonix-Mont-Blanc
+      87746818  Les Moussoux
+      87746826  Les Praz de Chamonix
+      87746834  Les Tines
+      87746842  La Joux
+      87746859  Argentière
+      87746867  Montroc le Planet
+      87746875  Vallorcine
+      87746883  Le Buet
+      87747006  Grenoble
+      87747204  Virieu sur Bourbre
+      87747212  Châbons
+      87747220  Le Grand-Lemps
+      87747238  Beaucroissant
+      87747246  Rives
+      87747279  Réaumont - Saint-Cassien
+      87747287  Voiron
+      87747329  Moirans
+      87747337  Voreppe
+      87747352  Saint-Égrève Saint-Robert
+      87747402  Grenoble Universités - Gières
+      87747451  Brignoud
+      87747477  Goncelin
+      87747493  Pontcharra sur Bréda
+      87747519  Pont-de-Claix
+      87747535  Jarrie - Vizille
+      87747568  Saint-Georges-de-Commiers
+      87747576  Vif
+      87747592  Monestier-de-Clermont
+      87747626  Clelles - Mens
+      87747667  Lus-la-Croix-Haute
+      87747691  Moirans la Galifette
+      87751008  Marseille Saint-Charles
+      87751081  Marseille Blancarde
+      87751206  Sisteron
+      87751230  Château-Arnoux-Saint-Auban
+      87751271  La Brillanne - Oraison
+      87751321  Manosque - Gréoux-les-Bains
+      87751362  Pertuis
+      87751370  Meyrargues
+      87751404  Aix-en-Provence
+      87751420  Gardanne
+      87751438  Simiane
+      87751495  Gare routière de Digne les Bains
+      87751529  L'Ariane La Trinité
+      87751602  L'Estaque
+      87751636  Séon Saint-Henri
+      87751644  Saint-Louis les Aygalades
+      87751685  Le Canet
+      87751693  St-Barthélémy
+      87751701  Saint-Marcel
+      87751719  La Pomme
+      87751743  La Penne-sur-Huveaune
+      87751750  Aubagne
+      87751776  Cassis
+      87751784  La Ciotat
+      87751800  Septèmes
+      87751826  Saint-Antoine
+      87751842  Sainte-Marthe en Provence
+      87752808  Arenc Euroméditerranée
+      87753004  Miramas
+      87753202  Saint-Chamas
+      87753228  Berre
+      87753251  Rognac
+      87753285  Pas des Lanciers
+      87753418  Istres
+      87753426  Rassuen
+      87753442  Fos-sur-Mer
+      87753459  Port-de-Bouc
+      87753491  Croix Sainte
+      87753509  Martigues
+      87753541  La Couronne Carro
+      87753558  Sausset-les-Pins
+      87753566  Carry-le-Rouet
+      87753574  La Redonne Ensuès
+      87753582  Niolon
+      87753657  Arles
+      87753681  Saint-Martin-de-Crau
+      87753707  Orgon
+      87753715  Sénas
+      87753731  Lamanon
+      87753764  Salon
+      87755009  Toulon
+      87755215  Saint-Cyr Les Lecques - La Cadière
+      87755223  Bandol
+      87755231  Ollioules - Sanary-sur-Mer
+      87755264  La Seyne - Six Fours
+      87755306  La Garde
+      87755314  La Pauline Hyères
+      87755330  Solliès-Pont
+      87755355  Cuers - Pierrefeu
+      87755363  Puget-Ville
+      87755371  Carnoules
+      87755389  Pignans
+      87755397  Gonfaron
+      87755405  Le Luc - Le Cannet
+      87755421  Vidauban
+      87755447  Les Arcs - Draguignan
+      87755611  La Crau
+      87755629  Hyères
+      87756007  Nice Saint Roch
+      87756056  Nice
+      87756254  Nice Saint-Augustin
+      87756304  Villeneuve-Loubet
+      87756312  Hippodrome-de-la-côte-d'azur
+      87756320  Cagnes-sur-Mer
+      87756338  Cros de Cagnes
+      87756346  Saint-Laurent-du-Var
+      87756353  Nice Riquier
+      87756361  Villefranche-sur-Mer
+      87756379  Beaulieu-sur-Mer
+      87756387  Èze
+      87756395  Cap-d'Ail
+      87756403  Monaco-Monte-Carlo
+      87756460  Roquebrune-Cap-Martin
+      87756478  Carnoles
+      87756486  Menton
+      87756494  Menton Garavan
+      87756767  La Trinité Victor
+      87756775  Drap - Cantaron
+      87756783  Peillon - Sainte-Thècle
+      87756791  Peille
+      87756809  L'Escarène
+      87756817  Touët-de-l'Escarène
+      87756825  Sospel
+      87756833  Breil-sur-Roya
+      87756858  Fontan - Saorge
+      87756866  Saint-Dalmas de Tende
+      87756874  La Brigue
+      87756882  Tende
+      87756890  Vievola
+      87757500  Fréjus
+      87757518  Fréjus - Saint-Raphael Autotrain
+      87757526  Saint-Raphaël Valescure
+      87757534  Boulouris sur Mer
+      87757542  Le Dramont
+      87757559  Agay
+      87757567  Anthéor Cap Roux
+      87757575  Le Trayas
+      87757583  Théoule-sur-Mer
+      87757591  Mandelieu-la-Napoule
+      87757617  Cannes La Bocca
+      87757625  Cannes
+      87757641  Golfe Juan Vallauris
+      87757666  Juan les Pins
+      87757674  Antibes
+      87757690  Biot
+      87757724  Grasse
+      87757732  Ranguin
+      87757740  La Frayère
+      87757757  Le Bosquet
+      87758607  Châtelet les Halles
+      87759290  Picon Busserine
+      87759316  Saint-Joseph le Castellas
+      87761007  Valence
+      87761106  Saint-Rambert-d'Albon
+      87761130  Saint-Vallier sur Rhône
+      87761163  Tain-l'Hermitage - Tournon
+      87761239  L'Isle-d'Abeau
+      87761247  Livron
+      87761262  Loriol
+      87761494  Saint-Péray
+      87761544  Gare routière de La-Voulte-sur-Rhône
+      87761650  Romans - Bourg-de-Péage
+      87761684  Saint-Hilaire - Saint-Nazaire
+      87761718  Saint-Marcellin
+      87761726  Vinay
+      87761742  Poliénas
+      87761759  Tullins Fures
+      87761783  Crest
+      87761817  Saillans
+      87761841  Die
+      87761874  Luc-en-Diois
+      87762906  Lyon Saint-Exupéry TGV
+      87763003  Gap
+      87763029  Valence TGV Rhône-Alpes Sud
+      87763250  Aspres-sur-Buëch
+      87763300  Veynes Dévoluy
+      87763425  Chorges
+      87763466  Embrun
+      87763508  Mont-Dauphin - Guillestre
+      87763557  L'Argentière les Écrins
+      87763607  Briançon
+      87763722  Serres
+      87763755  Laragne
+      87764001  Montélimar
+      87764290  Donzère
+      87764308  Pierrelatte
+      87764357  Bollène la Croisière
+      87764472  Le Teil
+      87765008  Avignon Centre
+      87765107  Orange
+      87765180  Courthézon
+      87765198  Bédarrides
+      87765206  Sorgues - Châteauneuf-du-Pape
+      87765354  Tarascon
+      87765412  Montfavet
+      87765420  Morières-lès-Avignon
+      87765438  Saint-Saturnin-lès-Avignon
+      87765446  Gadagne
+      87765453  Le Thor
+      87765479  L'Isle-sur-la-Sorgue - Fontaine-de-Vaucluse
+      87765503  Cavaillon
+      87765735  Carpentras
+      87765818  Monteux
+      87765826  Entraigues-sur-la-Sorgue
+      87773002  Montpellier Saint-Roch
+      87773200  Sète
+      87773408  Lunel
+      87773424  Lunel-Viel
+      87773432  Valergues - Lansargues
+      87773440  Saint-Brès - Mudaison
+      87773457  Baillargues
+      87773465  Saint-Aunès
+      87773473  Les Mazes le Crès
+      87773515  Villeneuve-lès-Maguelone
+      87773531  Vic - Mireval
+      87773556  Frontignan
+      87775007  Nîmes
+      87775023  Beaucaire
+      87775049  Jonquières et Saint-Vincent
+      87775064  Manduel - Redessan
+      87775072  Saint-Césaire
+      87775098  Milhaud
+      87775106  Uchaud
+      87775114  Vergèze - Codognan
+      87775122  Aigues Vives
+      87775130  Gallargues
+      87775148  Chasseradès
+      87775171  La Bastide - Saint-Laurent-les-Bains
+      87775197  Villefort
+      87775213  Génolhac
+      87775221  Chamborigaud
+      87775239  Sainte-Cécile-d'Andorge
+      87775247  La Levade
+      87775254  Grand-Combe la Pise
+      87775288  Alès
+      87775346  Boucoiran
+      87775353  Nozières - Brignon
+      87775361  Saint-Geniès-de-Malgoirès
+      87775379  Fons - Saint-Mamert
+      87775494  Bessèges
+      87775502  Robiac
+      87775510  Gammal
+      87775528  Molières-sur-Cèze
+      87775536  Saint-Ambroix
+      87775544  Saint-Julien les Fumades
+      87775551  Salindres
+      87775791  Générac
+      87775809  Beauvoisin
+      87775817  Vauvert
+      87775825  Le Cailar
+      87775833  Aimargues
+      87775841  Saint-Laurent-d'Aigouze
+      87775858  Aigues-Mortes
+      87775866  Le Grau-du-Roi
+      87781005  Béziers
+      87781062  Port-la-Nouvelle
+      87781088  Leucate la Franqui
+      87781104  Narbonne
+      87781161  Coursan
+      87781179  Nissan
+      87781260  Vias
+      87781278  Agde
+      87781294  Marseillan Plage
+      87781534  Montpaon
+      87781542  Ceilhes - Roqueredonde
+      87781559  Les Cabrils
+      87781575  Lunas
+      87781583  Le Bousquet-d'Orb
+      87781609  Bédarieux
+      87781666  Magalas
+      87782607  Clermont la Pardieu
+      87783001  Millau
+      87783175  Saint-Flour - Chaudes-Aigues
+      87783241  Saint-Chély-d'Apcher
+      87783266  Aumont-Aubrac
+      87783282  Marvejols
+      87783290  Chirac
+      87783308  Le Monastier
+      87783324  Banassac - La Canourgue
+      87783340  Campagnac - Saint-Geniez
+      87783365  Sévérac-le-Château
+      87783423  Saint-Georges-de-Luzençon
+      87783431  Saint-Rome-de-Cernon
+      87783456  Tournemire - Roquefort
+      87783514  Les Salelles
+      87783530  Chanac
+      87783548  Le Bruel
+      87783563  Barjac
+      87783605  Mende
+      87783647  Bagnols - Chadenet
+      87783654  Allenc
+      87783670  Belvezet
+      87783761  Laissac
+      87784009  Perpignan
+      87784157  Salses
+      87784173  Rivesaltes
+      87784207  Elne
+      87784231  Argelès-sur-Mer
+      87784256  Collioure
+      87784264  Port-Vendres
+      87784298  Banyuls-sur-Mer
+      87784512  Le Soler
+      87784520  Saint-Féliu-d'Avall
+      87784546  Millas
+      87784561  Ille-sur-Têt
+      87784611  Vinça
+      87784629  Marquixanes
+      87784637  Prades - Molitg-les-Bains
+      87784660  Ria
+      87784686  Villefranche - Vernet-les-Bains
+      87784702  Serdinya
+      87784710  Joncet
+      87784728  Olette - Canaveilles les Bains
+      87784736  Nyer
+      87784744  Thuès les Bains
+      87784751  Thuès Carença
+      87784769  Fontpédrouse Saint-Thomas les Bains
+      87784777  Sauto
+      87784785  Planès
+      87784793  Mont-Louis - La Cabanasse
+      87784801  Bolquère - Eyne
+      87784819  Font-Romeu-Odeillo-Via
+      87784827  Estavar
+      87784835  Saillagouse
+      87784843  Err
+      87784850  Sainte-Léocadie
+      87784868  Osséja
+      87784876  Bourg-Madame
+      87784884  Ur les Escaldes
+      87784892  Bena Fanes
+      87785006  Cerbère
+      87981902  Avignon TGV
+      87988709  Remise à Jorelle
+      87988717  Lycée Henri Sellier
+> total: 3267

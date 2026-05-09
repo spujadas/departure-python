@@ -1,0 +1,70 @@
+import threading
+import time
+import logging
+from typing import List, Optional
+
+from fastapi import APIRouter, Query
+from pydantic import BaseModel
+from starlette.requests import Request
+
+from . import idfm, commons, view_model, data_updater
+
+logger = logging.getLogger(__name__)
+
+router = APIRouter()
+
+
+class StopRequest(BaseModel):
+    monitoring_ref: str
+    line_ref: str = None
+
+
+@router.get("/stops/{query}")
+async def search_stops(query: str):
+    try:
+        stops = idfm.search_stops(query)
+    except commons.IdfmException as e:
+        logger.warning(str(e))
+        return {"status": "error", "message": str(e)}
+    return stops
+
+
+@router.get("/next/{monitoring_ref:path}")
+async def next_departures(
+    monitoring_ref: str,
+    line_ref: Optional[str] = None,
+    line_refs: Optional[List[str]] = Query(default=None),
+    modes: Optional[List[str]] = Query(default=None),
+):
+    effective_line_refs = line_refs or ([line_ref] if line_ref else None)
+    try:
+        departures = idfm.next_departures(
+            monitoring_ref,
+            line_refs=effective_line_refs,
+            modes=modes,
+        )
+    except commons.IdfmException as e:
+        logger.warning(str(e))
+        return {"status": "error", "message": str(e)}
+    return {"status": "OK", "response": departures}
+
+
+@router.post("/start-client")
+async def start_client(stop_request: StopRequest, request: Request):
+    if request.app.board_client.running:
+        request.app.board_client.running = False
+        time.sleep(1)
+
+    threading.Thread(
+        target=request.app.board_client.run,
+        args=[
+            view_model.ViewModelIdfm_192_32_3_WebSocket,
+            data_updater.DataUpdaterIdfm,
+            {
+                "monitoring_ref": stop_request.monitoring_ref,
+                "line_ref": stop_request.line_ref,
+            },
+        ],
+    ).start()
+
+    return {"status": "OK"}

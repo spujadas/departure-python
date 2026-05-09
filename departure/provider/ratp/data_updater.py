@@ -15,43 +15,30 @@ class DataUpdaterRatp(data_updater.DataUpdater):
         target_view_model: view_model.ViewModelRatp,
         data_refresh_delay_in_s: int,
         end_event: threading.Event,
-        line_id: str,
-        line_station_id: str,
-        direction: str,
+        monitoring_ref: str,
+        line_ref: str = None,
     ):
         super().__init__(target_view_model, data_refresh_delay_in_s, end_event)
-        self.line_id = line_id
-        self.line_station_id = line_station_id
-        self.direction = direction
+        self.monitoring_ref = monitoring_ref
+        self.line_ref = line_ref
         self.previous_departures = None
-        self.request_data = {
-            "line_id": line_id,
-            "line_station_id": line_station_id,
-            "direction": direction,
-        }
+        self.request_data = {"monitoring_ref": monitoring_ref}
 
     def update(self):
         update_start_time = time.monotonic()
         logger.info("data refresh started at %s", update_start_time)
 
         try:
-            departures = ratp.next_departures(
-                self.line_id, self.line_station_id, self.direction
-            )
+            departures = ratp.next_departures(self.monitoring_ref, self.line_ref)
         except commons.RatpException as e:
-            logger.warning(
-                "%s - line id %s, line station id %s, direction %s",
-                str(e),
-                self.line_id,
-                self.line_station_id,
-                self.direction,
-            )
+            logger.warning("%s - monitoring_ref %s", str(e), self.monitoring_ref)
             return
 
-        # debugging: capture list of departures to string, then log
+        if departures is None:
+            return
+
         log_function_stdout_to_debug(logger, ui.list_departures, departures)
 
-        # update board only if there were changes
         if departures == self.previous_departures:
             logger.info("no change - no update sent to board")
         else:

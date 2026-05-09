@@ -36,6 +36,7 @@ setup(
         "zeep",
         "fastapi",
         "tabulate",
+        "pytz",
     ],
     include_package_data=True,
     classifiers=[

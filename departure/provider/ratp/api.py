@@ -1,56 +1,47 @@
 import os
+import logging
 
-from zeep import Client
+import requests
 
-WSDL_FILENAME = "data/Wsiv.wsdl"
+from . import commons
 
+logger = logging.getLogger(__name__)
 
-def soap_client():
-    return Client(wsdl=os.path.join(os.path.dirname(__file__), WSDL_FILENAME))
-
-
-def soap_service():
-    # create SOAP client
-    client = soap_client()
-
-    # if RATP_PROXY_SERVER is set, go through proxy server with authorised IP address
-    if "RATP_PROXY_SERVER" in os.environ:
-        service = client.create_service(
-            "{http://wsiv.ratp.fr}WsivSOAP11Binding",
-            f"{os.environ['RATP_PROXY_SERVER']}/wsiv/services/Wsiv",
-        )
-
-        return service
-
-    # otherwise connect to RATP server directly
-    return client.service
+_BASE_URL = "https://prim.iledefrance-mobilites.fr/marketplace"
 
 
-def get_lines_realtime_realm():
-    # may fail with requests.exceptions.ConnectionError
-    return soap_service().getLines(line={"realm": "r"})
+def _headers():
+    return {"apikey": os.environ.get("IDFM_API_KEY", "")}
 
 
-def get_lines_by_code(code_query):
-    return soap_service().getLines(line={"code": f"*{code_query}*", "realm": "r"})
+def _get(url, params=None):
+    try:
+        response = requests.get(url, headers=_headers(), params=params, timeout=15)
+    except requests.exceptions.Timeout:
+        logger.warning("IDFM API request timed out")
+        return None
+    except Exception as e:  # pylint: disable=broad-except
+        logger.warning("IDFM API request error: %s", str(e))
+        return None
+
+    if response.status_code == 200:
+        return response.json()
+
+    logger.warning("IDFM API HTTP %d: %s", response.status_code, response.text[:500])
+    return None
 
 
-def get_directions(line_id):
-    return soap_service().getDirections(line={"id": line_id})
+def stop_monitoring(monitoring_ref: str, line_ref: str = None):
+    """Fetch next departures for a stop (SIRI Lite)."""
+    params = {"MonitoringRef": monitoring_ref}
+    if line_ref:
+        params["LineRef"] = line_ref
+    return _get(f"{_BASE_URL}/stop-monitoring", params=params)
 
 
-def get_stations_by_line(line_id):
-    return soap_service().getStations(station={"line": {"id": line_id}}).stations
-
-
-def get_stations_by_name(name_query):
-    return soap_service().getStations(
-        station={"name": name_query, "line": {"realm": "r"}}
-    )
-
-
-def get_missions_next(line_id, station_id, direction_sens):
-    return soap_service().getMissionsNext(
-        station={"line": {"id": line_id}, "id": station_id},
-        direction={"sens": direction_sens},
+def places(query: str):
+    """Search for stop areas by name using Navitia."""
+    return _get(
+        f"{_BASE_URL}/v2/navitia/places",
+        params={"q": query, "type[]": "stop_area", "count": 20},
     )

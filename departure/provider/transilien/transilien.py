@@ -1,67 +1,113 @@
-from . import data, commons, api
+import datetime
+
+import pytz
+
+from . import api, commons
+
+_PARIS_TZ = pytz.timezone("Europe/Paris")
+
+
+def _format_time(dt_str: str) -> str:
+    """Convert a UTC ISO 8601 departure time to Paris local HH:MM."""
+    if not dt_str:
+        return "??"
+    # Python 3.8 fromisoformat does not handle 'Z'; normalise to +00:00
+    dt_str = dt_str.replace(".000Z", "+00:00").replace("Z", "+00:00")
+    try:
+        dt = datetime.datetime.fromisoformat(dt_str)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=datetime.timezone.utc)
+        return dt.astimezone(_PARIS_TZ).strftime("%H:%M")
+    except (ValueError, OverflowError):
+        return "??"
+
+
+def _navitia_id_to_monitoring_ref(navitia_id: str) -> str:
+    """Convert 'stop_area:IDFM:63880' → 'STIF:StopPoint:Q:63880:'."""
+    for prefix in ("stop_area:", "stop_point:"):
+        if navitia_id.startswith(prefix):
+            navitia_id = navitia_id[len(prefix):]
+            break
+    if ":" in navitia_id:
+        navitia_id = navitia_id[navitia_id.index(":") + 1:]
+    return f"STIF:StopPoint:Q:{navitia_id}:"
 
 
 def check_params(station_id: str = None):
-    if not any((station_id)):
-        return
-
-    stations = data.STATIONS
-
-    if station_id is not None:
-        try:
-            _ = stations[station_id]
-        except Exception as e:
-            raise commons.TransilienException(
-                f"invalid station code {station_id}"
-            ) from e
-
-
-def stations_by_string(string):
-    string = str(string).lower()
-    results = {}
-    stations = data.STATIONS
-
-    # iterate over stations
-    for station_id in stations:
-        # match?
-        if string in stations[station_id]["nom"].lower():
-            results[station_id] = stations[station_id]
-
-    return results
+    commons.check_env_vars()
 
 
 def next_trains(station_id: str):
-    # check parameters
-    check_params(station_id)
+    """Return list of next trains at a stop, plus station name."""
+    commons.check_env_vars()
 
-    # get trains departing from station
-    departures = api.departures(station_id)
+    if not station_id.endswith(":"):
+        station_id = station_id + ":"
 
-    if departures is None:
-        return []
+    data = api.stop_monitoring(station_id)
+    if data is None:
+        return [], ""
+
+    try:
+        visits = (
+            data["Siri"]["ServiceDelivery"]["StopMonitoringDelivery"][0]
+            .get("MonitoredStopVisit", [])
+        )
+    except (KeyError, IndexError, TypeError):
+        return [], ""
 
     trains = []
+    station_name = ""
 
-    for train in departures.iter("train"):
-        terminus_id = train.find("term").text
-        trains.append(
-            {
-                # extract time from date (formatted as "16/08/2020 20:07")
-                "time": train.find("date").text[-5:],
-                "mission": train.find("miss").text,
-                "terminus_id": terminus_id,
-                "terminus": terminus_name(terminus_id),
-            }
-        )
+    for visit in visits:
+        journey = visit.get("MonitoredVehicleJourney", {})
+        call = journey.get("MonitoredCall", {})
 
-    return trains
+        if not station_name:
+            names = call.get("StopPointName", [])
+            if names:
+                station_name = names[0].get("value", "")
+
+        aimed = call.get("AimedDepartureTime", "")
+        expected = call.get("ExpectedDepartureTime", "")
+        time_str = _format_time(expected or aimed)
+
+        dest = journey.get("DestinationName", [])
+        terminus = dest[0].get("value", "?") if dest else "?"
+
+        trains.append({
+            "time": time_str,
+            "mission": "",  # not exposed by PRIM for Transilien trains
+            "terminus": terminus,
+        })
+
+    return trains, station_name
 
 
-def terminus_name(terminus_id: str) -> str:
-    if terminus_id in data.STATIONS:
-        return data.STATIONS[terminus_id]["nom"]
+def search_stops(query: str) -> list:
+    """Search for stops by name; returns list of dicts with monitoring_ref and name."""
+    commons.check_env_vars()
 
-    if terminus_id in data.STATIONS_FRANCE:
-        return data.STATIONS_FRANCE[terminus_id]["nom"]
+    data = api.places(query)
+    if data is None:
+        return []
 
-    return "???"
+    results = []
+    for place in data.get("places", []):
+        if place.get("embedded_type") != "stop_area":
+            continue
+        area = place["stop_area"]
+        nav_id = area.get("id", "")
+        monitoring_ref = _navitia_id_to_monitoring_ref(nav_id)
+        lines = [ln.get("code", ln.get("name", "")) for ln in area.get("lines", [])]
+        results.append({
+            "name": area.get("name", ""),
+            "monitoring_ref": monitoring_ref,
+            "lines": ", ".join(sorted(set(lines))),
+        })
+    return results
+
+
+def stations_by_string(query: str) -> list:
+    """Compatibility alias for search_stops."""
+    return search_stops(query)

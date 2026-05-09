@@ -1,4 +1,3 @@
-import xml.etree.ElementTree as ET
 import os
 import logging
 
@@ -8,30 +7,49 @@ from . import commons
 
 logger = logging.getLogger(__name__)
 
+_BASE_URL = "https://prim.iledefrance-mobilites.fr/marketplace"
 
-def api_request(url: str):
-    commons.check_env_vars()
 
+def _headers():
+    return {"apikey": os.environ.get("IDFM_API_KEY", "")}
+
+
+def _get(url, params=None):
     try:
-        response = requests.get(
-            url,
-            timeout=15,
-            auth=(os.environ["TRANSILIEN_USER"], os.environ["TRANSILIEN_PASSWORD"]),
-        )
+        response = requests.get(url, headers=_headers(), params=params, timeout=15)
     except requests.exceptions.Timeout:
-        logger.warning("Transilien API HTTP request timed out")
+        logger.warning("IDFM API request timed out")
         return None
     except Exception as e:  # pylint: disable=broad-except
-        logger.warning("Transilien API HTTP request error: %s", str(e))
+        logger.warning("IDFM API request error: %s", str(e))
         return None
 
-    # process response
     if response.status_code == 200:
-        return ET.fromstring(response.content.decode("utf-8"))
+        return response.json()
 
+    logger.warning("IDFM API HTTP %d: %s", response.status_code, response.text[:500])
     return None
 
 
+def stop_monitoring(monitoring_ref: str):
+    """Fetch next departures for a stop (SIRI Lite)."""
+    return _get(
+        f"{_BASE_URL}/stop-monitoring",
+        params={"MonitoringRef": monitoring_ref},
+    )
+
+
+def places(query: str):
+    """Search for stop areas by name using Navitia."""
+    return _get(
+        f"{_BASE_URL}/v2/navitia/places",
+        params={"q": query, "type[]": "stop_area", "count": 20},
+    )
+
+
 def departures(station_id):
-    url = f"https://api.transilien.com/gare/{station_id}/depart/"
-    return api_request(url)
+    """Kept for compatibility; station_id is now a STIF MonitoringRef."""
+    commons.check_env_vars()
+    if not station_id.endswith(":"):
+        station_id = station_id + ":"
+    return stop_monitoring(station_id)

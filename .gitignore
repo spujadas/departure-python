@@ -7,3 +7,15 @@ build/
 dist/
 node_modules/
 package-lock.json
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# Claude Code
+.claude/settings.local.json
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,5 +1,5 @@
 """
-CLI for Transilien
+CLI for Transilien / Île-de-France Mobilités (IDFM PRIM API)
 """
 
 import threading
@@ -19,32 +19,41 @@ logger = logging.getLogger(__name__)
 @click.group()
 def cli():
     """
-    Information and departures for National Rail (UK).
+    Information and departures for Transilien (FR).
 
-    Note - Your Transilen API user and password must be assigned to the TRANSILIEN_USER
-    and TRANSILIEN_PASSWORD environment variables.
+    Requires IDFM_API_KEY environment variable (register at
+    https://prim.iledefrance-mobilites.fr/).
+
+    Station IDs use the SIRI MonitoringRef format, e.g.
+    STIF:StopPoint:Q:63880:  Use the search command to find them.
     """
 
 
 @click.command()
 @click.argument("query_string")
 def search(query_string):
-    """Search for stations containing QUERY_STRING."""
-    stations = transilien.stations_by_string(query_string)
-    ui.list_stations(stations)
+    """Search for stops containing QUERY_STRING."""
+    try:
+        stops = transilien.search_stops(query_string)
+    except commons.TransilienException as e:
+        print(f"error: {str(e)}")
+        return
+    if not stops:
+        print("No results.")
+        return
+    ui.list_stops(stops)
 
 
 @click.command(name="next")
 @click.argument("station_id")
 def next_trains(station_id):
     """
-    Get next trains at station STATION_ID.
+    Get next trains at STATION_ID (a STIF MonitoringRef).
 
-    Use search to find the STATION_ID for a station.
+    Use the search command to find the STATION_ID for a stop.
     """
-
     try:
-        trains = transilien.next_trains(station_id)
+        trains, _ = transilien.next_trains(station_id)
     except commons.TransilienException as e:
         print(f"error: {str(e)}")
         return
@@ -58,13 +67,13 @@ def next_trains(station_id):
     "--layout",
     type=click.Choice(["192", "256", "256h"], case_sensitive=False),
     default="192",
-    help="Board layout (default: 192). Valid values are 192 (192x32, 3 rows), 256 (256x64, 4 equal-size rows), 256h (256x64, 3 equal-size rows + 1 high row).",
+    help="Board layout (default: 192).",
 )
 def start_board(station_id, layout):
     """
-    Update a departure board with trains at station STATION_ID.
+    Update a departure board with trains at STATION_ID.
 
-    Use search to find the STATION_ID for a station.
+    Use the search command to find the STATION_ID for a stop.
     """
 
     view_model_instances = {
@@ -79,7 +88,6 @@ def start_board(station_id, layout):
         print(f"error: {str(e)}")
         return
 
-    # start board
     board_client_instance = board_client.BoardClient()
 
     threading.Thread(
@@ -87,13 +95,10 @@ def start_board(station_id, layout):
         args=[
             view_model_instances[layout],
             data_updater.DataUpdaterTransilien,
-            {
-                "station_id": station_id,
-            },
+            {"station_id": station_id},
         ],
     ).start()
 
-    # run until interrupt
     try:
         while True:
             time.sleep(ONE_DAY_IN_SECONDS)

@@ -24,17 +24,14 @@ async def search(search_string):
 
 
 # debugging only
-@router.get("/next/{station_id}")
+@router.get("/next/{station_id:path}")
 async def next_trains(station_id):
-    # check parameters
-    station_id = station_id.upper()
     try:
-        response = transilien.next_trains(station_id)
+        trains, station_name = transilien.next_trains(station_id)
     except commons.TransilienException as e:
         return {"status": "error", "message": str(e)}
 
-    # request next services
-    return {"status": "OK", "response": response}
+    return {"status": "OK", "response": trains, "station_name": station_name}
 
 
 # curl -X POST http://localhost:8000/transilien/start-client -d {\"station_id\":\"87384008\"}
