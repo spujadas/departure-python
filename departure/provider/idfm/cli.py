@@ -106,7 +106,11 @@ def next_departures(monitoring_ref, lines, modes, direction):
     default="192",
     help="Board layout (default: 192).",
 )
-def start_board(monitoring_ref, lines, modes, direction, layout):
+@click.option("--limit", "max_departures", type=int, default=None,
+              help="Maximum number of departures to display.")
+@click.option("--within-minutes", "within_minutes", type=int, default=None,
+              help="Only show departures within this many minutes.")
+def start_board(monitoring_ref, lines, modes, direction, layout, max_departures, within_minutes):
     """Update a departure board with departures at MONITORING_REF.
 
     Use the search command to find the MONITORING_REF for a stop.
@@ -130,6 +134,8 @@ def start_board(monitoring_ref, lines, modes, direction, layout):
                 "line_refs": list(lines) or None,
                 "modes": list(modes) or None,
                 "direction": direction,
+                "max_departures": max_departures,
+                "within_minutes": within_minutes,
             },
         ],
     ).start()

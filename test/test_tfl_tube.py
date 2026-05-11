@@ -1,7 +1,11 @@
 import json
 import pathlib
 
+import pytest
+
 import departure.provider.tfl_tube.tfl_tube as tfl_tube
+import departure.provider.tfl_tube.data as tfl_data
+from departure.provider.tfl_tube.commons import TflTubeException
 
 # pylint: disable=too-many-lines
 
@@ -1236,3 +1240,273 @@ class TestInverseCanonicalDirection:
 
     def test_random(self):
         assert tfl_tube.inverse_canonical_direction("random") is None
+
+
+# ── New lines: Elizabeth line and London Overground ──────────────────────────
+
+
+class TestFriendlyStationName:
+    def test_underground_suffix(self):
+        assert tfl_data._friendly_station_name("Victoria Underground Station") == "Victoria"
+
+    def test_underground_hyphen_suffix(self):
+        # "Paddington (H&C Line)-Underground"
+        assert tfl_data._friendly_station_name("Paddington (H&C Line)-Underground") == "Paddington (H&C Line)"
+
+    def test_rail_station_suffix(self):
+        assert tfl_data._friendly_station_name("Acton Main Line Rail Station") == "Acton Main Line"
+
+    def test_rail_station_with_qualifier(self):
+        assert tfl_data._friendly_station_name("Burnham (Berks) Rail Station") == "Burnham (Berks)"
+
+    def test_elizabeth_line_suffix_lowercase(self):
+        assert tfl_data._friendly_station_name("Stratford Elizabeth line Station") == "Stratford"
+
+    def test_elizabeth_line_suffix_titlecase(self):
+        assert tfl_data._friendly_station_name("Stratford Elizabeth Line Station") == "Stratford"
+
+    def test_overground_suffix(self):
+        assert tfl_data._friendly_station_name("Woolwich Overground Station") == "Woolwich"
+
+    def test_no_suffix_passthrough(self):
+        assert tfl_data._friendly_station_name("Abbey Wood") == "Abbey Wood"
+
+    def test_no_suffix_plain_name(self):
+        assert tfl_data._friendly_station_name("Bond Street") == "Bond Street"
+
+
+class TestNewLinesRegistered:
+    def test_elizabeth_in_lines(self):
+        assert "elizabeth" in tfl_data.lines
+
+    def test_overground_in_lines(self):
+        assert "london-overground" in tfl_data.lines
+
+    def test_elizabeth_name(self):
+        assert tfl_data.lines["elizabeth"]["name"] == "Elizabeth"
+
+    def test_overground_name(self):
+        assert tfl_data.lines["london-overground"]["name"] == "London Overground"
+
+    def test_elizabeth_canonical_directions(self):
+        cd = tfl_data.lines["elizabeth"]["canonical_directions"]
+        assert cd == {"Westbound": "inbound", "Eastbound": "outbound"}
+
+    def test_overground_canonical_directions(self):
+        cd = tfl_data.lines["london-overground"]["canonical_directions"]
+        assert cd == {"Inbound": "inbound", "Outbound": "outbound"}
+
+    def test_elizabeth_mode(self):
+        assert tfl_data.line_modes["elizabeth"] == "elizabeth-line"
+
+    def test_overground_mode(self):
+        assert tfl_data.line_modes["london-overground"] == "overground"
+
+    def test_tube_lines_still_have_tube_mode(self):
+        for line_id in ("bakerloo", "central", "jubilee", "northern", "victoria"):
+            assert tfl_data.line_modes[line_id] == "tube"
+
+
+class TestDirectionsNewLines:
+    def test_elizabeth_directions(self):
+        dirs = tfl_tube.directions("elizabeth")
+        assert "Westbound" in dirs
+        assert "Eastbound" in dirs
+
+    def test_overground_directions(self):
+        dirs = tfl_tube.directions("london-overground")
+        assert "Inbound" in dirs
+        assert "Outbound" in dirs
+
+    def test_elizabeth_direction_count(self):
+        assert len(tfl_tube.directions("elizabeth")) == 2
+
+    def test_overground_direction_count(self):
+        assert len(tfl_tube.directions("london-overground")) == 2
+
+
+class TestCheckParamsNewLines:
+    def test_elizabeth_westbound_valid(self):
+        tfl_tube.check_params(["elizabeth"], direction="Westbound")  # no exception
+
+    def test_elizabeth_eastbound_valid(self):
+        tfl_tube.check_params(["elizabeth"], direction="Eastbound")  # no exception
+
+    def test_elizabeth_northbound_invalid(self):
+        with pytest.raises(TflTubeException):
+            tfl_tube.check_params(["elizabeth"], direction="Northbound")
+
+    def test_overground_inbound_valid(self):
+        tfl_tube.check_params(["london-overground"], direction="Inbound")
+
+    def test_overground_outbound_valid(self):
+        tfl_tube.check_params(["london-overground"], direction="Outbound")
+
+    def test_overground_westbound_invalid(self):
+        with pytest.raises(TflTubeException):
+            tfl_tube.check_params(["london-overground"], direction="Westbound")
+
+
+class TestElizabethLineDirection:
+    """Direction resolution for Elizabeth line via platform name (same convention as tube)."""
+
+    # Use a real mid-line station: Bond Street (910GBONDST)
+    STATION = "910GBONDST"
+    # Any station that is not the same as STATION, simulating non-terminus
+    OTHER_STATION = "910GABWDXR"
+
+    def test_westbound_platform_matches_westbound_request(self):
+        assert tfl_tube.will_arriving_train_depart_from_station_in_direction(
+            "elizabeth",
+            self.STATION,
+            "Westbound",
+            self.OTHER_STATION,
+            platform_departure_direction="Westbound",
+        )
+
+    def test_eastbound_platform_does_not_match_westbound_request(self):
+        assert not tfl_tube.will_arriving_train_depart_from_station_in_direction(
+            "elizabeth",
+            self.STATION,
+            "Westbound",
+            self.OTHER_STATION,
+            platform_departure_direction="Eastbound",
+        )
+
+    def test_eastbound_platform_matches_eastbound_request(self):
+        assert tfl_tube.will_arriving_train_depart_from_station_in_direction(
+            "elizabeth",
+            self.STATION,
+            "Eastbound",
+            self.OTHER_STATION,
+            platform_departure_direction="Eastbound",
+        )
+
+    def test_westbound_platform_does_not_match_eastbound_request(self):
+        assert not tfl_tube.will_arriving_train_depart_from_station_in_direction(
+            "elizabeth",
+            self.STATION,
+            "Eastbound",
+            self.OTHER_STATION,
+            platform_departure_direction="Westbound",
+        )
+
+    def test_train_at_terminus_does_not_depart(self):
+        # When destination == current station: train terminates here, won't depart
+        assert not tfl_tube.will_arriving_train_depart_from_station_in_direction(
+            "elizabeth",
+            self.STATION,
+            "Westbound",
+            self.STATION,
+            platform_departure_direction="Westbound",
+            destination_station_id=self.STATION,
+        )
+
+    def test_canonical_direction_via_train_direction_field(self):
+        # No platform name; direction resolved from API's `direction` field
+        assert tfl_tube.will_arriving_train_depart_from_station_in_direction(
+            "elizabeth",
+            self.STATION,
+            "Westbound",
+            self.OTHER_STATION,
+            platform_departure_direction=None,
+            train_canonical_direction="inbound",
+        )
+
+    def test_canonical_direction_mismatch(self):
+        assert not tfl_tube.will_arriving_train_depart_from_station_in_direction(
+            "elizabeth",
+            self.STATION,
+            "Eastbound",
+            self.OTHER_STATION,
+            platform_departure_direction=None,
+            train_canonical_direction="inbound",
+        )
+
+    def test_no_info_returns_none(self):
+        # No platform, no canonical direction, no destination → can't determine
+        assert (
+            tfl_tube.will_arriving_train_depart_from_station_in_direction(
+                "elizabeth",
+                self.STATION,
+                "Westbound",
+                None,
+                platform_departure_direction=None,
+                train_canonical_direction=None,
+            )
+            is None
+        )
+
+
+class TestOvergroundDirection:
+    """
+    Overground platform names carry no direction, so direction is resolved
+    entirely from the TfL API's `direction` field (inbound/outbound).
+    """
+
+    STATION = "910GSTFD"  # Stratford (served by Overground Weaver line)
+    OTHER_STATION = "910GCLFHL"  # Chingford
+
+    def test_inbound_train_matches_inbound_request(self):
+        assert tfl_tube.will_arriving_train_depart_from_station_in_direction(
+            "london-overground",
+            self.STATION,
+            "Inbound",
+            self.OTHER_STATION,
+            platform_departure_direction=None,
+            train_canonical_direction="inbound",
+        )
+
+    def test_inbound_train_does_not_match_outbound_request(self):
+        assert not tfl_tube.will_arriving_train_depart_from_station_in_direction(
+            "london-overground",
+            self.STATION,
+            "Outbound",
+            self.OTHER_STATION,
+            platform_departure_direction=None,
+            train_canonical_direction="inbound",
+        )
+
+    def test_outbound_train_matches_outbound_request(self):
+        assert tfl_tube.will_arriving_train_depart_from_station_in_direction(
+            "london-overground",
+            self.STATION,
+            "Outbound",
+            self.OTHER_STATION,
+            platform_departure_direction=None,
+            train_canonical_direction="outbound",
+        )
+
+    def test_outbound_train_does_not_match_inbound_request(self):
+        assert not tfl_tube.will_arriving_train_depart_from_station_in_direction(
+            "london-overground",
+            self.STATION,
+            "Inbound",
+            self.OTHER_STATION,
+            platform_departure_direction=None,
+            train_canonical_direction="outbound",
+        )
+
+    def test_train_at_terminus_does_not_depart(self):
+        assert not tfl_tube.will_arriving_train_depart_from_station_in_direction(
+            "london-overground",
+            self.STATION,
+            "Inbound",
+            self.STATION,
+            platform_departure_direction=None,
+            train_canonical_direction="inbound",
+            destination_station_id=self.STATION,
+        )
+
+    def test_no_info_returns_none(self):
+        assert (
+            tfl_tube.will_arriving_train_depart_from_station_in_direction(
+                "london-overground",
+                self.STATION,
+                "Inbound",
+                None,
+                platform_departure_direction=None,
+                train_canonical_direction=None,
+            )
+            is None
+        )

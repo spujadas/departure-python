@@ -314,7 +314,8 @@ def next_trains(line_id: str, station_id: str, requested_direction: str = None):
         trains = filter_trains_by_direction_of_departure(arrivals, requested_direction)
 
     # get all trains including those at station of interest
-    arrivals = api.tube_arrivals(count=2)  # use -1 for debugging
+    mode = data.line_modes.get(line_id, "tube")
+    arrivals = api.mode_arrivals(mode=mode, count=2)  # use -1 for debugging
     if arrivals is None:
         return trains
 

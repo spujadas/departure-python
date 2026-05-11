@@ -55,7 +55,11 @@ def next_services(station_id):
     default="192",
     help="Board layout (default: 192). Valid values are 192 (192x32, 3 rows), 256 (256x64, 4 equal-size rows), 256h (256x64, 3 equal-size rows + 1 high row).",
 )
-def start_board(station_id, layout):
+@click.option("--limit", "max_departures", type=int, default=None,
+              help="Maximum number of departures to display.")
+@click.option("--within-minutes", "within_minutes", type=int, default=None,
+              help="Only show departures departing within this many minutes.")
+def start_board(station_id, layout, max_departures, within_minutes):
     """
     Update a departure board with services at station STATION_ID.
 
@@ -86,6 +90,8 @@ def start_board(station_id, layout):
             data_updater.DataUpdaterNationalRail,
             {
                 "station_id": station_id,
+                "max_departures": max_departures,
+                "within_minutes": within_minutes,
             },
         ],
     ).start()

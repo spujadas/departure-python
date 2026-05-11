@@ -16,8 +16,11 @@ class DataUpdaterNationalRail(data_updater.DataUpdater):
         data_refresh_delay_in_s: int,
         end_event: threading.Event,
         station_id: str,
+        max_departures: int = None,
+        within_minutes: int = None,
     ):
-        super().__init__(target_view_model, data_refresh_delay_in_s, end_event)
+        super().__init__(target_view_model, data_refresh_delay_in_s, end_event,
+                         max_departures=max_departures, within_minutes=within_minutes)
         self.station_id = station_id
         self.previous_services = None
         self.request_data = {
@@ -31,6 +34,7 @@ class DataUpdaterNationalRail(data_updater.DataUpdater):
 
         try:
             services = national_rail.next_services(self.station_id)
+            services = self._filter_hhmm(services, "std")
 
             # debugging: capture list of services to string, then log
             log_function_stdout_to_debug(logger, ui.list_services, services)

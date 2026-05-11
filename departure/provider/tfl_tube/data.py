@@ -405,6 +405,28 @@ lines = {
             },
         },
     },
+    "elizabeth": {
+        "name": "Elizabeth",
+        "canonical_directions": {
+            # Platform names follow the same Westbound/Eastbound convention as tube.
+            "Westbound": "inbound",
+            "Eastbound": "outbound",
+        },
+        # Termini omitted: the TfL API reliably provides destinationNaptanId for
+        # Elizabeth line arrivals, so terminus detection via the termini dict is
+        # not needed. Falls back to the destination-ID comparison path.
+        "termini": {},
+    },
+    "london-overground": {
+        "name": "London Overground",
+        "canonical_directions": {
+            # Overground platform names don't carry direction; direction is taken
+            # from the TfL API's `direction` field ("inbound"/"outbound").
+            "Inbound": "inbound",
+            "Outbound": "outbound",
+        },
+        "termini": {},
+    },
 }
 
 
@@ -599,21 +621,66 @@ hainault_loop_real_canonical_directions = [  # reserved for possible future use
 ]
 
 
+line_modes = {
+    "bakerloo": "tube",
+    "central": "tube",
+    "circle": "tube",
+    "district": "tube",
+    "hammersmith-city": "tube",
+    "jubilee": "tube",
+    "metropolitan": "tube",
+    "northern": "tube",
+    "piccadilly": "tube",
+    "victoria": "tube",
+    "waterloo-city": "tube",
+    "elizabeth": "elizabeth-line",
+    "london-overground": "overground",
+}
+
+STATION_NAME_SUFFIXES = [
+    " Underground Station",
+    "-Underground",
+    " Elizabeth line Station",
+    " Elizabeth Line Station",
+    " Overground Station",
+    " Rail Station",
+    " DLR Station",
+]
+
+
+def _friendly_station_name(common_name: str) -> str:
+    for suffix in STATION_NAME_SUFFIXES:
+        if common_name.endswith(suffix):
+            return helpers.rchop(common_name, suffix)
+    return common_name
+
+
 def stoppoints_by_line(line_id: str):
+    import logging as _log
+    _logger = _log.getLogger(__name__)
     line_data_file_name = DATA_PATH / (line_id + ".json")
 
     if os.path.exists(line_data_file_name):
-        # read data from file if it exists
         with open(line_data_file_name, "r", encoding="utf-8") as line_data_file:
             stoppoints = json.load(line_data_file)
-
+        if stoppoints is None:
+            # cached null response — delete and retry via API
+            os.remove(line_data_file_name)
+            stoppoints = api.line_stoppoints(line_id)
+            if stoppoints is not None:
+                with open(line_data_file_name, "w") as line_data_file:
+                    json.dump(stoppoints, line_data_file)
+            else:
+                _logger.warning("TfL API returned no stoppoints for line %s", line_id)
     else:
-        # download missing line data otherwise
         stoppoints = api.line_stoppoints(line_id)
-        with open(line_data_file_name, "w") as line_data_file:
-            json.dump(stoppoints, line_data_file)
+        if stoppoints is not None:
+            with open(line_data_file_name, "w") as line_data_file:
+                json.dump(stoppoints, line_data_file)
+        else:
+            _logger.warning("TfL API returned no stoppoints for line %s", line_id)
 
-    return stoppoints
+    return stoppoints or []
 
 
 def add_line_data_to_stations_dict(stations_dict: dict, line_id: str):
@@ -625,19 +692,9 @@ def add_line_data_to_stations_dict(stations_dict: dict, line_id: str):
         if stoppoint["naptanId"] not in stations_dict:
             stations_dict[stoppoint["naptanId"]] = {
                 "commonName": stoppoint["commonName"],
+                "name": _friendly_station_name(stoppoint["commonName"]),
                 "lines": [],
             }
-
-            # friendly name
-            if stoppoint["commonName"].endswith(" Underground Station"):
-                stations_dict[stoppoint["naptanId"]]["name"] = helpers.rchop(
-                    stoppoint["commonName"], " Underground Station"
-                )
-            elif stoppoint["commonName"].endswith("-Underground"):
-                # for "Paddington (H&C Line)-Underground" (PAH)
-                stations_dict[stoppoint["naptanId"]]["name"] = helpers.rchop(
-                    stoppoint["commonName"], "-Underground"
-                )
 
         # add current line
         stations_dict[stoppoint["naptanId"]]["lines"].append(line_id)
@@ -656,11 +713,11 @@ def _stations(data_path, stations_data_filename):
     # otherwise generate data from individual line files
     stations = {}
     for line_id in lines:
-        stations = add_line_data_to_stations_dict(_stations, line_id)
+        stations = add_line_data_to_stations_dict(stations, line_id)
 
     # write data to file
     with open(stations_data_file_path, "w") as stations_file:
-        json.dump(_stations, stations_file)
+        json.dump(stations, stations_file)
 
     return stations
 

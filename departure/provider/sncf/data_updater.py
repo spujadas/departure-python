@@ -16,8 +16,11 @@ class DataUpdaterSncf(data_updater.DataUpdater):
         data_refresh_delay_in_s: int,
         end_event: threading.Event,
         stop_area_id: str,
+        max_departures: int = None,
+        within_minutes: int = None,
     ):
-        super().__init__(target_view_model, data_refresh_delay_in_s, end_event)
+        super().__init__(target_view_model, data_refresh_delay_in_s, end_event,
+                         max_departures=max_departures, within_minutes=within_minutes)
         self.stop_area_id = stop_area_id
         self.previous_trains = None
         self.request_data = {
@@ -30,6 +33,7 @@ class DataUpdaterSncf(data_updater.DataUpdater):
         logger.info("data refresh started at %s", update_start_time)
 
         trains = sncf.next_trains(self.stop_area_id)
+        trains = self._filter_hhmm(trains, "time")
 
         # debugging: capture list of trains to string, then log
         log_function_stdout_to_debug(logger, ui.list_trains, trains)

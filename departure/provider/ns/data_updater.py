@@ -16,8 +16,11 @@ class DataUpdaterNS(data_updater.DataUpdater):
         data_refresh_delay_in_s: int,
         end_event: threading.Event,
         station_ns_code: str,
+        max_departures: int = None,
+        within_minutes: int = None,
     ):
-        super().__init__(target_view_model, data_refresh_delay_in_s, end_event)
+        super().__init__(target_view_model, data_refresh_delay_in_s, end_event,
+                         max_departures=max_departures, within_minutes=within_minutes)
         self.station_ns_code = station_ns_code
         self.previous_trains = None
         self.request_data = {
@@ -34,6 +37,8 @@ class DataUpdaterNS(data_updater.DataUpdater):
         except commons.NSException as e:
             logger.warning("%s - station code %s", str(e), self.station_ns_code)
             return
+
+        trains = self._filter_hhmm(trains, "planned_time")
 
         # debugging: capture list of services to string, then log
         log_function_stdout_to_debug(

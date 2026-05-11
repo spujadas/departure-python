@@ -61,7 +61,11 @@ def next_departures(stop_area_id, timetable_for_all_trains):
     default="192",
     help="Board layout (default: 192). Valid values are 192 (192x32, 3 rows), 256 (256x64, 4 equal-size rows), 256h (256x64, 3 equal-size rows + 1 high row).",
 )
-def start_board(stop_area_id, layout):
+@click.option("--limit", "max_departures", type=int, default=None,
+              help="Maximum number of departures to display.")
+@click.option("--within-minutes", "within_minutes", type=int, default=None,
+              help="Only show departures within this many minutes.")
+def start_board(stop_area_id, layout, max_departures, within_minutes):
     """Update a departure board with departures at station STOP_AREA_ID.
 
     Use search to find the STOP_AREA_ID for a station."""
@@ -87,6 +91,8 @@ def start_board(stop_area_id, layout):
             data_updater.DataUpdaterSncf,
             {
                 "stop_area_id": stop_area_id,
+                "max_departures": max_departures,
+                "within_minutes": within_minutes,
             },
         ],
     ).start()

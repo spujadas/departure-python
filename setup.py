@@ -35,6 +35,8 @@ setup(
         "fastapi",
         "tabulate",
         "pytz",
+        "websockets",
+        "msgpack",
     ],
     include_package_data=True,
     classifiers=[

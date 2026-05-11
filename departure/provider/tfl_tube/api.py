@@ -49,8 +49,12 @@ def line_arrivals(
     return unified_api_request(base_url)
 
 
-def tube_arrivals(count: int = 2):
-    base_url = "https://api.tfl.gov.uk/Mode/tube/Arrivals"
+def mode_arrivals(mode: str = "tube", count: int = 2):
+    """Fetch next arrivals across all stations for a given TfL mode."""
+    base_url = f"https://api.tfl.gov.uk/Mode/{mode}/Arrivals"
     base_queries = [f"count={count}"]
-
     return unified_api_request(base_url, base_queries)
+
+
+def tube_arrivals(count: int = 2):
+    return mode_arrivals("tube", count)

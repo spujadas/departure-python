@@ -19,8 +19,11 @@ class DataUpdaterIdfm(data_updater.DataUpdater):
         line_refs: list = None,
         modes: list = None,
         direction: str = None,
+        max_departures: int = None,
+        within_minutes: int = None,
     ):
-        super().__init__(target_view_model, data_refresh_delay_in_s, end_event)
+        super().__init__(target_view_model, data_refresh_delay_in_s, end_event,
+                         max_departures=max_departures, within_minutes=within_minutes)
         self.monitoring_ref = monitoring_ref
         self.line_refs = line_refs
         self.modes = modes
@@ -44,6 +47,9 @@ class DataUpdaterIdfm(data_updater.DataUpdater):
 
         if departures is None:
             return
+
+        dep_list = self._filter_hhmm(departures.get("departures", []), "time")
+        departures = {**departures, "departures": dep_list}
 
         log_function_stdout_to_debug(logger, ui.list_departures, departures)
 

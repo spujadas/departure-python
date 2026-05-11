@@ -4,6 +4,7 @@
 
 import time
 import os
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
@@ -22,25 +23,47 @@ from . import admin
 # initialise logging
 init_logging()
 
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    yield
+    if app.board_client.running:
+        app.board_client.running = False
+
+
 # initialise app
-app = FastAPI()
+app = FastAPI(lifespan=lifespan)
 
 # initialise shared board client
 app.board_client = board_client.BoardClient()
 
+DISABLED_PROVIDERS = {
+    'sncf',  # waiting for API key
+}
+
 ### API routes first
-app.include_router(national_rail_server.router, prefix="/national-rail")
-app.include_router(idfm_server.router, prefix="/idfm")
-app.include_router(sncf_server.router, prefix="/sncf")
-app.include_router(tfl_tube_server.router, prefix="/tfl-tube")
-app.include_router(ns_server.router, prefix="/ns")
+if 'national-rail' not in DISABLED_PROVIDERS:
+    app.include_router(national_rail_server.router, prefix="/national-rail")
+if 'idfm' not in DISABLED_PROVIDERS:
+    app.include_router(idfm_server.router, prefix="/idfm")
+if 'sncf' not in DISABLED_PROVIDERS:
+    app.include_router(sncf_server.router, prefix="/sncf")
+if 'tfl-tube' not in DISABLED_PROVIDERS:
+    app.include_router(tfl_tube_server.router, prefix="/tfl-tube")
+if 'ns' not in DISABLED_PROVIDERS:
+    app.include_router(ns_server.router, prefix="/ns")
+
+
+@app.get("/providers")
+async def get_providers():
+    return {"disabled": list(DISABLED_PROVIDERS)}
 
 
 @app.post("/stop-client")
 async def stop_client():
-    # stop board client if running
     if app.board_client.running:
         app.board_client.running = False
+        app.board_client.label = None
         time.sleep(1)
 
     return {"status": "OK"}
@@ -49,19 +72,13 @@ async def stop_client():
 @app.get("/client-status")
 async def client_status():
     if app.board_client.running:
-        return {"client_status": "running"}
-    return {"client_status": "stopped"}
+        return {"client_status": "running", "label": app.board_client.label}
+    return {"client_status": "stopped", "label": None}
 
 
 @app.get("/board-server-status")
 async def board_server_status():
     return admin.is_board_server_up()
-
-
-@app.post("/shutdown-board-server")
-async def shutdown_board_server():
-    await stop_client()
-    return admin.shutdown_board_server()
 
 
 @app.post("/shutdown-web-server")

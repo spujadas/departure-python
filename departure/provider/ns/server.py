@@ -1,6 +1,7 @@
 import threading
 import time
 import logging
+from typing import Optional
 
 from fastapi import APIRouter
 from pydantic import BaseModel
@@ -15,6 +16,9 @@ router = APIRouter()
 
 class Station(BaseModel):
     code: str
+    max_departures: Optional[int] = None
+    within_minutes: Optional[int] = None
+    label: Optional[str] = None
 
 
 def check_params(station_code):
@@ -66,13 +70,19 @@ async def start_client(station: Station, request: Request):
         request.app.board_client.running = False
         time.sleep(1)
 
+    request.app.board_client.label = station.label
+
     # start board
     threading.Thread(
         target=request.app.board_client.run,
         args=[
             view_model.ViewModelNS_192_32_3_WebSocket,
             data_updater.DataUpdaterNS,
-            {"station_ns_code": station_code},
+            {
+                "station_ns_code": station_code,
+                "max_departures": station.max_departures,
+                "within_minutes": station.within_minutes,
+            },
         ],
     ).start()
 

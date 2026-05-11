@@ -129,7 +129,11 @@ def at_station(line_ids=None, station_id=None, direction=None):
     default="192",
     help="Board layout (default: 192). Valid values are 192 (192x32, 3 rows), 256 (256x64, 4 equal-size rows), 256h (256x64, 3 equal-size rows + 1 high row).",
 )
-def start_board(line_id, station_id, direction_id, layout):
+@click.option("--limit", "max_departures", type=int, default=None,
+              help="Maximum number of departures to display.")
+@click.option("--within-minutes", "within_minutes", type=int, default=None,
+              help="Only show departures within this many minutes.")
+def start_board(line_id, station_id, direction_id, layout, max_departures, within_minutes):
     """Update a departure board with departures at station STATION_ID, on line
     LINE_ID in direction DIRECTION_CODE.
 
@@ -166,7 +170,13 @@ def start_board(line_id, station_id, direction_id, layout):
         args=[
             view_model_instances[layout],
             data_updater.DataUpdaterTflTube,
-            {"line_id": line_id, "station_id": station_id, "direction": direction},
+            {
+                "line_id": line_id,
+                "station_id": station_id,
+                "direction": direction,
+                "max_departures": max_departures,
+                "within_minutes": within_minutes,
+            },
         ],
     ).start()
 

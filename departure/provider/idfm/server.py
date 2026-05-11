@@ -19,6 +19,9 @@ class StopRequest(BaseModel):
     line_refs: Optional[List[str]] = None
     modes: Optional[List[str]] = None
     direction: Optional[str] = None
+    max_departures: Optional[int] = None
+    within_minutes: Optional[int] = None
+    label: Optional[str] = None
 
 
 @router.get("/stops/{query}")
@@ -59,6 +62,8 @@ async def start_client(stop_request: StopRequest, request: Request):
         request.app.board_client.running = False
         time.sleep(1)
 
+    request.app.board_client.label = stop_request.label
+
     threading.Thread(
         target=request.app.board_client.run,
         args=[
@@ -69,6 +74,8 @@ async def start_client(stop_request: StopRequest, request: Request):
                 "line_refs": stop_request.line_refs,
                 "modes": stop_request.modes,
                 "direction": stop_request.direction,
+                "max_departures": stop_request.max_departures,
+                "within_minutes": stop_request.within_minutes,
             },
         ],
     ).start()

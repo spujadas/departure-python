@@ -12,6 +12,7 @@ logger = logging.getLogger(__name__)
 class BoardClient:
     def __init__(self):
         self.running = False
+        self.label = None
 
     def run(
         self,

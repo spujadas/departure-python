@@ -1,6 +1,7 @@
 import threading
 import time
 import logging
+from typing import Optional
 
 from fastapi import APIRouter
 from pydantic import BaseModel
@@ -17,6 +18,9 @@ class StationDirection(BaseModel):
     line_id: str
     station_id: str
     direction: str
+    max_departures: Optional[int] = None
+    within_minutes: Optional[int] = None
+    label: Optional[str] = None
 
 
 @router.get("/stations/{station_string_query}")
@@ -72,6 +76,8 @@ async def start_client(station_direction: StationDirection, request: Request):
         request.app.board_client.running = False
         time.sleep(1)
 
+    request.app.board_client.label = station_direction.label
+
     # start board
     threading.Thread(
         target=request.app.board_client.run,
@@ -82,6 +88,8 @@ async def start_client(station_direction: StationDirection, request: Request):
                 "line_id": station_direction.line_id,
                 "station_id": station_direction.station_id,
                 "direction": station_direction.direction,
+                "max_departures": station_direction.max_departures,
+                "within_minutes": station_direction.within_minutes,
             },
         ],
     ).start()

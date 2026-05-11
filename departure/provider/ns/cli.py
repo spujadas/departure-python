@@ -66,7 +66,11 @@ def next_departures(ns_code, timetable_for_all_trains):
     default="192",
     help="Board layout (default: 192). Valid values are 192 (192x32, 3 rows), 256 (256x64, 4 equal-size rows), 256h (256x64, 3 equal-size rows + 1 high row).",
 )
-def start_board(ns_code, layout):
+@click.option("--limit", "max_departures", type=int, default=None,
+              help="Maximum number of departures to display.")
+@click.option("--within-minutes", "within_minutes", type=int, default=None,
+              help="Only show departures within this many minutes.")
+def start_board(ns_code, layout, max_departures, within_minutes):
     """Update a departure board with departures at station NS_CODE.
 
     Use search to find the NS_CODE for a station."""
@@ -95,6 +99,8 @@ def start_board(ns_code, layout):
             data_updater.DataUpdaterNS,
             {
                 "station_ns_code": ns_code,
+                "max_departures": max_departures,
+                "within_minutes": within_minutes,
             },
         ],
     ).start()

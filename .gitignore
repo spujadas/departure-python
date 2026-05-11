@@ -19,3 +19,8 @@ package-lock.json
 # OS
 .DS_Store
 Thumbs.db
+
+# visual doc artefacts
+*.mp4
+*.mov
+*.cast

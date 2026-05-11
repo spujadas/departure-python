@@ -20,10 +20,8 @@ def stations_by_string(string):
     results = {}
     stations = data.STATIONS
 
-    # iterate over stations
     for station_id in stations:
-        # match?
-        if string in stations[station_id].lower():
+        if string in stations[station_id].lower() or string in station_id.lower():
             results[station_id] = stations[station_id]
 
     return results
