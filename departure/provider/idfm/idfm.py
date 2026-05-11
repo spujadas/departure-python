@@ -163,6 +163,14 @@ def next_departures(
         dt_str = call.get("ExpectedDepartureTime") or call.get("AimedDepartureTime", "")
         time_str = _format_time(dt_str) if dt_str else "??"
 
+        try:
+            _norm = dt_str.replace(".000Z", "+00:00").replace("Z", "+00:00") if dt_str else ""
+            _dt = datetime.datetime.fromisoformat(_norm) if _norm else None
+            if _dt and _dt.tzinfo is None:
+                _dt = _dt.replace(tzinfo=datetime.timezone.utc)
+        except (ValueError, OverflowError):
+            _dt = None
+
         dest = journey.get("DestinationName", [])
         destination = dest[0].get("value", "?") if dest else "?"
 
@@ -172,6 +180,7 @@ def next_departures(
 
         departures.append({
             "time": time_str,
+            "_dt": _dt,
             "mission_code": mission_code,
             "destination": destination,
             "line_code": dep_line_code,
@@ -190,6 +199,11 @@ def next_departures(
     if direction:
         needle = _normalize(direction)
         departures = [d for d in departures if needle in _normalize(d["destination"])]
+
+    _epoch = datetime.datetime(1970, 1, 1, tzinfo=datetime.timezone.utc)
+    departures.sort(key=lambda d: d["_dt"] if d["_dt"] is not None else _epoch)
+    for d in departures:
+        del d["_dt"]
 
     # Top-level line_code for the 256-wide board header (single-line context only)
     top_line_code = ""
