@@ -4,6 +4,7 @@
 
 import time
 import os
+from importlib import metadata
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -32,7 +33,12 @@ async def lifespan(app: FastAPI):
 
 
 # initialise app
-app = FastAPI(lifespan=lifespan)
+app = FastAPI(
+    title="Departure",
+    description="Departures from public transport operators, and departure boards.",
+    version=metadata.version("departure"),
+    lifespan=lifespan,
+)
 
 # initialise shared board client
 app.board_client = board_client.BoardClient()
