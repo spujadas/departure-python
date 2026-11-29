@@ -4,7 +4,7 @@ import logging
 
 import departure.board.data_updater as data_updater
 from departure.commons.log import log_function_stdout_to_debug
-from . import national_rail, view_model, ui, data
+from . import national_rail, view_model, ui, data, commons
 
 logger = logging.getLogger(__name__)
 
@@ -48,10 +48,7 @@ class DataUpdaterNationalRail(data_updater.DataUpdater):
                 )
                 self.previous_services = services
 
-        except ConnectionError:
-            logger.warning(
-                "connection to National Rail failed after %s",
-                time.monotonic() - update_start_time,
-            )
+        except commons.NationalRailException as e:
+            logger.warning("data refresh failed: %s", e)
 
         logger.info("data refresh duration %s", time.monotonic() - update_start_time)

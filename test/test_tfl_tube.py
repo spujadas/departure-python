@@ -10,6 +10,31 @@ from departure.provider.tfl_tube.commons import TflTubeException
 # pylint: disable=too-many-lines
 
 
+@pytest.mark.parametrize(
+    "name, station_id",
+    [
+        ("Earls Court", "940GZZLUECT"),
+        ("St James's Park", "940GZZLUSJP"),
+        ("Battersea Power Station", "940GZZBPSUST"),
+        ("Nine Elms", "940GZZNEUGST"),
+    ],
+)
+def test_station_from_location(name, station_id):
+    assert tfl_tube.station_from_location(name, None, "northern") == station_id
+
+
+def test_battersea_towards():
+    assert (
+        tfl_tube.station_id_from_towards("Battersea via CX", "northern")
+        == "940GZZBPSUST"
+    )
+
+
+def test_northern_line_extension():
+    stations = tfl_tube.stations_by_line("northern")
+    assert {"940GZZBPSUST", "940GZZNEUGST"} <= set(stations)
+
+
 class TestIsDepartingFromStationInDirection:
     # {
     #     'naptanId': '940GZZLULGN',

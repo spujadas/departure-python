@@ -291,6 +291,11 @@ lines = {
             "Northbound": "outbound",
         },
         "termini": {
+            "940GZZBPSUST": {
+                "is_inline": False,
+                "arrival": "Southbound",
+                "departure": "Northbound",
+            },
             "940GZZLUEGW": {
                 "is_inline": False,
                 "arrival": "Northbound",
@@ -518,6 +523,9 @@ circle_line_outer_rail_westbound_stations = [
 
 
 alternative_station_names = {  # in currentLocation or towards values
+    "Battersea": "940GZZBPSUST",
+    "Earls Court": "940GZZLUECT",
+    "St James's Park": "940GZZLUSJP",
     "Shepherd's Bush": "940GZZLUSBC",
     "Kings Cross": "940GZZLUKSX",
     "King's Cross": "940GZZLUKSX",

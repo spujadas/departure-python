@@ -1,4 +1,4 @@
-![Departure](https://user-images.githubusercontent.com/930566/95666191-9da79d00-0b57-11eb-9059-afe446d07ed9.png)
+![Departure](https://raw.githubusercontent.com/spujadas/departure-python/master/docs/images/departure.png)
 
 This Python package provides a CLI, a web API server, and a library to:
 
@@ -15,17 +15,17 @@ Departure has out-of-the-box support for the following operators:
 
 Departure information is sent to the [Go board server](https://github.com/spujadas/departure-board-server-go) over WebSocket (MessagePack wire format), which composites and animates the content at 30 FPS on a virtual display or a physical LED matrix.
 
-As an illustration, the image below was created using the [Python Departure board server](https://github.com/spujadas/departure-board-servers-python) running the Pygame back end (legacy; Go server is now preferred).
+The image below shows the content of a board, as displayed by the Go board server.
 
-![Pygame virtual departure board - SNCF (FR) - Paris Montparnasse](https://user-images.githubusercontent.com/930566/95666195-a13b2400-0b57-11eb-841d-c56e0ecbd704.gif)
+![Virtual departure board - SNCF (FR) - Paris Montparnasse](https://raw.githubusercontent.com/spujadas/departure-python/master/docs/images/departure-server-sncf-paris-montparnasse.gif)
 
 The video clip below was made using a physical LED matrix board on a Raspberry Pi.
 
-![Departure board - National Rail (UK) - Victoria station](https://user-images.githubusercontent.com/930566/95666193-9e403380-0b57-11eb-8edf-2c4be0fe5af5.gif)
+![Departure board - National Rail (UK) - Victoria station](https://raw.githubusercontent.com/spujadas/departure-python/master/docs/images/departure-board-national-rail-victoria.gif)
 
 The [official web front end](https://github.com/spujadas/departure-front-end) provides a human-friendly way to interact with the web API server.
 
-![Departure web front end - SNCF Montparnasse](https://user-images.githubusercontent.com/930566/97785001-d65cf400-1ba2-11eb-8882-67284742c22c.gif)
+![Departure web front end - SNCF Montparnasse](https://raw.githubusercontent.com/spujadas/departure-python/master/docs/images/departure-web-sncf-montparnasse.gif)
 
 
 

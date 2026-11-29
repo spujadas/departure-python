@@ -1,4 +1,4 @@
-![Departure](https://user-images.githubusercontent.com/930566/95666191-9da79d00-0b57-11eb-9059-afe446d07ed9.png)
+![Departure](images/departure.png)
 
 This is the documentation for the Python Departure package.
 
@@ -9,15 +9,14 @@ This is the documentation for the Python Departure package.
 Register for the transport operators you want to get information from (registration is free for all the listed transport operators at the time of writing):
 
 - London Underground (TfL Tube) – Register for a Transport for London (TfL) Unified API application key at https://api-portal.tfl.gov.uk/, and you will receive an application key by email.
-- National Rail –  Register for access to the National Rail Enquiries OpenLDBWS at http://realtime.nationalrail.co.uk/OpenLDBWSRegistration/, and you will receive an email containing a token.
+- National Rail – Get a token for the National Rail Enquiries OpenLDBWS web service (see https://www.nationalrail.co.uk/developers/).
 - Nederlandse Spoorwegen – Sign up on the NS API portal at https://apiportal.ns.nl/, register for the Ns-App product (https://apiportal.ns.nl/products), and retrieve your API key from your profile page.
-- RATP – Fill in the subscription form and send it to RATP's Open Data team as explained on https://data.ratp.fr/page/temps-reel/, under *S'inscrire*. Access to RATP's real-time API doesn't require an API key, but it does require that all calls be made from an authorised IP address.
+- Île-de-France Mobilités (IDFM) – Sign up on the PRIM portal at https://prim.iledefrance-mobilites.fr/, and generate an API key.
 - SNCF – No registration required (uses [open data](https://transport.data.gouv.fr/datasets/horaires-sncf) from transport.data.gouv.fr).
-- Transilien – Submit a request by email (see https://ressources.data.sncf.com/explore/dataset/api-temps-reel-transilien/information/), and you will receive your credentials by email.
 
 
 
-Install Python 3.6 or greater.
+Install Python 3.8 or greater.
 
 (Optional, recommended) create a Python virtual environment.
 
@@ -51,15 +50,10 @@ Before running `departure` or `departure-web`, set the following environment var
 - London Underground (TfL Tube) – Set the `TFL_APP_KEY` environment variable to your TfL Unified API application key.
 - National Rail – Set the `LDB_TOKEN` environment variable to your National Rail token.
 - Nederlandse Spoorwegen – Set the `NS_API_KEY` environment variable to your NS API key.
-- RATP – No environment variable is needed, but all calls must be made from the authorised IP address that you provided when you registered. If you want to make the calls from another IP address, then:
-  - Install an HTTP proxy server (e.g. [lighttpd](https://www.lighttpd.net/), [nginx](https://nginx.org/)) on the machine with the authorised IP address.
-  - Configure the proxy server to proxy all HTTP requests to *opendata-tr.ratp.fr* on port 80.
-    Example for lighttpd:
-    `server.modules += ("mod_proxy")`
-    `proxy.server  = ("" => (("host" => "opendata-tr.ratp.fr","port" => 80)))`
-  - Set the `RATP_PROXY_SERVER` environment variable to the URL of your proxy server (e.g. http://myserver.mydomain:8080)
-- Transilien – Set the `TRANSILIEN_USER` and `TRANSILIEN_PASSWORD` environment variables to your Transilien API credentials.
+- Île-de-France Mobilités (IDFM) – Set the `IDFM_API_KEY` environment variable to your PRIM API key.
+- SNCF – No environment variable is needed. The timetable is stored in `~/.cache/departure`: set `DEPARTURE_CACHE_DIR` to use another directory.
 
+To send departures to a board server that isn't running on the same machine, set `DEPARTURE_BOARD_SERVER` to its hostname or IP address (and `DEPARTURE_BOARD_PORT` to its port, if it isn't 50051).
 
 
 To set an environment variable with the name `SOME_VAR` and the value `some_value`:
@@ -71,7 +65,7 @@ To set an environment variable with the name `SOME_VAR` and the value `some_valu
 
 Alternatively, you can use the `set_env_vars.bat.template` and `set_env_vars.sh.template` files in the repository to set the environment variables automatically:
 
-- Remove the `.template` extension from the file(s) of interest for your system (`set_env_vars.bat.template` for Windows, `set_env_vars.bat.sh` for Linux).
+- Remove the `.template` extension from the file(s) of interest for your system (`set_env_vars.bat.template` for Windows, `set_env_vars.sh.template` for Linux).
 - Edit the file(s) to set the environment variables as explained above.
 - (Windows) In Command Prompt, enter `set_env_vars.bat` to set all defined environment variables.
 - (Linux) In a shell, enter `. ./set_env_vars.sh` or `source set_env_vars.sh` to set the environment variables.
@@ -128,7 +122,7 @@ The following command updates a departure board with SNCF (FR) departures at Par
 $ departure sncf board 87391003
 ```
 
-The `departure <operator> board` commands require a running a Departure board server on a physical or virtual departure board – see below for Python Departure board servers and https://github.com/spujadas/departure-board-servers-cpp for C++ Departure board servers.
+The `departure <operator> board` commands require a running departure board server – see *Departure board server* below.
 
 
 
@@ -181,7 +175,13 @@ To use the Departure web front end:
 
 ### Departure board server
 
-To run a Python Departure board server on a virtual or physical departure board, you will first need to install one or several [Python back ends](https://github.com/spujadas/departure-board-servers-python).
+The [Go board server](https://github.com/spujadas/departure-board-server-go) is the main board server: it drives an LED matrix connected to a Raspberry Pi, or a virtual board in a terminal.
+
+![Virtual departure board - SNCF (FR) - Paris Montparnasse](images/departure-server-sncf-paris-montparnasse.gif)
+
+
+
+Alternatively, to run a Python board server, install one or several [Python back ends](https://github.com/spujadas/departure-board-servers-python).
 
 Run the following command to list the available back ends.
 
@@ -205,9 +205,7 @@ The National Rail engine is powered by [National Rail Enquiries](https://www.nat
 
 The built-in list of Nederlandse Spoorwegen station codes was retrieved from [Rijden de Treinen](https://www.rijdendetreinen.nl/over/open-data).
 
-The built-in WSDL file used to access RATP's real-time web service was extracted from [RATP's API development kit](https://data.ratp.fr/page/temps-reel/).
+The IDFM engine uses the open data published by [Île-de-France Mobilités](https://prim.iledefrance-mobilites.fr/).
 
 The SNCF engine uses the [Réseau SNCF TGV, Intercités et TER](https://transport.data.gouv.fr/datasets/horaires-sncf) dataset published on transport.data.gouv.fr, which is released under the [ODbL (Open Database License)](https://opendatacommons.org/licenses/odbl/).
-
-The built-in list of Transilien stations and stops was obtained from the [Gares et points d'arrêt du réseau Transilien](https://ressources.data.sncf.com/explore/dataset/sncf-gares-et-arrets-transilien-ile-de-france/) dataset, which is released under the [ODbL (Open Database License)](https://data.sncf.com/pages/cgu/A1#A1).
 

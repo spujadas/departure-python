@@ -4,12 +4,8 @@ export TFL_APP_KEY=xxx
 # National Rail
 export LDB_TOKEN=xxx
 
-# RATP (proxy with authorised IP address)
-# export RATP_PROXY_SERVER=http://server:port
-
-# Transilien
-export TRANSILIEN_USER=xxx
-export TRANSILIEN_PASSWORD=xxx
+# IDFM
+export IDFM_API_KEY=xxx
 
 # Nederlandse Spoorwegen
 export NS_API_KEY=xxx

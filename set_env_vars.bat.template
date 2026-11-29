@@ -6,12 +6,8 @@ set TFL_APP_KEY=xxx
 rem National Rail
 set LDB_TOKEN=xxx
 
-rem RATP (proxy with authorised IP address)
-rem set RATP_PROXY_SERVER=http://server:port
-
-rem Transilien
-set TRANSILIEN_USER=xxx
-set TRANSILIEN_PASSWORD=xxx
+rem IDFM
+set IDFM_API_KEY=xxx
 
 rem Nederlandse Spoorwegen
 set NS_API_KEY=xxx
