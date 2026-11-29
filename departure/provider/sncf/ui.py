@@ -6,7 +6,7 @@ from . import data
 def list_stations(stations=None):
     # default: list all stations
     if not stations:
-        stations = data.STATIONS
+        stations = data.stations()
 
     stations_table = []
 
@@ -51,7 +51,9 @@ def print_timetable(timetable, current_stop_point_id):
 def list_trains(trains):
     for train in trains:
         print(f'{train["headsign"]} {train["direction"]} ', end="")
-        if "base_time" not in train:
+        if train["cancelled"]:
+            print(f'supprimé ({train["time"]})', end="")
+        elif "base_time" not in train:
             print(f'+{train["time"]}', end="")
         elif train["time"] == train["base_time"]:
             print(f'{train["time"]}', end="")

@@ -37,9 +37,8 @@ app = FastAPI(lifespan=lifespan)
 # initialise shared board client
 app.board_client = board_client.BoardClient()
 
-DISABLED_PROVIDERS = {
-    'sncf',  # waiting for API key
-}
+# ids (route prefixes) of providers to disable, e.g. {'sncf'}
+DISABLED_PROVIDERS = set()
 
 ### API routes first
 if 'national-rail' not in DISABLED_PROVIDERS:

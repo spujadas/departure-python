@@ -9,9 +9,6 @@ set LDB_TOKEN=xxx
 rem RATP (proxy with authorised IP address)
 rem set RATP_PROXY_SERVER=http://server:port
 
-rem SNCF
-set SNCF_KEY=xxx
-
 rem Transilien
 set TRANSILIEN_USER=xxx
 set TRANSILIEN_PASSWORD=xxx

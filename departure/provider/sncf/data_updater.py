@@ -4,7 +4,7 @@ import logging
 
 import departure.board.data_updater as data_updater
 from departure.commons.log import log_function_stdout_to_debug
-from . import view_model, sncf, ui, data
+from . import view_model, sncf, ui, data, commons
 
 logger = logging.getLogger(__name__)
 
@@ -25,15 +25,24 @@ class DataUpdaterSncf(data_updater.DataUpdater):
         self.previous_trains = None
         self.request_data = {
             "stop_area_id": stop_area_id,
-            "stop_area_name": data.STATIONS[stop_area_id]["nom"],
+            "stop_area_name": data.stations()[stop_area_id]["nom"],
         }
 
     def update(self):
         update_start_time = time.monotonic()
         logger.info("data refresh started at %s", update_start_time)
 
-        trains = sncf.next_trains(self.stop_area_id)
-        trains = self._filter_hhmm(trains, "time")
+        # filtered by provider rather than by _filter_hhmm, which would compare Paris
+        # times with local time
+        try:
+            trains = sncf.next_trains(
+                self.stop_area_id,
+                max_trains=self.max_departures or sncf.DEFAULT_MAX_TRAINS,
+                within_minutes=self.within_minutes,
+            )
+        except commons.SncfException as e:
+            logger.warning("data refresh failed: %s", e)
+            return
 
         # debugging: capture list of trains to string, then log
         log_function_stdout_to_debug(logger, ui.list_trains, trains)

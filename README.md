@@ -11,7 +11,7 @@ Departure has out-of-the-box support for the following operators:
 - [National Rail](https://www.nationalrail.co.uk/) (UK),
 - [Nederlandse Spoorwegen](https://www.ns.nl/) (Netherlands),
 - [Île-de-France Mobilités (IDFM)](https://www.iledefrance-mobilites.fr/) (France),
-- [SNCF](https://www.sncf.com/) (France) — currently disabled.
+- [SNCF](https://www.sncf.com/) (France).
 
 Departure information is sent to the [Go board server](https://github.com/spujadas/departure-board-server-go) over WebSocket (MessagePack wire format), which composites and animates the content at 30 FPS on a virtual display or a physical LED matrix.
 
@@ -41,4 +41,4 @@ The National Rail engine is powered by [National Rail Enquiries](https://www.nat
 
 The built-in list of Nederlandse Spoorwegen station codes was retrieved from [Rijden de Treinen](https://www.rijdendetreinen.nl/over/open-data).
 
-The built-in list of SNCF stations (used by the SNCF engine) was obtained from the [Gares de voyageurs](https://ressources.data.sncf.com/explore/dataset/referentiel-gares-voyageurs) dataset, which is released under the [ODbL (Open Database License)](https://data.sncf.com/pages/cgu/A1#A1).
+The SNCF engine uses the [Réseau SNCF TGV, Intercités et TER](https://transport.data.gouv.fr/datasets/horaires-sncf) dataset published on transport.data.gouv.fr, which is released under the [ODbL (Open Database License)](https://opendatacommons.org/licenses/odbl/).

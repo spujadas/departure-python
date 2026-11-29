@@ -21,8 +21,8 @@ def cli():
     """
     Information and departures for SNCF (FR).
 
-    Note - Your SNCF authorisation key must be assigned to the SNCF_KEY environment
-    variable.
+    Uses open data from transport.data.gouv.fr (no key required). The timetable is
+    downloaded on first use.
     """
 
 
@@ -30,7 +30,16 @@ def cli():
 @click.argument("query_string")
 def search(query_string):
     """Search for stations containing QUERY_STRING."""
-    stations = sncf.stations_by_string(query_string)
+    try:
+        stations = sncf.stations_by_string(query_string)
+    except commons.SncfException as e:
+        print(f"error: {e}")
+        return
+
+    if not stations:
+        print("no matching stations")
+        return
+
     ui.list_stations(stations)
 
 
@@ -49,7 +58,12 @@ def next_departures(stop_area_id, timetable_for_all_trains):
     Use search to find the STOP_AREA_ID for a station.
     """
 
-    trains = sncf.next_trains(stop_area_id, timetable_for_all_trains)
+    try:
+        trains = sncf.next_trains(stop_area_id, timetable_for_all_trains)
+    except commons.SncfException as e:
+        print(f"error: {e}")
+        return
+
     ui.list_trains(trains)
 
 
@@ -74,6 +88,7 @@ def start_board(stop_area_id, layout, max_departures, within_minutes):
         sncf.check_params(stop_area_id)
     except commons.SncfException as e:
         logger.error("error: %s", str(e))
+        return
 
     view_model_instances = {
         "192": view_model.ViewModelSncf_192_32_3_WebSocket,

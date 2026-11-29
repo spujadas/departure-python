@@ -24,6 +24,14 @@ class ViewModelContentsSncf(view_model.ViewModelContents):
         return self.pixels_header(station_name, station_max_width)
 
     def text_array_train_overview(self, train, pos: int, destination_max_width: int):
+        if train["cancelled"]:
+            return [
+                [helpers.ordinal_fr(pos), "orange"],
+                [train["time"], "red"],
+                [train["direction"], "orange", destination_max_width],
+                ["supprimé", "red"],
+            ]
+
         if "base_time" not in train:
             time_colour = "orange"
         elif train["time"] == train["base_time"]:
@@ -44,6 +52,17 @@ class ViewModelContentsSncf(view_model.ViewModelContents):
         )
 
     def pixels_train_details(self, train):
+        if train["cancelled"]:
+            return self.board_text.colour_text_pixels(
+                [
+                    ["Train supprimé", "red"],
+                    [
+                        f' ({train["commercial_mode"]} {train["headsign"]})',
+                        "orange",
+                    ],
+                ]
+            )
+
         stop_points = []
         index_last_stop_point = len(train["timetable"]) - 1
         index_after_current_stop_point = 0

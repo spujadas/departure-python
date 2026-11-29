@@ -37,6 +37,7 @@ setup(
         "pytz",
         "websockets",
         "msgpack",
+        "gtfs-realtime-bindings",
     ],
     include_package_data=True,
     classifiers=[

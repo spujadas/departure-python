@@ -15,7 +15,7 @@ departure --help
 | `TFL_APP_KEY`            | TfL Tube            | [api.tfl.gov.uk](https://api.tfl.gov.uk)                                                  |
 | `LDB_TOKEN`              | National Rail       | [realtime.nationalrail.co.uk](https://realtime.nationalrail.co.uk/OpenLDBWSRegistration/) |
 | `NS_API_KEY`             | NS (Netherlands)    | [apiportal.ns.nl](https://apiportal.ns.nl)                                                |
-| `SNCF_KEY`               | SNCF (France)       | [numerique.sncf.com](https://numerique.sncf.com/startup/api)                              |
+| `DEPARTURE_CACHE_DIR`    | SNCF (France)       | optional: where to store the timetable (default: `~/.cache/departure`); no API key needed |
 | `IDFM_API_KEY`           | IDFM (Paris region) | [prim.iledefrance-mobilites.fr](https://prim.iledefrance-mobilites.fr)                    |
 | `DEPARTURE_BOARD_SERVER` | board client        | host of the Go board server (default: `127.0.0.1`)                                        |
 | `DEPARTURE_BOARD_PORT`   | board client        | port of the Go board server (default: `50051`)                                            |
@@ -145,6 +145,18 @@ departure idfm next "STIF:StopPoint:Q:41003:"
 departure idfm next "STIF:StopPoint:Q:41003:" --line A --mode rer
 departure idfm next "STIF:StopPoint:Q:41003:" --direction "boissy"
 departure idfm board "STIF:StopPoint:Q:41003:" --line 304 --mode bus [--layout 192] [--limit N]
+```
+
+---
+
+## SNCF (TGV, Intercités, TER) — `sncf`
+
+**ID format:** 8-digit station code, e.g. `87391003` (Paris Montparnasse). No API key; the timetable is downloaded on first use (about 10 s) and refreshed when SNCF publishes a new one.
+
+```bash
+departure sncf search "montparnasse"
+departure sncf next  87391003 [--full]  # --full shows timetable for all trains
+departure sncf board 87391003 [--layout 192] [--limit N] [--within-minutes N]
 ```
 
 ---
