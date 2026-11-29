@@ -24,3 +24,6 @@ Thumbs.db
 *.mp4
 *.mov
 *.cast
+
+# unused original of departure-board-national-rail-victoria.gif
+docs/images/departure-board-national-rail-victoria-full.gif

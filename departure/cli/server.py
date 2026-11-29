@@ -1,4 +1,5 @@
 import importlib
+import logging
 import pkgutil
 
 import click
@@ -7,6 +8,8 @@ from departure.commons.log import init_logging
 
 # initialise logging
 init_logging()
+
+logger = logging.getLogger(__name__)
 
 
 # CLI entry point
@@ -29,17 +32,16 @@ def iter_namespace(ns_pkg):
     return pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + ".")
 
 
-# import renderers if any
-try:
-    # ignore pylint errors if no renderers available => will be caught at runtime
-    # pylint: disable=no-name-in-module,import-error
-    import departure.renderer
-
-    # find available renderers (departure.renderer.*) and add their command to main CLI
-    # pylint: disable=no-member
-    for finder, name, ispkg in iter_namespace(departure.renderer):
+# find available renderers (departure.renderer.*) and add their command to CLI
+def add_renderers(group: click.Group, ns_pkg) -> None:
+    for _, name, _ in iter_namespace(ns_pkg):
         # get .cli submodule
-        submodule = importlib.import_module(".cli", name)
+        try:
+            submodule = importlib.import_module(".cli", name)
+        except ImportError as e:
+            # e.g. outdated back end, or missing library: don't hide other back ends
+            logger.warning("back end %s is not available: %s", name, e)
+            continue
 
         # get run() function - bound to @click.command
         command_function = getattr(submodule, "run")
@@ -48,10 +50,20 @@ try:
         command_name = getattr(submodule, "COMMAND")
 
         # add command to CLI
-        entry_point.add_command(command_function, name=command_name)
+        group.add_command(command_function, name=command_name)
+
+
+# import renderers if any
+try:
+    # ignore pylint errors if no renderers available => will be caught at runtime
+    # pylint: disable=no-name-in-module,import-error
+    import departure.renderer
 except ModuleNotFoundError:
     # run anyway if no renderers found
     pass
+else:
+    # pylint: disable=no-member
+    add_renderers(entry_point, departure.renderer)
 
 
 if __name__ == "__main__":
