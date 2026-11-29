@@ -67,6 +67,8 @@ departure <provider> board  <id> [options]     # drive the LED board (Ctrl-C to 
 | `v`   | `victoria`         |
 | `w`   | `waterloo-city`    |
 
+No short forms: `elizabeth`, and the London Overground lines (`liberty`, `lioness`, `mildmay`, `suffragette`, `weaver`, `windrush`).
+
 
 ### Direction short forms
 
@@ -80,11 +82,14 @@ departure <provider> board  <id> [options]     # drive the LED board (Ctrl-C to 
 | `i`   | Inner Rail |
 | `o`   | Outer Rail |
 
+London Overground directions are `inbound` and `outbound` (no short forms).
+
 
 ### Station IDs
 
 Full form: `940GZZLU` + 3-letter code (e.g. `940GZZLUOXC`).  
-Short form: the 3-letter suffix alone (e.g. `oxc`).
+Short form: the 3-letter suffix alone (e.g. `oxc`).  
+Other stations (Elizabeth line, London Overground) only have a full form (e.g. `910GGNRSBRY`).
 
 ### Commands
 

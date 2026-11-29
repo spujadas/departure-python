@@ -17,6 +17,8 @@ def expanded_station_id(station_id: str) -> str:
 
 def expanded_direction(direction: str) -> str:
     direction = direction.lower()
+    if direction in ("inbound", "outbound"):
+        return direction.capitalize()
     return {
         "w": "Westbound",
         "e": "Eastbound",
@@ -29,6 +31,8 @@ def expanded_direction(direction: str) -> str:
 
 def expanded_line_id(line_id: str) -> str:
     line_id = line_id.lower()
+    if line_id in data.lines:
+        return line_id
     if line_id[0] == "c":
         return {
             "ce": "central",

@@ -9,6 +9,29 @@ DATA_DIRNAME = "data"
 DATA_PATH = pathlib.Path(__file__).parents[0] / DATA_DIRNAME
 STATIONS_DATA_FILENAME = "stations.json"
 
+
+def _overground_line(name, inbound_termini, outbound_termini):
+    # Overground platform names don't carry direction; direction is taken from
+    # the TfL API's `direction` field ("inbound"/"outbound"), which may be empty,
+    # or from the destination if it's one of the usual termini
+    return {
+        "name": name,
+        "canonical_directions": {"Inbound": "inbound", "Outbound": "outbound"},
+        "termini": {
+            station_id: {
+                "is_inline": False,
+                "arrival": arrival,
+                "departure": departure,
+            }
+            for station_ids, arrival, departure in (
+                (inbound_termini, "Inbound", "Outbound"),
+                (outbound_termini, "Outbound", "Inbound"),
+            )
+            for station_id in station_ids
+        },
+    }
+
+
 lines = {
     "bakerloo": {
         "name": "Bakerloo",
@@ -422,16 +445,36 @@ lines = {
         # not needed. Falls back to the destination-ID comparison path.
         "termini": {},
     },
-    "london-overground": {
-        "name": "London Overground",
-        "canonical_directions": {
-            # Overground platform names don't carry direction; direction is taken
-            # from the TfL API's `direction` field ("inbound"/"outbound").
-            "Inbound": "inbound",
-            "Outbound": "outbound",
-        },
-        "termini": {},
-    },
+    "liberty": _overground_line(
+        "Liberty",
+        inbound_termini=["910GROMFORD"],
+        outbound_termini=["910GUPMNSTR"],
+    ),
+    "lioness": _overground_line(
+        "Lioness",
+        inbound_termini=["910GEUSTON"],
+        outbound_termini=["910GWATFJDC"],
+    ),
+    "mildmay": _overground_line(
+        "Mildmay",
+        inbound_termini=["910GSTFD"],
+        outbound_termini=["910GRICHMND", "910GCLPHMJC", "910GCLPHMJ1"],
+    ),
+    "suffragette": _overground_line(
+        "Suffragette",
+        inbound_termini=["910GGOSPLOK"],
+        outbound_termini=["910GBARKRIV"],
+    ),
+    "weaver": _overground_line(
+        "Weaver",
+        inbound_termini=["910GLIVST"],
+        outbound_termini=["910GCHESHNT", "910GENFLDTN", "910GCHINGFD"],
+    ),
+    "windrush": _overground_line(
+        "Windrush",
+        inbound_termini=["910GHGHI"],
+        outbound_termini=["910GWCROYDN", "910GCLPHMJ1", "910GCRYSTLP", "910GNWCRELL"],
+    ),
 }
 
 
@@ -642,7 +685,12 @@ line_modes = {
     "victoria": "tube",
     "waterloo-city": "tube",
     "elizabeth": "elizabeth-line",
-    "london-overground": "overground",
+    "liberty": "overground",
+    "lioness": "overground",
+    "mildmay": "overground",
+    "suffragette": "overground",
+    "weaver": "overground",
+    "windrush": "overground",
 }
 
 STATION_NAME_SUFFIXES = [
@@ -656,7 +704,7 @@ STATION_NAME_SUFFIXES = [
 ]
 
 
-def _friendly_station_name(common_name: str) -> str:
+def friendly_station_name(common_name: str) -> str:
     for suffix in STATION_NAME_SUFFIXES:
         if common_name.endswith(suffix):
             return helpers.rchop(common_name, suffix)
@@ -700,7 +748,7 @@ def add_line_data_to_stations_dict(stations_dict: dict, line_id: str):
         if stoppoint["naptanId"] not in stations_dict:
             stations_dict[stoppoint["naptanId"]] = {
                 "commonName": stoppoint["commonName"],
-                "name": _friendly_station_name(stoppoint["commonName"]),
+                "name": friendly_station_name(stoppoint["commonName"]),
                 "lines": [],
             }
 
@@ -731,7 +779,12 @@ def _stations(data_path, stations_data_filename):
 
 
 def _station_id_by_name(stations):
-    return {stations[station_id]["name"]: station_id for station_id in stations}
+    # names are only used in arrivals on Tube lines (empty on other lines), so Tube
+    # stations take precedence over other stations with the same name
+    return {
+        stations[station_id]["name"]: station_id
+        for station_id in sorted(stations, key=lambda s: s.startswith("940G"))
+    }
 
 
 STATIONS = _stations(DATA_PATH, STATIONS_DATA_FILENAME)

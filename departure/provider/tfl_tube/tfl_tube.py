@@ -131,6 +131,23 @@ def station_from_location(location_name: str, current_station_id: str, line_id: 
     return None
 
 
+def towards_from_arrival(arrival) -> str:
+    # only set on Tube lines
+    if arrival.get("towards"):
+        return arrival["towards"]
+    return data.friendly_station_name(arrival.get("destinationName", ""))
+
+
+def destination_station_id_from_arrival(arrival):
+    # some stations have several ids (e.g. Clapham Junction): don't mistake
+    # trains that terminate at this station for departures
+    if "destinationName" in arrival and arrival["destinationName"] == arrival.get(
+        "stationName"
+    ):
+        return arrival["naptanId"]
+    return arrival.get("destinationNaptanId") or None
+
+
 def filter_trains_by_direction_of_departure(
     arrivals: List[Any],
     requested_direction: str,
@@ -154,8 +171,8 @@ def filter_trains_by_direction_of_departure(
         platform_departure_direction = departure_direction_from_platform_name(
             arrival["platformName"]
         )
-        train_canonical_direction = arrival.get("direction", None)
-        destination_station_id = arrival.get("destinationNaptanId", None)
+        train_canonical_direction = arrival.get("direction") or None
+        destination_station_id = destination_station_id_from_arrival(arrival)
 
         # check if will depart in requested direction
         will_depart_in_requested_direction = (
@@ -182,7 +199,7 @@ def filter_trains_by_direction_of_departure(
             "line_id": line_id,
             "vehicle_id": vehicle_id,
             "station_id": station_id,
-            "towards": arrival["towards"],
+            "towards": towards_from_arrival(arrival),
             "towards_station_id": towards_station_id,
             "platform_name": arrival["platformName"],
             "platform_number": number_from_platform_name(arrival["platformName"]),
@@ -237,8 +254,8 @@ def filter_trains_currently_at_platform(
         platform_departure_direction = departure_direction_from_platform_name(
             arrival["platformName"]
         )
-        train_canonical_direction = arrival.get("direction", None)
-        destination_station_id = arrival.get("destinationNaptanId", None)
+        train_canonical_direction = arrival.get("direction") or None
+        destination_station_id = destination_station_id_from_arrival(arrival)
         towards_station_id = station_id_from_towards(arrival["towards"], line_id)
 
         # get current station id
@@ -285,7 +302,7 @@ def filter_trains_currently_at_platform(
             "line_id": line_id,
             "vehicle_id": vehicle_id,
             "station_id": current_station_id,
-            "towards": arrival["towards"],
+            "towards": towards_from_arrival(arrival),
             "towards_station_id": towards_station_id,
             "platform_number": current_platform,
             "destination_station_id": destination_station_id,
