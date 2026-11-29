@@ -9,7 +9,7 @@ with open("README.md", "r", encoding="utf-8") as fh:
 
 setup(
     name="departure",
-    version="1.0.1",
+    version="2.0.0",
     author="Sébastien Pujadas",
     author_email="sebastien@pujadas.net",
     description="Get station information and departures from public transport "
@@ -35,7 +35,7 @@ setup(
         "fastapi",
         "tabulate",
         "pytz",
-        "websockets",
+        "websockets>=11.0.3",
         "msgpack",
         "gtfs-realtime-bindings",
     ],
