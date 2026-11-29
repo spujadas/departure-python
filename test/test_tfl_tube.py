@@ -1317,7 +1317,7 @@ class TestNewLinesRegistered:
 
     def test_elizabeth_canonical_directions(self):
         cd = tfl_data.lines["elizabeth"]["canonical_directions"]
-        assert cd == {"Westbound": "inbound", "Eastbound": "outbound"}
+        assert cd == {"Westbound": "outbound", "Eastbound": "inbound"}
 
     def test_overground_canonical_directions(self):
         cd = tfl_data.lines["mildmay"]["canonical_directions"]
@@ -1379,8 +1379,8 @@ class TestElizabethLineDirection:
 
     # Use a real mid-line station: Bond Street (910GBONDST)
     STATION = "910GBONDST"
-    # Any station that is not the same as STATION, simulating non-terminus
-    OTHER_STATION = "910GABWDXR"
+    # Any station that is not the same as STATION, and not a terminus
+    OTHER_STATION = "910GCANWHRF"
 
     def test_westbound_platform_matches_westbound_request(self):
         assert tfl_tube.will_arriving_train_depart_from_station_in_direction(
@@ -1437,7 +1437,7 @@ class TestElizabethLineDirection:
             "Westbound",
             self.OTHER_STATION,
             platform_departure_direction=None,
-            train_canonical_direction="inbound",
+            train_canonical_direction="outbound",
         )
 
     def test_canonical_direction_mismatch(self):
@@ -1447,7 +1447,7 @@ class TestElizabethLineDirection:
             "Eastbound",
             self.OTHER_STATION,
             platform_departure_direction=None,
-            train_canonical_direction="inbound",
+            train_canonical_direction="outbound",
         )
 
     def test_no_info_returns_none(self):
@@ -1604,3 +1604,48 @@ class TestOvergroundLines:
     )
     def test_tube_stations_take_precedence(self, name):
         assert tfl_data.STATION_ID_BY_NAME[name].startswith("940G")
+
+
+class TestElizabethLineArrivals:
+    @staticmethod
+    def arrival(**kwargs):
+        # as returned by API
+        return {
+            "lineId": "elizabeth",
+            "vehicleId": "1",
+            "naptanId": "910GTWYFORD",
+            "stationName": "Twyford Rail Station",
+            "platformName": "Platform 3",
+            "direction": "outbound",
+            "destinationNaptanId": "910GRDNGSTN",
+            "destinationName": "Reading Rail Station",
+            "currentLocation": "",
+            "towards": "",
+            "timeToStation": 120,
+            **kwargs,
+        }
+
+    @pytest.mark.parametrize("declared_direction", ["outbound", ""])
+    def test_reading_is_westbound(self, declared_direction):
+        arrivals = [self.arrival(direction=declared_direction)]
+        trains = tfl_tube.filter_trains_by_direction_of_departure(arrivals, "Westbound")
+        assert [t["towards"] for t in trains.values()] == ["Reading"]
+        assert not tfl_tube.filter_trains_by_direction_of_departure(
+            arrivals, "Eastbound"
+        )
+
+    @pytest.mark.parametrize("station_id", ["910GSHENFLD", "910GABWDXR"])
+    def test_eastern_termini_are_eastbound(self, station_id):
+        arrivals = [
+            self.arrival(
+                naptanId="910GBONDST",
+                stationName="Bond Street",
+                direction="",
+                destinationNaptanId=station_id,
+                destinationName="",
+            )
+        ]
+        assert tfl_tube.filter_trains_by_direction_of_departure(arrivals, "Eastbound")
+        assert not tfl_tube.filter_trains_by_direction_of_departure(
+            arrivals, "Westbound"
+        )

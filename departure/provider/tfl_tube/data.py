@@ -10,26 +10,33 @@ DATA_PATH = pathlib.Path(__file__).parents[0] / DATA_DIRNAME
 STATIONS_DATA_FILENAME = "stations.json"
 
 
-def _overground_line(name, inbound_termini, outbound_termini):
-    # Overground platform names don't carry direction; direction is taken from
-    # the TfL API's `direction` field ("inbound"/"outbound"), which may be empty,
-    # or from the destination if it's one of the usual termini
+def _line(name, canonical_directions, termini):
+    # termini: ids of the stations where trains in each direction usually terminate
+    directions = list(canonical_directions)
     return {
         "name": name,
-        "canonical_directions": {"Inbound": "inbound", "Outbound": "outbound"},
+        "canonical_directions": canonical_directions,
         "termini": {
             station_id: {
                 "is_inline": False,
                 "arrival": arrival,
                 "departure": departure,
             }
-            for station_ids, arrival, departure in (
-                (inbound_termini, "Inbound", "Outbound"),
-                (outbound_termini, "Outbound", "Inbound"),
-            )
-            for station_id in station_ids
+            for arrival, departure in (directions, directions[::-1])
+            for station_id in termini[arrival]
         },
     }
+
+
+def _overground_line(name, inbound_termini, outbound_termini):
+    # Overground platform names don't carry direction; direction is taken from
+    # the TfL API's `direction` field ("inbound"/"outbound"), which may be empty,
+    # or from the destination if it's one of the usual termini
+    return _line(
+        name,
+        {"Inbound": "inbound", "Outbound": "outbound"},
+        {"Inbound": inbound_termini, "Outbound": outbound_termini},
+    )
 
 
 lines = {
@@ -433,18 +440,25 @@ lines = {
             },
         },
     },
-    "elizabeth": {
-        "name": "Elizabeth",
-        "canonical_directions": {
-            # Platform names follow the same Westbound/Eastbound convention as tube.
-            "Westbound": "inbound",
-            "Eastbound": "outbound",
+    "elizabeth": _line(
+        "Elizabeth",
+        # Heathrow/Reading to Shenfield/Abbey Wood is inbound in the TfL API (unlike
+        # on most Tube lines, where Eastbound is outbound)
+        {"Westbound": "outbound", "Eastbound": "inbound"},
+        {
+            "Westbound": [
+                "910GRDNGSTN",
+                "910GHTRWTM4",
+                "910GHTRWTM5",
+                "910GLIVST",  # main line platforms
+            ],
+            "Eastbound": [
+                "910GSHENFLD",
+                "910GABWDXR",
+                "910GPADTON",  # main line platforms
+            ],
         },
-        # Termini omitted: the TfL API reliably provides destinationNaptanId for
-        # Elizabeth line arrivals, so terminus detection via the termini dict is
-        # not needed. Falls back to the destination-ID comparison path.
-        "termini": {},
-    },
+    ),
     "liberty": _overground_line(
         "Liberty",
         inbound_termini=["910GROMFORD"],
