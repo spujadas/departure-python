@@ -8,6 +8,9 @@ from . import view_model, idfm, ui, commons
 
 logger = logging.getLogger(__name__)
 
+# time zone of the operator's times
+TIMEZONE = "Europe/Paris"
+
 
 class DataUpdaterIdfm(data_updater.DataUpdater):
     def __init__(
@@ -48,7 +51,7 @@ class DataUpdaterIdfm(data_updater.DataUpdater):
         if departures is None:
             return
 
-        dep_list = self._filter_hhmm(departures.get("departures", []), "time")
+        dep_list = self._filter_hhmm(departures.get("departures", []), "time", TIMEZONE)
         departures = {**departures, "departures": dep_list}
 
         log_function_stdout_to_debug(logger, ui.list_departures, departures)

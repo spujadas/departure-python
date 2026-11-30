@@ -8,6 +8,9 @@ from . import national_rail, view_model, ui, data, commons
 
 logger = logging.getLogger(__name__)
 
+# time zone of the operator's times
+TIMEZONE = "Europe/London"
+
 
 class DataUpdaterNationalRail(data_updater.DataUpdater):
     def __init__(
@@ -34,7 +37,7 @@ class DataUpdaterNationalRail(data_updater.DataUpdater):
 
         try:
             services = national_rail.next_services(self.station_id)
-            services = self._filter_hhmm(services, "std")
+            services = self._filter_hhmm(services, "std", TIMEZONE)
 
             # debugging: capture list of services to string, then log
             log_function_stdout_to_debug(logger, ui.list_services, services)

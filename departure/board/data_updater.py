@@ -3,6 +3,8 @@ import threading
 import logging
 from datetime import datetime
 
+import pytz
+
 import departure.board.view_model as view_model
 
 logger = logging.getLogger(__name__)
@@ -28,10 +30,14 @@ class DataUpdater(threading.Thread):
         self.max_departures = max_departures
         self.within_minutes = within_minutes
 
-    def _filter_hhmm(self, items: list, time_key: str) -> list:
-        """Filter a list of dicts by HH:MM time field, then apply max_departures slice."""
+    def _filter_hhmm(self, items: list, time_key: str, timezone: str) -> list:
+        """Filter a list of dicts by HH:MM time field, then apply max_departures slice.
+
+        The times are in the operator's time zone (e.g. "Europe/London"), which may
+        not be the computer's.
+        """
         if self.within_minutes is not None:
-            now = datetime.now()
+            now = datetime.now(pytz.timezone(timezone))
             now_min = now.hour * 60 + now.minute
             cutoff_min = now_min + self.within_minutes
             result = []

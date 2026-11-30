@@ -32,8 +32,7 @@ class DataUpdaterSncf(data_updater.DataUpdater):
         update_start_time = time.monotonic()
         logger.info("data refresh started at %s", update_start_time)
 
-        # filtered by provider rather than by _filter_hhmm, which would compare Paris
-        # times with local time
+        # filtered by provider rather than by _filter_hhmm, which only has HH:MM times
         try:
             trains = sncf.next_trains(
                 self.stop_area_id,
