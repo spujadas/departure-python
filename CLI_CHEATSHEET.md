@@ -13,7 +13,7 @@ departure --help
 | Variable                 | Provider            | Where to get it                                                                           |
 | ------------------------ | ------------------- | ----------------------------------------------------------------------------------------- |
 | `TFL_APP_KEY`            | TfL Tube            | [api.tfl.gov.uk](https://api.tfl.gov.uk)                                                  |
-| `LDB_TOKEN`              | National Rail       | [realtime.nationalrail.co.uk](https://realtime.nationalrail.co.uk/OpenLDBWSRegistration/) |
+| `LDB_TOKEN`              | National Rail       | registration page no longer available (existing tokens still work)                        |
 | `NS_API_KEY`             | NS (Netherlands)    | [apiportal.ns.nl](https://apiportal.ns.nl)                                                |
 | `DEPARTURE_CACHE_DIR`    | SNCF (France)       | optional: where to store the timetable (default: `~/.cache/departure`); no API key needed |
 | `IDFM_API_KEY`           | IDFM (Paris region) | [prim.iledefrance-mobilites.fr](https://prim.iledefrance-mobilites.fr)                    |
