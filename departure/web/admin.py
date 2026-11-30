@@ -26,7 +26,3 @@ def is_board_server_up() -> dict:
         return {"status": "OK", "server_up": True}
 
     return {"status": "error", "message": response.status_code}
-
-
-def shutdown_web_server():
-    os.system("sudo shutdown -h now")

@@ -86,12 +86,6 @@ async def board_server_status():
     return admin.is_board_server_up()
 
 
-@app.post("/shutdown-web-server")
-async def shutdown_web_server():
-    admin.shutdown_web_server()
-    return {"status": "OK"}
-
-
 ### static files second (https://github.com/tiangolo/fastapi/issues/130) if root set
 if "DEPARTURE_STATIC_WEBROOT" in os.environ:
     # index
