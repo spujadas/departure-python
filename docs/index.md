@@ -12,6 +12,7 @@ Register for the transport operators you want to get information from (registrat
 - National Rail – Get a token for the National Rail Enquiries OpenLDBWS web service (see https://www.nationalrail.co.uk/developers/).
 - Nederlandse Spoorwegen – Sign up on the NS API portal at https://apiportal.ns.nl/, register for the Ns-App product (https://apiportal.ns.nl/products), and retrieve your API key from your profile page.
 - Île-de-France Mobilités (IDFM) – Sign up on the PRIM portal at https://prim.iledefrance-mobilites.fr/, and generate an API key.
+- Flights – No registration required.
 - SNCF – No registration required (uses [open data](https://transport.data.gouv.fr/datasets/horaires-sncf) from transport.data.gouv.fr).
 
 

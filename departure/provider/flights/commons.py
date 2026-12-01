@@ -1,0 +1,2 @@
+class FlightsException(Exception):
+    pass

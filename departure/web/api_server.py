@@ -16,6 +16,7 @@ import departure.provider.idfm.server as idfm_server
 import departure.provider.sncf.server as sncf_server
 import departure.provider.tfl_tube.server as tfl_tube_server
 import departure.provider.ns.server as ns_server
+import departure.provider.flights.server as flights_server
 from departure.board import board_client
 from departure.commons.log import init_logging
 from . import admin
@@ -57,6 +58,8 @@ if 'tfl-tube' not in DISABLED_PROVIDERS:
     app.include_router(tfl_tube_server.router, prefix="/tfl-tube")
 if 'ns' not in DISABLED_PROVIDERS:
     app.include_router(ns_server.router, prefix="/ns")
+if 'flights' not in DISABLED_PROVIDERS:
+    app.include_router(flights_server.router, prefix="/flights")
 
 
 @app.get("/providers")

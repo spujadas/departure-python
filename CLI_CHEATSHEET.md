@@ -166,6 +166,27 @@ departure sncf board 87391003 [--layout 192] [--limit N] [--within-minutes N]
 
 ---
 
+## Flights near a location — `flights`
+
+**Location:** airport code in capitals (`ORY`, `LFPO`), name of a place (`"Montmartre, Paris"`), or `latitude,longitude`. Default: `DEPARTURE_FLIGHTS_LOCATION`. `search` shows what a location matches (the first result is used). No API key.
+
+| Option                             | Description                                         |
+| ---------------------------------- | --------------------------------------------------- |
+| `--radius KM`                      | maximum distance (default 15)                       |
+| `--min-altitude`, `--max-altitude` | in feet                                             |
+| `--limit N`                        | maximum number of flights (default 6)               |
+| `--units aviation\|metric`         | feet and knots (default), or metres and km/h        |
+
+```bash
+departure flights search "montmartre"
+departure flights next  ORY --radius 30
+departure flights board "Montmartre, Paris" --max-altitude 15000
+```
+
+A question mark after a route means that sources disagree. Places are found using Nominatim (© OpenStreetMap contributors): see its [usage policy](https://operations.osmfoundation.org/policies/nominatim/).
+
+---
+
 ## Typical workflow
 
 ```bash

@@ -67,9 +67,11 @@ Board layout variants follow the naming convention `ViewModel<Provider>_<width>_
 
 **SNCF** needs no API key. It merges two [transport.data.gouv.fr](https://transport.data.gouv.fr/datasets/horaires-sncf) feeds: the GTFS timetable, imported by `data.py` into a local SQLite database (conditional download, checked hourly), and GTFS-RT trip updates, decoded and cached for 60 s by `realtime.py` (`gtfs-realtime-bindings`). If real-time data is down, the timetable is used alone. Filtering is done in `sncf.py` rather than by `_filter_hhmm`.
 
+**Flights** (`flights`) has no departures: it's the aircraft nearest to a location, without any key. `locations.py` turns an airport code, a place (Nominatim) or coordinates into a location; `api.py` gets positions from adsb.fi (adsb.lol, limited per day, if it fails); `routes.py` gets routes from adsbdb and hexdb.io, which are often wrong, so they're compared, checked against the aircraft's position, and only kept in memory (terms of use). Follow the usage policies in the docstrings: no search as you type, at most 1 Nominatim request per second. Only the 192×32 layout. The arrows aren't in the fonts (Latin-1 only): they're added by `view_model.py`.
+
 ### Web server
 
-`departure-web` (FastAPI, `web/api_server.py`) exposes active providers under `/national-rail`, `/ns`, `/idfm`, `/sncf`, `/tfl-tube`. All share a single `BoardClient` instance on the app. `DEPARTURE_STATIC_WEBROOT` env var activates static file serving for the Vue front-end.
+`departure-web` (FastAPI, `web/api_server.py`) exposes active providers under `/national-rail`, `/ns`, `/idfm`, `/sncf`, `/tfl-tube`, `/flights`. All share a single `BoardClient` instance on the app. `DEPARTURE_STATIC_WEBROOT` env var activates static file serving for the Vue front-end.
 
 **Disabling a provider:** add its id (e.g. `'sncf'`) to `DISABLED_PROVIDERS` near the top of `api_server.py`. The set controls which routers are registered and is exposed at `GET /providers` so the Vue front-end hides the operator automatically. Remove from the set to re-enable; no other files need changing.
 
@@ -89,5 +91,7 @@ Wire format is WebSocket + MessagePack throughout. `board/messages.py` + `ViewMo
 | `LDB_TOKEN` | National Rail API token |
 | `IDFM_API_KEY` | Île-de-France Mobilités (PRIM) API key |
 | `NS_API_KEY` | NS (Dutch railways) API key |
+| `DEPARTURE_FLIGHTS_LOCATION` | Default location for flights |
+| `DEPARTURE_NOMINATIM_URL` | Nominatim server used to find places (default: the public one) |
 | `DEPARTURE_STATIC_WEBROOT` | Path to Vue build output for static serving |
 | `DEPARTURE_CACHE_DIR` | Where the SNCF timetable database is stored (default `~/.cache/departure`) |
