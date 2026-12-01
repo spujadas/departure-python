@@ -62,3 +62,35 @@ def test_within_minutes_keeps_unknown_times(filter_times):
 def test_max_departures(filter_times):
     times = ["19:50", "19:51", "19:52"]
     assert filter_times(times, "Europe/London", max_departures=2) == times[:2]
+
+
+@pytest.mark.parametrize(
+    "scheduled, expected, kept",
+    [
+        ("19:40", "19:55", True),  # late, scheduled time has passed
+        ("19:40", "19:55*", True),  # National Rail: uncertain estimate
+        ("20:10", "20:30", False),  # late, and now outside limit
+        ("19:57", "On time", True),
+        ("20:30", "On time", False),
+        ("19:57", "Cancelled", True),
+        ("19:57", None, True),
+        ("19:40", "Delayed", True),  # late, not known by how much
+        ("19:57", "Delayed", True),
+        ("20:30", "Delayed", False),
+    ],
+)
+def test_within_minutes_uses_expected_time(monkeypatch, scheduled, expected, kept):
+    monkeypatch.setattr(data_updater, "datetime", FakeDatetime)
+    updater = data_updater.DataUpdater(None, 15, threading.Event(), within_minutes=30)
+    items = [{"std": scheduled, "etd": expected}]
+    # pylint: disable=protected-access
+    result = updater._filter_hhmm(items, "std", "Europe/London", expected_key="etd")
+    assert result == (items if kept else [])
+
+
+def test_expected_time_past_midnight(monkeypatch):
+    monkeypatch.setattr(data_updater, "datetime", FakeDatetime)
+    updater = data_updater.DataUpdater(None, 15, threading.Event(), within_minutes=270)
+    items = [{"std": "23:59", "etd": "00:10"}]
+    # pylint: disable=protected-access
+    assert updater._filter_hhmm(items, "std", "Europe/London", "etd") == items

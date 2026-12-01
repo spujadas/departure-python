@@ -37,7 +37,7 @@ class DataUpdaterNationalRail(data_updater.DataUpdater):
 
         try:
             services = national_rail.next_services(self.station_id)
-            services = self._filter_hhmm(services, "std", TIMEZONE)
+            services = self._filter_hhmm(services, "std", TIMEZONE, "etd")
 
             # debugging: capture list of services to string, then log
             log_function_stdout_to_debug(logger, ui.list_services, services)

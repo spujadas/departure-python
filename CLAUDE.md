@@ -33,7 +33,7 @@ Provider API  →  DataUpdater (thread)  →  ViewModel.update(data)
 
 ### Key abstractions
 
-**`DataUpdater`** (`board/data_updater.py`) — abstract `threading.Thread`. Subclasses implement `update()` which fetches fresh API data and calls `self.view_model.update(data)`. Called every `data_refresh_delay_in_s` seconds; skips board update if data is unchanged. Base class accepts `max_departures` and `within_minutes` kwargs and provides `_filter_hhmm(items, time_key, timezone)` to slice the departure list after fetch. TfL uses `time_to_station` (seconds) so filters inline instead of using `_filter_hhmm`; IDFM wraps its nested `{"departures": [...]}` dict before filtering.
+**`DataUpdater`** (`board/data_updater.py`) — abstract `threading.Thread`. Subclasses implement `update()` which fetches fresh API data and calls `self.view_model.update(data)`. Called every `data_refresh_delay_in_s` seconds; skips board update if data is unchanged. Base class accepts `max_departures` and `within_minutes` kwargs and provides `_filter_hhmm(items, time_key, timezone, expected_key)` to slice the departure list after fetch (using the expected time if there is one). TfL uses `time_to_station` (seconds) so filters inline instead of using `_filter_hhmm`; IDFM wraps its nested `{"departures": [...]}` dict before filtering.
 
 **`ViewModel`** (`board/view_model.py`) — container holding a `ViewModelContents` (pixel layout logic) and a `ViewModelRenderer` (wire transport). A concrete `ViewModel.update(data)` calls `contents.next_content(data)` then passes resulting pixel lists to `renderer.send_message()`.
 

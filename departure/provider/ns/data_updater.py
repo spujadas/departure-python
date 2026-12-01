@@ -41,7 +41,7 @@ class DataUpdaterNS(data_updater.DataUpdater):
             logger.warning("%s - station code %s", str(e), self.station_ns_code)
             return
 
-        trains = self._filter_hhmm(trains, "planned_time", TIMEZONE)
+        trains = self._filter_hhmm(trains, "planned_time", TIMEZONE, "actual_time")
 
         # debugging: capture list of services to string, then log
         log_function_stdout_to_debug(
