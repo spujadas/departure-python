@@ -1,4 +1,5 @@
 import asyncio
+import datetime
 import threading
 
 import pytest
@@ -26,6 +27,11 @@ def idfm_env(monkeypatch):
     monkeypatch.setattr(idfm, "_line_info_cache", {})
 
 
+def in_minutes(minutes):
+    now = datetime.datetime.now(datetime.timezone.utc)
+    return (now + datetime.timedelta(minutes=minutes)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+
+
 def visit(line_ref="STIF:Line::C01742:", destination="Boissy-Saint-Léger"):
     return {
         "MonitoredVehicleJourney": {
@@ -33,7 +39,7 @@ def visit(line_ref="STIF:Line::C01742:", destination="Boissy-Saint-Léger"):
             "DestinationName": [{"value": destination}],
             "MonitoredCall": {
                 "StopPointName": [{"value": "Nation"}],
-                "ExpectedDepartureTime": "2026-12-01T20:30:00.000Z",
+                "ExpectedDepartureTime": in_minutes(10),
             },
         }
     }
@@ -128,3 +134,36 @@ def test_error_condition(monkeypatch, error, message):
     else:
         with pytest.raises(commons.IdfmException, match=message):
             idfm.next_departures("STIF:StopPoint:Q:1:")
+
+
+@pytest.mark.parametrize(
+    "call, kept",
+    [
+        ({}, True),
+        ({"ExpectedDepartureTime": in_minutes(-2)}, True),
+        ({"ExpectedDepartureTime": in_minutes(-30)}, False),
+        ({"ExpectedDepartureTime": in_minutes(-30), "VehicleAtStop": True}, True),
+        # ends at stop
+        ({"ExpectedDepartureTime": ""}, False),
+        ({"DepartureBoardingActivity": "noBoarding"}, False),
+        ({"DepartureBoardingActivity": "boarding"}, True),
+        # no expected time: may be late
+        ({"ExpectedDepartureTime": "", "AimedDepartureTime": in_minutes(-30)}, True),
+    ],
+)
+def test_departures_that_can_be_boarded(monkeypatch, call, kept):
+    value = visit()
+    value["MonitoredVehicleJourney"]["MonitoredCall"].update(call)
+    monkeypatch.setattr(api, "stop_monitoring", lambda *a: siri(value))
+    monkeypatch.setattr(api, "line_by_id", lambda line_id: {})
+    departures = idfm.next_departures("STIF:StopPoint:Q:1:")["departures"]
+    assert len(departures) == (1 if kept else 0)
+
+
+def test_monitoring_ref(monkeypatch):
+    area = {"id": "stop_area:IDFM:474151", "name": "X", "lines": []}
+    places = {"places": [{"embedded_type": "stop_area", "stop_area": area}]}
+    monkeypatch.setattr(api, "places", lambda query: places)
+    assert idfm.search_stops("x")[0]["monitoring_ref"] == "STIF:StopArea:SP:474151:"
+    ref = idfm._navitia_id_to_monitoring_ref  # pylint: disable=protected-access
+    assert ref("stop_point:IDFM:473921") == "STIF:StopPoint:Q:473921:"

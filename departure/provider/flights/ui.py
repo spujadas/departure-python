@@ -5,9 +5,13 @@ from . import flights, units
 TRENDS = {1: "climbing", 0: "", -1: "descending"}
 
 
+def no_planes_text(radius_km):
+    return f"No planes within {radius_km:g} km"
+
+
 def list_flights(nearest, system="aviation"):
     if not nearest:
-        print("No aircraft.")
+        print("No planes.")
         return
     rows = [
         [

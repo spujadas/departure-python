@@ -10,6 +10,9 @@ logger = logging.getLogger(__name__)
 
 _PARIS_TZ = pytz.timezone("Europe/Paris")
 
+# services expected to have left longer ago than this are ignored
+MAX_OVERDUE = datetime.timedelta(minutes=5)
+
 # Cache: SIRI LineRef.value -> {"code": "A", "modality": "commercial_mode:RapidTransit"}
 _line_info_cache: dict = {}
 
@@ -68,13 +71,40 @@ def _fetch_line_info(line_ref: str) -> dict:
 
 
 def _navitia_id_to_monitoring_ref(navitia_id: str) -> str:
+    """'stop_area:IDFM:474151' → 'STIF:StopArea:SP:474151:'"""
+    is_area = navitia_id.startswith("stop_area:")
     for prefix in ("stop_area:", "stop_point:"):
         if navitia_id.startswith(prefix):
             navitia_id = navitia_id[len(prefix):]
             break
     if ":" in navitia_id:
         navitia_id = navitia_id[navitia_id.index(":") + 1:]
-    return f"STIF:StopPoint:Q:{navitia_id}:"
+    # with StopPoint, areas may have no departures
+    kind = "StopArea:SP" if is_area else "StopPoint:Q"
+    return f"STIF:{kind}:{navitia_id}:"
+
+
+def _parse_time(dt_str: str):
+    """Returns None if missing or invalid."""
+    try:
+        dt = datetime.datetime.fromisoformat(dt_str.replace("Z", "+00:00"))
+    except (AttributeError, ValueError):
+        return None
+    return dt if dt.tzinfo else dt.replace(tzinfo=datetime.timezone.utc)
+
+
+def _can_be_boarded(call: dict) -> bool:
+    """False if service ends at stop, doesn't take passengers, or has left."""
+    if call.get("DepartureBoardingActivity") == "noBoarding":
+        return False
+    if not call.get("ExpectedDepartureTime") and not call.get("AimedDepartureTime"):
+        return False
+    # expected times of late services are updated, so this is out of date
+    expected = _parse_time(call.get("ExpectedDepartureTime"))
+    if expected is None or call.get("VehicleAtStop"):
+        return True
+    age = datetime.datetime.now(datetime.timezone.utc) - expected
+    return age <= MAX_OVERDUE
 
 
 def _is_stif_ref(s: str) -> bool:
@@ -142,6 +172,8 @@ def next_departures(
     for visit in visits:
         journey = visit.get("MonitoredVehicleJourney", {})
         call = journey.get("MonitoredCall", {})
+        if not _can_be_boarded(call):
+            continue
 
         # LineRef is {"value": "STIF:Line::C01275:"} in IDFM SIRI Lite
         line_ref_raw = journey.get("LineRef", "")
@@ -179,13 +211,7 @@ def next_departures(
         dt_str = call.get("ExpectedDepartureTime") or call.get("AimedDepartureTime", "")
         time_str = _format_time(dt_str) if dt_str else "??"
 
-        try:
-            _norm = dt_str.replace(".000Z", "+00:00").replace("Z", "+00:00") if dt_str else ""
-            _dt = datetime.datetime.fromisoformat(_norm) if _norm else None
-            if _dt and _dt.tzinfo is None:
-                _dt = _dt.replace(tzinfo=datetime.timezone.utc)
-        except (ValueError, OverflowError):
-            _dt = None
+        _dt = _parse_time(dt_str)
 
         dest = journey.get("DestinationName", [])
         destination = dest[0].get("value", "?") if dest else "?"

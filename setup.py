@@ -9,7 +9,7 @@ with open("README.md", "r", encoding="utf-8") as fh:
 
 setup(
     name="departure",
-    version="2.1.0",
+    version="2.1.1",
     author="Sébastien Pujadas",
     author_email="sebastien@pujadas.net",
     description="Get station information and departures from public transport "

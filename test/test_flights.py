@@ -55,6 +55,7 @@ def clean(monkeypatch):
     monkeypatch.delenv("DEPARTURE_NOMINATIM_URL", raising=False)
     routes.clear_caches()
     locations.clear_caches()
+    flights.clear_callsigns()
 
 
 @pytest.fixture
@@ -118,6 +119,7 @@ def test_units():
         ({"category": None}, True),
         ({"seen_pos": 40}, False),
         ({"lat": None}, False),
+        ({"lat": 49.0}, True),
         ({"lat": 49.2}, False),  # too far
         ({"flight": None}, True),
         ({"alt_baro": None}, True),
@@ -159,6 +161,7 @@ def test_labels(monkeypatch, no_routes):
     monkeypatch.setattr(api, "adsbdb_airline", lambda code: airline)
 
     def label(**kwargs):
+        flights.clear_callsigns()
         use_aircraft(monkeypatch, aircraft(**kwargs))
         return flights.nearest(*PARIS)[0]["label"]
 
@@ -167,6 +170,36 @@ def test_labels(monkeypatch, no_routes):
     assert label(flight="FGABC") == "FGABC"
     assert label(flight="   ") == "F-HPNS"
     assert label(flight=None, r=None) == "39BDB2"
+
+
+def test_missing_callsign(monkeypatch, no_routes):
+    def nearest(**kwargs):
+        use_aircraft(monkeypatch, aircraft(**kwargs))
+        return flights.nearest(*PARIS)[0]
+
+    assert nearest(flight=None)["label"] == "F-HPNS"
+    assert nearest(flight=None)["is_tail_number"]
+    assert nearest()["callsign"] == "AFR7442"
+    assert not nearest()["is_tail_number"]
+    # remembered
+    assert nearest(flight=None)["callsign"] == "AFR7442"
+    assert not nearest(flight=" ")["is_tail_number"]
+    # not for another aircraft
+    assert nearest(flight=None, hex="000001", r="F-GABC")["label"] == "F-GABC"
+    # registration entered as callsign
+    assert nearest(flight="FHPNS")["is_tail_number"]
+    # forgotten after a while
+    nearest()
+    later = flights.time.monotonic() + flights.CALLSIGN_TTL_IN_S + 1
+    monkeypatch.setattr(flights.time, "monotonic", lambda: later)
+    assert nearest(flight=None)["label"] == "F-HPNS"
+
+
+def test_remembered_callsigns_are_limited(monkeypatch, no_routes):
+    monkeypatch.setattr(flights, "MAX_CALLSIGNS", 3)
+    use_aircraft(monkeypatch, *[aircraft(hex=str(i)) for i in range(10)])
+    flights.nearest(*PARIS)
+    assert list(flights._callsigns) == ["7", "8", "9"]
 
 
 def test_radius():
@@ -429,6 +462,7 @@ def flight(**kwargs):
         "distance_km": 4.2,
         "direction": "NE",
         "emergency": False,
+        "is_tail_number": False,
         "route": {"origin": CDG, "destination": BOD, "certain": True},
     }
     result.update(kwargs)
@@ -440,6 +474,7 @@ def board_data(*values, **kwargs):
         "flights": list(values),
         "units": "aviation",
         "available": True,
+        "radius_km": 30,
         "clock": "21:34",
     }
     result.update(kwargs)
@@ -486,6 +521,16 @@ def test_board_odd_texts(board_contents):
             assert all(0 <= x < 192 for x, _, _ in update.pixels)
 
 
+def test_board_tail_number(board_contents):
+    def colours(**kwargs):
+        data = board_data(flight(route=None, type="", **kwargs))
+        return {c for _, _, c in board_contents.next_content(data)[0].pixels}
+
+    assert colours() == {(255, 204, 0)}
+    assert colours(is_tail_number=True) == {(0, 160, 255)}
+    assert colours(is_tail_number=True, emergency=True) == {(255, 0, 0)}
+
+
 def test_cut_words(board_contents):
     text = "KLM Royal Dutch Airlines"
     for width, expected in (
@@ -501,9 +546,12 @@ def test_cut_words(board_contents):
 
 def test_board_no_flights(board_contents):
     updates = board_contents.next_content(board_data())
-    assert not updates[0].pixels and updates[1].pixels and not updates[2].pixels
+    assert updates[0].pixels and not updates[1].pixels and updates[2].pixels
+    other = board_contents.next_content(board_data(radius_km=12.5))
+    assert other[0].pixels != updates[0].pixels
     updates = board_contents.next_content(board_data(available=False))
-    assert updates[1].pixels and updates[2].pixels
+    assert {c for _, _, c in updates[0].pixels} == {(255, 0, 0)}
+    assert updates[2].pixels
     assert not any(u.pixels for u in board_contents.next_content(None))
 
 

@@ -69,6 +69,7 @@ class DataUpdaterFlights(data_updater.DataUpdater):
             "flights": nearest,
             "units": self.units,
             "available": available,
+            "radius_km": self.params["radius_km"],
             # displayed if there are no flights
             "clock": None if nearest else datetime.datetime.now().strftime("%H:%M"),
         }

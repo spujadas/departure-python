@@ -3,7 +3,7 @@ from typing import List
 
 import departure.board.contents as contents
 import departure.board.view_model as view_model
-from . import flights, units
+from . import flights, ui, units
 
 # arrows (top row first), not in the fonts, which are Latin-1 only
 ARROW_UP, ARROW_DOWN = "↑", "↓"
@@ -41,6 +41,7 @@ class ViewModelContentsFlights_192_32_3(view_model.ViewModelContents):
             "red": (255, 0, 0),
             "green": (0, 255, 0),
             "white": (255, 255, 255),
+            "blue": (0, 160, 255),
         }
         # nearest flight: flight, route, type
         self.overview_text = contents.BoardText(
@@ -84,11 +85,17 @@ class ViewModelContentsFlights_192_32_3(view_model.ViewModelContents):
                 result = result[: result.rindex(" ")]
         return result.rstrip()
 
+    @staticmethod
+    def _label_colour(flight):
+        if flight["emergency"]:
+            return "red"
+        return "blue" if flight["is_tail_number"] else "orange"
+
     def _overview(self, flight):
         colour = "red" if flight["emergency"] else "orange"
         return self.overview_text.colour_text_tabbed_row_pixels(
             [
-                [self._cut(flight["label"], 48), colour],
+                [self._cut(flight["label"], 48), self._label_colour(flight)],
                 [self._cut(flights.route_text(flight), 100), "white"],
                 [self._cut(flight["type"], 30), colour],
             ]
@@ -114,7 +121,7 @@ class ViewModelContentsFlights_192_32_3(view_model.ViewModelContents):
         colour = "red" if flight["emergency"] else "orange"
         distance = units.distance(flight["distance_km"]) + " " + flight["direction"]
         return [
-            [self._cut(flight["label"], 48), colour],
+            [self._cut(flight["label"], 48), self._label_colour(flight)],
             [self._cut(flights.route_text(flight), 64), "white"],
             [self._cut(flight["type"], 24), colour],
             [distance, "green"],
@@ -133,11 +140,13 @@ class ViewModelContentsFlights_192_32_3(view_model.ViewModelContents):
             return updates
 
         if not data["flights"]:
-            clock = self._centred(data["clock"], "orange")
-            updates[1] = view_model.SectionUpdate(1, *clock)
-            if not data["available"]:
-                no_data = self._centred("No data", "red")
-                updates[2] = view_model.SectionUpdate(2, *no_data)
+            if data["available"]:
+                message = self._centred(ui.no_planes_text(data["radius_km"]), "orange")
+            else:
+                message = self._centred("No data", "red")
+            updates[0] = view_model.SectionUpdate(0, *message)
+            clock = self._centred(data["clock"], "white")
+            updates[2] = view_model.SectionUpdate(2, *clock)
             return updates
 
         first, others = data["flights"][0], data["flights"][1:]

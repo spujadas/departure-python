@@ -117,6 +117,9 @@ def nearest(location, radius_km, min_altitude_ft, max_altitude_ft, max_flights, 
     except commons.FlightsException as e:
         print(f"error: {str(e)}")
         return
+    if not result:
+        print(ui.no_planes_text(radius_km))
+        return
     ui.list_flights(result, system)
     ui.list_credits()
 
@@ -129,8 +132,8 @@ def start_board(
 ):
     """Update a departure board (192x32) with flights near LOCATION.
 
-    The nearest flight is on the first two rows, the others scroll on the third one. If
-    there aren't any, the time is displayed."""
+    The nearest flight is on the first two rows, the others scroll on the third one. Tail
+    numbers (no known flight) are in blue."""
     try:
         place = locations.resolve(location)
         flights.check_params(place["lat"], place["lon"], radius_km)

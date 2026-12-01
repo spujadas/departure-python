@@ -2,10 +2,13 @@
 Aircraft near a location
 """
 
+import threading
+import time
+
 from . import api, geo, locations, routes
 from .commons import FlightsException
 
-DEFAULT_RADIUS_IN_KM = 15
+DEFAULT_RADIUS_IN_KM = 30
 DEFAULT_MAX_FLIGHTS = 6
 
 # older positions are ignored
@@ -13,6 +16,37 @@ MAX_POSITION_AGE_IN_S = 15
 # vertical speed from which aircraft is climbing or descending
 LEVEL_FT_PER_MIN = 300
 EMERGENCY_SQUAWK = "7700"
+
+# callsigns are sent separately from positions, and may be missing for a while
+CALLSIGN_TTL_IN_S = 10 * 60
+MAX_CALLSIGNS = 5000
+
+_callsigns = {}
+_callsigns_lock = threading.Lock()
+
+
+def clear_callsigns():
+    with _callsigns_lock:
+        _callsigns.clear()
+
+
+def _callsign(aircraft) -> str:
+    """Callsign of aircraft, or the last one it sent if it's recent."""
+    callsign = (aircraft.get("flight") or "").strip().upper()
+    address = aircraft.get("hex")
+    now = time.monotonic()
+    with _callsigns_lock:
+        if callsign:
+            _callsigns.pop(address, None)
+            if len(_callsigns) >= MAX_CALLSIGNS:
+                # oldest first (dictionaries are ordered)
+                del _callsigns[next(iter(_callsigns))]
+            _callsigns[address] = (now + CALLSIGN_TTL_IN_S, callsign)
+        else:
+            expiry, last = _callsigns.get(address, (0, ""))
+            if expiry > now:
+                callsign = last
+    return callsign
 
 
 def check_params(lat: float, lon: float, radius_km: float = DEFAULT_RADIUS_IN_KM):
@@ -60,7 +94,7 @@ def _flight(aircraft, lat, lon):
     if (_number(aircraft.get("seen_pos")) or 0) > MAX_POSITION_AGE_IN_S:
         return None
 
-    callsign = (aircraft.get("flight") or "").strip().upper()
+    callsign = _callsign(aircraft)
     registration = (aircraft.get("r") or "").strip()
     direction = geo.bearing(lat, lon, aircraft_lat, aircraft_lon)
     return {
@@ -68,6 +102,8 @@ def _flight(aircraft, lat, lon):
         "callsign": callsign,
         "registration": registration,
         "label": callsign or registration or (aircraft.get("hex") or "?").upper(),
+        # tail number, rather than flight
+        "is_tail_number": callsign in ("", registration.replace("-", "").upper()),
         "type": aircraft.get("t") or "",
         "lat": aircraft_lat,
         "lon": aircraft_lon,
