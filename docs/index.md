@@ -53,6 +53,7 @@ Before running `departure` or `departure-web`, set the following environment var
 - Nederlandse Spoorwegen – Set the `NS_API_KEY` environment variable to your NS API key.
 - Île-de-France Mobilités (IDFM) – Set the `IDFM_API_KEY` environment variable to your PRIM API key.
 - SNCF – No environment variable is needed. The timetable is stored in `~/.cache/departure`: set `DEPARTURE_CACHE_DIR` to use another directory.
+- Flights – No environment variable is needed. Set `DEPARTURE_FLIGHTS_LOCATION` to your default location (see below), and `DEPARTURE_NOMINATIM_URL` to find places using another Nominatim server.
 
 To send departures to a board server that isn't running on the same machine, set `DEPARTURE_BOARD_SERVER` to its hostname or IP address (and `DEPARTURE_BOARD_PORT` to its port, if it isn't 50051).
 
@@ -121,6 +122,12 @@ The following command updates a departure board with SNCF (FR) departures at Par
 
 ```
 $ departure sncf board 87391003
+```
+
+The following command updates a departure board with the flights near Orly airport (FR). The location can be an airport code (in capitals), the name of a place, or a latitude and longitude, e.g. `48.86,2.35`.
+
+```
+$ departure flights board ORY
 ```
 
 The `departure <operator> board` commands require a running departure board server – see *Departure board server* below.
@@ -210,3 +217,4 @@ The IDFM engine uses the open data published by [Île-de-France Mobilités](http
 
 The SNCF engine uses the [Réseau SNCF TGV, Intercités et TER](https://transport.data.gouv.fr/datasets/horaires-sncf) dataset published on transport.data.gouv.fr, which is released under the [ODbL (Open Database License)](https://opendatacommons.org/licenses/odbl/).
 
+The flight engine uses aircraft positions from [adsb.fi](https://adsb.fi/) (for personal, non-commercial use), or from [adsb.lol](https://www.adsb.lol/) ([ODbL](https://opendatacommons.org/licenses/odbl/)) if it's down; routes and airlines from [adsbdb](https://www.adsbdb.com/) and [hexdb.io](https://hexdb.io/) (free for personal use that isn't public-facing); and locations of places © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), found using Nominatim ([usage policy](https://operations.osmfoundation.org/policies/nominatim/)). The flight route data in adsbdb is the work of David Taylor, Edinburgh and Jim Mason, Glasgow, and may not be copied, published, or incorporated into other databases without the explicit permission of David J Taylor, Edinburgh.
