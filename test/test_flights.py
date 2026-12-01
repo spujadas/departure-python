@@ -404,7 +404,7 @@ def test_places(monkeypatch):
     locations.search("elsewhere")
     assert requested[0][0] == "https://nominatim.openstreetmap.org/search"
     assert requested[-1][0] == "http://localhost:8080/search"
-    assert all("requests" not in user_agent for _, _, user_agent in requested)
+    assert all(user_agent.startswith("departure/") for _, _, user_agent in requested)
 
 
 def test_place_search_failure(monkeypatch):

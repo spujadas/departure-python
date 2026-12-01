@@ -11,6 +11,7 @@ import os
 import re
 import threading
 import time
+from importlib import metadata
 
 import requests
 
@@ -20,7 +21,10 @@ from .commons import FlightsException
 LOCATION_VARIABLE = "DEPARTURE_FLIGHTS_LOCATION"
 NOMINATIM_VARIABLE = "DEPARTURE_NOMINATIM_URL"
 NOMINATIM_URL = "https://nominatim.openstreetmap.org"
-USER_AGENT = "flight-board/1.0"
+USER_AGENT = (
+    f"departure/{metadata.version('departure')} "
+    "(https://github.com/spujadas/departure-python)"
+)
 MIN_DELAY_IN_S = 1.1
 MAX_RESULTS = 5
 MAX_CACHE_SIZE = 200
