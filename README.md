@@ -15,7 +15,7 @@ Departure has out-of-the-box support for the following operators:
 
 It can also display the flights near a location.
 
-Departure information is sent to the [Go board server](https://github.com/spujadas/departure-board-server-go) over WebSocket (MessagePack wire format), which composites and animates the content at 30 FPS on a virtual display or a physical LED matrix.
+Departure information is sent to the [Go board server](https://github.com/spujadas/departure-board-server-go) over WebSocket (MessagePack wire format, see the [protocol](https://github.com/spujadas/departure-board-server-go/blob/master/PROTOCOL.md)), which composites and animates the content at 30 FPS on a virtual display or a physical LED matrix.
 
 The image below shows the content of a board, as displayed by the Go board server.
 

@@ -79,7 +79,7 @@ A FastAPI `lifespan` handler sets `board_client.running = False` on shutdown so 
 
 ### Transport
 
-Wire format is WebSocket + MessagePack throughout. `board/messages.py` + `ViewModelWebSocket` are the only transport path. The gRPC + protobuf layer has been removed.
+Wire format is WebSocket + MessagePack throughout. `board/messages.py` + `ViewModelWebSocket` are the only transport path. The specification is `PROTOCOL.md` in `departure-board-server-go`. The gRPC + protobuf layer has been removed.
 
 ### Environment variables
 
