@@ -48,9 +48,6 @@ class DataUpdaterIdfm(data_updater.DataUpdater):
             logger.warning("%s - monitoring_ref %s", str(e), self.monitoring_ref)
             return
 
-        if departures is None:
-            return
-
         dep_list = self._filter_hhmm(departures.get("departures", []), "time", TIMEZONE)
         departures = {**departures, "departures": dep_list}
 

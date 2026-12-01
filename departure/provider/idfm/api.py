@@ -3,6 +3,8 @@ import logging
 
 import requests
 
+from .commons import IdfmException
+
 logger = logging.getLogger(__name__)
 
 _BASE_URL = "https://prim.iledefrance-mobilites.fr/marketplace"
@@ -15,18 +17,21 @@ def _headers():
 def _get(url, params=None):
     try:
         response = requests.get(url, headers=_headers(), params=params, timeout=15)
-    except requests.exceptions.Timeout:
-        logger.warning("IDFM API request timed out")
-        return None
-    except Exception as e:  # pylint: disable=broad-except
-        logger.warning("IDFM API request error: %s", str(e))
-        return None
+    except requests.exceptions.Timeout as e:
+        raise IdfmException("IDFM API request timed out") from e
+    except requests.exceptions.RequestException as e:
+        raise IdfmException(f"IDFM API request error: {e}") from e
 
-    if response.status_code == 200:
+    if response.status_code != 200:
+        # e.g. reason for rejecting a request (rather than error page of gateway)
+        if not response.text.lstrip().startswith("<"):
+            logger.debug("IDFM API response: %s", response.text[:500])
+        raise IdfmException(f"IDFM API returned HTTP {response.status_code}")
+
+    try:
         return response.json()
-
-    logger.warning("IDFM API HTTP %d: %s", response.status_code, response.text[:500])
-    return None
+    except ValueError as e:
+        raise IdfmException("IDFM API returned an invalid response") from e
 
 
 def stop_monitoring(monitoring_ref: str, line_ref: str = None):

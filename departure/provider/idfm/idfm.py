@@ -1,9 +1,12 @@
 import datetime
+import logging
 import unicodedata
 
 import pytz
 
 from . import api, commons
+
+logger = logging.getLogger(__name__)
 
 _PARIS_TZ = pytz.timezone("Europe/Paris")
 
@@ -50,7 +53,12 @@ def _fetch_line_info(line_ref: str) -> dict:
     info: dict = {}
     navitia_id = _siri_line_ref_to_navitia_id(line_ref)
     if navitia_id:
-        data = api.line_by_id(navitia_id)
+        try:
+            data = api.line_by_id(navitia_id)
+        except commons.IdfmException as e:
+            # departures can be shown without this; not cached, to try again next time
+            logger.warning("%s - line %s", str(e), navitia_id)
+            return info
         if data and data.get("lines"):
             l = data["lines"][0]
             info["code"] = l.get("code", "")
@@ -111,16 +119,17 @@ def next_departures(
             allowed_commercial_modes |= _MODE_TO_COMMERCIAL_MODES.get(m.lower(), set())
 
     data = api.stop_monitoring(monitoring_ref, api_line_ref)
-    if data is None:
-        return None
 
     try:
         visits = (
             data["Siri"]["ServiceDelivery"]["StopMonitoringDelivery"][0]
             .get("MonitoredStopVisit", [])
         )
-    except (KeyError, IndexError, TypeError):
-        return None
+    except (AttributeError, KeyError, IndexError, TypeError) as e:
+        raise commons.IdfmException("IDFM API returned an unexpected response") from e
+
+    # lines looked up for this request (so that failures aren't repeated per departure)
+    line_infos: dict = {}
 
     departures = []
     station_name = ""
@@ -143,7 +152,9 @@ def next_departures(
             continue
 
         # Navitia lookup gives human-readable code and commercial_mode for mode filtering
-        line_info = _fetch_line_info(dep_line_ref) if dep_line_ref else {}
+        if dep_line_ref and dep_line_ref not in line_infos:
+            line_infos[dep_line_ref] = _fetch_line_info(dep_line_ref)
+        line_info = line_infos.get(dep_line_ref, {})
         dep_line_code = line_info.get("code", "")
         dep_modality = line_info.get("modality", "")
 
@@ -223,8 +234,6 @@ def search_stops(query: str) -> list:
     commons.check_env_vars()
 
     data = api.places(query)
-    if data is None:
-        return []
 
     results = []
     for place in data.get("places", []):

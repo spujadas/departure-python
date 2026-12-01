@@ -3,7 +3,7 @@ import time
 import logging
 from typing import List, Optional
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel
 from starlette.requests import Request
 
@@ -30,7 +30,8 @@ async def search_stops(query: str):
         stops = idfm.search_stops(query)
     except commons.IdfmException as e:
         logger.warning(str(e))
-        return {"status": "error", "message": str(e)}
+        # not a list of stops: the front end tells the user that the search failed
+        raise HTTPException(status_code=502, detail=str(e)) from e
     return stops
 
 
