@@ -132,7 +132,7 @@ departure ns board GVC [--layout 192] [--limit N] [--within-minutes N]
 
 ## IDFM (Île-de-France Mobilités) — `idfm`
 
-**ID format:** SIRI MonitoringRef, e.g. `STIF:StopPoint:Q:41003:`. Use `search` to find it.
+**ID format:** SIRI MonitoringRef, e.g. `STIF:StopPoint:Q:474151:` (Châtelet–Les Halles). Use `search` to find it.
 
 ### Extra filters for `next` and `board`
 
@@ -146,10 +146,10 @@ departure ns board GVC [--layout 192] [--limit N] [--within-minutes N]
 
 ```bash
 departure idfm search "châtelet"
-departure idfm next "STIF:StopPoint:Q:41003:"
-departure idfm next "STIF:StopPoint:Q:41003:" --line A --mode rer
-departure idfm next "STIF:StopPoint:Q:41003:" --direction "boissy"
-departure idfm board "STIF:StopPoint:Q:41003:" --line 304 --mode bus [--layout 192] [--limit N]
+departure idfm next "STIF:StopPoint:Q:474151:"
+departure idfm next "STIF:StopPoint:Q:474151:" --line A --mode rer
+departure idfm next "STIF:StopPoint:Q:474151:" --direction "boissy"
+departure idfm board "STIF:StopPoint:Q:474151:" --line A --mode rer [--layout 192] [--limit N]
 ```
 
 ---

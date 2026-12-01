@@ -21,7 +21,7 @@ def cli():
     https://prim.iledefrance-mobilites.fr/).
 
     Stop IDs use the SIRI MonitoringRef format, e.g.
-    STIF:StopPoint:Q:41003:  Use the search command to find them.
+    STIF:StopPoint:Q:474151:  Use the search command to find them.
     """
 
 
