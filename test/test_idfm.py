@@ -106,3 +106,25 @@ def test_failed_line_lookup(monkeypatch):
     assert codes() == ["A", "A"]  # failure wasn't remembered
     assert codes() == ["A", "A"]
     assert len(lookups) == 2
+
+
+@pytest.mark.parametrize(
+    "error, message",
+    [
+        ({"ErrorInformation": {"ErrorDescription": "unknown stop"}}, "unknown stop"),
+        ({"ErrorInformation": {"ErrorText": "unknown id"}}, "unknown id"),
+        ({}, None),
+        ({"ErrorInformation": {}}, "returned an error"),
+        ("?", "returned an error"),
+    ],
+)
+def test_error_condition(monkeypatch, error, message):
+    response = siri()
+    delivery = response["Siri"]["ServiceDelivery"]["StopMonitoringDelivery"][0]
+    delivery["ErrorCondition"] = error
+    monkeypatch.setattr(api, "stop_monitoring", lambda *a: response)
+    if message is None:
+        assert idfm.next_departures("STIF:StopPoint:Q:1:")["departures"] == []
+    else:
+        with pytest.raises(commons.IdfmException, match=message):
+            idfm.next_departures("STIF:StopPoint:Q:1:")

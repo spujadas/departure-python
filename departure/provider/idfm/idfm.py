@@ -121,12 +121,17 @@ def next_departures(
     data = api.stop_monitoring(monitoring_ref, api_line_ref)
 
     try:
-        visits = (
-            data["Siri"]["ServiceDelivery"]["StopMonitoringDelivery"][0]
-            .get("MonitoredStopVisit", [])
-        )
+        delivery = data["Siri"]["ServiceDelivery"]["StopMonitoringDelivery"][0]
+        visits = delivery.get("MonitoredStopVisit", [])
+        error = delivery.get("ErrorCondition")
     except (AttributeError, KeyError, IndexError, TypeError) as e:
         raise commons.IdfmException("IDFM API returned an unexpected response") from e
+
+    # e.g. unknown stop
+    if error and not visits:
+        info = error.get("ErrorInformation", {}) if isinstance(error, dict) else {}
+        description = info.get("ErrorDescription") or info.get("ErrorText")
+        raise commons.IdfmException(description or "IDFM API returned an error")
 
     # lines looked up for this request (so that failures aren't repeated per departure)
     line_infos: dict = {}
