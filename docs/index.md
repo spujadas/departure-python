@@ -16,7 +16,7 @@ Register for the transport operators you want to get information from (registrat
 
 
 
-Install Python 3.8 or greater.
+Install Python 3.11 or greater.
 
 (Optional, recommended) create a Python virtual environment.
 

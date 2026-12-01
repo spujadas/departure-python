@@ -9,7 +9,7 @@ with open("README.md", "r", encoding="utf-8") as fh:
 
 setup(
     name="departure",
-    version="2.0.2",
+    version="2.1.0",
     author="Sébastien Pujadas",
     author_email="sebastien@pujadas.net",
     description="Get station information and departures from public transport "
@@ -45,5 +45,5 @@ setup(
         "License :: OSI Approved :: MIT License",
         "Operating System :: OS Independent",
     ],
-    python_requires='>=3.8',
+    python_requires='>=3.11',
 )
