@@ -1,4 +1,5 @@
 import logging
+import threading
 from dataclasses import dataclass
 from enum import Enum
 from typing import List
@@ -11,8 +12,10 @@ logger = logging.getLogger(__name__)
 
 
 class SectionAnimation(str, Enum):
-    STATIC = "static"      # no movement
-    SCROLL_H = "scroll_h"  # horizontal left-scroll, repeat_x=True, continue_movement=True
+    STATIC = "static"  # no movement
+    SCROLL_H = (
+        "scroll_h"  # horizontal left-scroll, repeat_x=True, continue_movement=True
+    )
     SCROLL_V = "scroll_v"  # vertical cycle, repeat_y=True, continue_movement=True
 
 
@@ -56,6 +59,11 @@ class ViewModelWebSocket(ViewModelRenderer):
         ]
 
         self.no_movement = [messages.Movement(no_movement=messages.NoMovement())]
+
+        # last message, kept to be sent again if sending it failed
+        self._lock = threading.Lock()
+        self._last_message = None
+        self._send_failed = False
 
     def _content(self, pixels, content_size, repeat_x=False, repeat_y=False):
         w, h = content_size
@@ -112,11 +120,28 @@ class ViewModelWebSocket(ViewModelRenderer):
 
     def send_message(self, requests_data):
         req = messages.BoardSectionsUpdateRequest(requests=requests_data)
+        with self._lock:
+            self._last_message = messages.encode(req)
+            self._send()
+
+    def resend_if_failed(self) -> None:
+        """Sends the last message again if sending it failed or the connection closed."""
+        with self._lock:
+            closed = hasattr(self.ws, "is_open") and not self.ws.is_open()
+            if (self._send_failed or closed) and self._last_message is not None:
+                self._send()
+
+    def _send(self) -> None:
         try:
-            self.ws.send(messages.encode(req))
+            self.ws.send(self._last_message)
             self.ws.recv()
-        except Exception:  # pylint: disable=broad-except
-            logger.warning("connection to board failed")
+            if self._send_failed:
+                logger.info("board updated again")
+            self._send_failed = False
+        except Exception as e:  # pylint: disable=broad-except
+            if not self._send_failed:
+                logger.warning("connection to board failed (%s), will retry", e)
+            self._send_failed = True
 
 
 class ViewModel:
