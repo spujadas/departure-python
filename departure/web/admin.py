@@ -1,17 +1,16 @@
-import os
 import logging
 
 import requests
 
+from departure.commons import config
 
 logger = logging.getLogger(__name__)
 
 
 def board_server_url() -> str:
-    departure_board_host = os.environ.get("DEPARTURE_BOARD_SERVER", "127.0.0.1")
-    port = os.environ.get("DEPARTURE_BOARD_PORT", "50051")
+    departure_board_host = config.get("board.server")
+    port = config.get("board.port")
     return f"http://{departure_board_host}:{port}"
-
 
 
 def is_board_server_up() -> dict:

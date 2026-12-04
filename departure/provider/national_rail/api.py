@@ -1,14 +1,12 @@
-import os
-
 import requests
 from zeep import Client
 from zeep import xsd
 from zeep.exceptions import Error as ZeepError
 from zeep.transports import Transport
 
+from departure.commons import config
 
 from . import commons
-
 
 HEADER = xsd.Element(
     "{http://thalesgroup.com/RTTI/2013-11-28/Token/types}AccessToken",
@@ -27,10 +25,10 @@ TIMEOUT_IN_S = 15
 
 
 def soap_client():
-    commons.check_env_vars()
+    commons.check_settings()
 
     return {
-        "headers": [HEADER(TokenValue=os.environ["LDB_TOKEN"])],
+        "headers": [HEADER(TokenValue=config.get("national_rail.token"))],
         "client": Client(
             wsdl=WSDL,
             transport=Transport(timeout=TIMEOUT_IN_S, operation_timeout=TIMEOUT_IN_S),

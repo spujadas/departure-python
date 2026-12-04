@@ -7,7 +7,6 @@ things: no more than 1 request per second, a User-Agent that identifies the appl
 caching, no search as you type, and being able to switch to another server.
 """
 
-import os
 import re
 import threading
 import time
@@ -15,12 +14,11 @@ from importlib import metadata
 
 import requests
 
+from departure.commons import config
+
 from . import api
 from .commons import FlightsException
 
-LOCATION_VARIABLE = "DEPARTURE_FLIGHTS_LOCATION"
-NOMINATIM_VARIABLE = "DEPARTURE_NOMINATIM_URL"
-NOMINATIM_URL = "https://nominatim.openstreetmap.org"
 USER_AGENT = (
     f"departure/{metadata.version('departure')} "
     "(https://github.com/spujadas/departure-python)"
@@ -64,7 +62,7 @@ def _airport(code: str):
 
 
 def _request_places(query: str) -> list:
-    url = os.environ.get(NOMINATIM_VARIABLE, NOMINATIM_URL).rstrip("/") + "/search"
+    url = config.get("flights.nominatim_url").rstrip("/") + "/search"
     try:
         response = requests.get(
             url,
@@ -132,12 +130,10 @@ def search(query: str) -> list:
 
 def resolve(location: str = None) -> dict:
     """Returns dict with name, lat and lon, for coordinates, an airport code, or the name of
-    a place (default: environment variable)."""
-    location = location or os.environ.get(LOCATION_VARIABLE)
+    a place (default: flights.location setting)."""
+    location = location or config.get("flights.location")
     if not location:
-        raise FlightsException(
-            f"no location, and {LOCATION_VARIABLE} environment variable not set"
-        )
+        raise FlightsException(f"no location: {config.how_to_set('flights.location')}")
     results = search(location)
     if not results:
         raise FlightsException("location not found")

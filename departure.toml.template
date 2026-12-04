@@ -1,0 +1,57 @@
+# Configuration of departure (departure, departure-web, departure-server).
+#
+# Copy to departure.toml in %APPDATA%\departure (Windows) or ~/.config/departure (Linux,
+# macOS), or anywhere and pass it with --config or the DEPARTURE_CONFIG environment
+# variable.
+#
+# Each setting can be overridden by its environment variable (shown in brackets), which
+# can be overridden by its command line option: the section and key with dashes, e.g.
+# `departure-web --board-server 192.168.1.2`, `departure --tfl-app-key xxx lu ...`.
+# Leave out or leave empty what you don't use. Relative paths are relative to this file.
+
+[tfl]
+# TfL Unified API key [TFL_APP_KEY]
+app_key = ""
+
+[national_rail]
+# National Rail (OpenLDBWS) token [LDB_TOKEN]
+token = ""
+
+[ns]
+# Nederlandse Spoorwegen API key [NS_API_KEY]
+api_key = ""
+
+[idfm]
+# Île-de-France Mobilités (PRIM) API key [IDFM_API_KEY]
+api_key = ""
+
+[sncf]
+# Where the SNCF timetable is stored, default ~/.cache/departure [DEPARTURE_CACHE_DIR]
+cache_dir = ""
+
+[flights]
+# Default location: airport code (e.g. ORY), place, or latitude,longitude
+# [DEPARTURE_FLIGHTS_LOCATION]
+location = ""
+# Nominatim server used to find places, default the public one [DEPARTURE_NOMINATIM_URL]
+nominatim_url = ""
+
+[board]
+# Address and port of the board server [DEPARTURE_BOARD_SERVER, DEPARTURE_BOARD_PORT]
+server = "127.0.0.1"
+port = 50051
+
+[web]
+# Front end build served by departure-web (departure-front-end/dist)
+# [DEPARTURE_STATIC_WEBROOT]
+static_webroot = ""
+# Restart departure-web when the code changes [UVICORN_RELOAD]
+# - development: true, to try changes to departure without restarting.
+# - production: false. With reload, the server runs in a second process, which keeps
+#   running (and keeps port 8000) if the console is closed instead of stopped with Ctrl+C.
+reload = false
+
+[server]
+# departure-server with an SDL2 back end: directory of SDL2.dll, if SDL2 isn't installed
+# [PYSDL2_DLL_PATH]
+sdl2_dll_path = ""

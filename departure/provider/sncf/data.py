@@ -18,6 +18,8 @@ from contextlib import closing
 
 import pytz
 
+from departure.commons import config
+
 from . import api, commons
 
 logger = logging.getLogger(__name__)
@@ -64,7 +66,7 @@ def service_day_start(date: datetime.date) -> int:
 
 
 def cache_dir() -> pathlib.Path:
-    path = os.environ.get("DEPARTURE_CACHE_DIR")
+    path = config.get("sncf.cache_dir")
     path = pathlib.Path(path) if path else pathlib.Path.home() / ".cache" / "departure"
     path.mkdir(parents=True, exist_ok=True)
     return path

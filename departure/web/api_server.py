@@ -1,9 +1,6 @@
-# 1) set provider environment variables
-# 2) set IP address of board in environment variable DEPARTURE_BOARD_SERVER
-# 3) uvicorn api_server:app --reload --host 0.0.0.0
+# started by departure-web (departure.cli.web), settings in departure.commons.config
 
 import time
-import os
 from importlib import metadata
 from contextlib import asynccontextmanager
 
@@ -18,6 +15,7 @@ import departure.provider.tfl_tube.server as tfl_tube_server
 import departure.provider.ns.server as ns_server
 import departure.provider.flights.server as flights_server
 from departure.board import board_client
+from departure.commons import config
 from departure.commons.log import init_logging
 from . import admin
 
@@ -90,15 +88,16 @@ async def board_server_status():
 
 
 ### static files second (https://github.com/tiangolo/fastapi/issues/130) if root set
-if "DEPARTURE_STATIC_WEBROOT" in os.environ:
+static_webroot = config.get("web.static_webroot")
+if static_webroot:
     # index
     @app.get("/")
     async def read_index():
-        return FileResponse(f"{os.environ['DEPARTURE_STATIC_WEBROOT']}/index.html")
+        return FileResponse(f"{static_webroot}/index.html")
 
     # other static files
     app.mount(
         "/",
-        StaticFiles(directory=os.environ["DEPARTURE_STATIC_WEBROOT"]),
+        StaticFiles(directory=static_webroot),
         name="static",
     )

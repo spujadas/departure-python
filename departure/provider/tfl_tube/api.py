@@ -1,9 +1,10 @@
 import json
-import os
 import logging
 from typing import List
 
 import requests
+
+from departure.commons import config
 
 from . import commons
 
@@ -11,11 +12,11 @@ logger = logging.getLogger(__name__)
 
 
 def unified_api_request(base_url: str, base_queries: List[str] = None):
-    # check environment variables
-    commons.check_env_vars()
+    # check settings
+    commons.check_settings()
 
     # build URL and send request
-    url = f'{base_url}?app_key={os.environ["TFL_APP_KEY"]}'
+    url = f'{base_url}?app_key={config.get("tfl.app_key")}'
     if base_queries:
         url = f"{url}&{'&'.join(base_queries)}"
 

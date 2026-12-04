@@ -15,7 +15,7 @@ router = APIRouter()
 
 
 class Location(BaseModel):
-    # default: DEPARTURE_FLIGHTS_LOCATION environment variable of the server
+    # default: flights.location setting of the server
     location: Optional[str] = None
     radius_km: float = flights.DEFAULT_RADIUS_IN_KM
     min_altitude_ft: Optional[float] = None

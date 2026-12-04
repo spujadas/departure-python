@@ -21,7 +21,8 @@ def cli():
     """
     Information and departures for Nederlandse Spoorwegen (NL).
 
-    Note - Your NS API key must be assigned to the NS_API_KEY environment variable.
+    Note - Your NS API key must be set: ns.api_key setting (see departure --help), e.g.
+    the NS_API_KEY environment variable.
     """
 
 

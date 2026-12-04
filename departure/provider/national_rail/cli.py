@@ -21,8 +21,8 @@ def cli():
     """
     Information and departures for National Rail (UK).
 
-    Note - Your National Rail authorisation token must be assigned to the LDB_TOKEN
-    environment variable.
+    Note - Your National Rail authorisation token must be set: national_rail.token
+    setting (see departure --help), e.g. the LDB_TOKEN environment variable.
     """
 
 

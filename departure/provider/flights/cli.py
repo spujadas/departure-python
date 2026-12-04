@@ -71,7 +71,7 @@ def cli():
 
     LOCATION is an airport code in capitals (e.g. ORY or LFPO), the name of a place
     (e.g. "Montmartre, Paris"), or latitude,longitude (e.g. 48.86,2.35). Default: the
-    DEPARTURE_FLIGHTS_LOCATION environment variable.
+    flights.location setting (see departure --help).
 
     No key needed. Positions from adsb.fi (https://adsb.fi/), or adsb.lol if it's
     down; routes from adsbdb and hexdb.io. For personal use.

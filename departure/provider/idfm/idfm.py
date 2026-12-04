@@ -123,7 +123,7 @@ def next_departures(
     modes: list = None,
     direction: str = None,
 ) -> dict:
-    commons.check_env_vars()
+    commons.check_settings()
 
     if not monitoring_ref.endswith(":"):
         monitoring_ref = monitoring_ref + ":"
@@ -262,7 +262,7 @@ def next_departures(
 
 
 def search_stops(query: str) -> list:
-    commons.check_env_vars()
+    commons.check_settings()
 
     data = api.places(query)
 

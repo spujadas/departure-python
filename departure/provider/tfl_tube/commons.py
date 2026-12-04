@@ -1,10 +1,9 @@
-import os
+from departure.commons import config
 
 
 class TflTubeException(Exception):
     pass
 
 
-def check_env_vars():
-    if "TFL_APP_KEY" not in os.environ:
-        raise TflTubeException("missing env var TFL_APP_KEY")
+def check_settings():
+    config.require("tfl.app_key", TflTubeException)

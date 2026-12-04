@@ -44,39 +44,43 @@ There are three command line interface tools:
 
 
 
-### Environment variables
+### Settings
 
-Before running `departure` or `departure-web`, set the following environment variables (see below for further instructions) for the public transport operators of interest:
+`departure`, `departure-web` and `departure-server` read their settings (API keys, board server...) from, highest priority first:
 
-- London Underground (TfL Tube) – Set the `TFL_APP_KEY` environment variable to your TfL Unified API application key.
-- National Rail – Set the `LDB_TOKEN` environment variable to your National Rail token.
-- Nederlandse Spoorwegen – Set the `NS_API_KEY` environment variable to your NS API key.
-- Île-de-France Mobilités (IDFM) – Set the `IDFM_API_KEY` environment variable to your PRIM API key.
-- SNCF – No environment variable is needed. The timetable is stored in `~/.cache/departure`: set `DEPARTURE_CACHE_DIR` to use another directory.
-- Flights – No environment variable is needed. Set `DEPARTURE_FLIGHTS_LOCATION` to your default location (see below), and `DEPARTURE_NOMINATIM_URL` to find places using another Nominatim server.
+1. command line options, e.g. `departure --board-server 192.168.1.2 sncf board 87391003` (options of `departure` go before the operator),
+2. environment variables,
+3. a configuration file.
 
-To send departures to a board server that isn't running on the same machine, set `DEPARTURE_BOARD_SERVER` to its hostname or IP address (and `DEPARTURE_BOARD_PORT` to its port, if it isn't 50051).
+The configuration file is the one given with `--config`, else the one in the `DEPARTURE_CONFIG` environment variable, else `departure.toml` in `%APPDATA%\departure` (Windows) or `~/.config/departure` (Linux, macOS), if there is one. To create it, copy `departure.toml.template` from the repository, and fill in what you need: each setting is explained there.
 
+| Setting in the file | Environment variable | Option | Use |
+|---|---|---|---|
+| `tfl.app_key` | `TFL_APP_KEY` | `--tfl-app-key` | London Underground (TfL Tube): your TfL Unified API application key |
+| `national_rail.token` | `LDB_TOKEN` | `--national-rail-token` | National Rail: your National Rail token |
+| `ns.api_key` | `NS_API_KEY` | `--ns-api-key` | Nederlandse Spoorwegen: your NS API key |
+| `idfm.api_key` | `IDFM_API_KEY` | `--idfm-api-key` | Île-de-France Mobilités (IDFM): your PRIM API key |
+| `sncf.cache_dir` | `DEPARTURE_CACHE_DIR` | `--sncf-cache-dir` | SNCF (no key needed): where the timetable is stored, `~/.cache/departure` by default |
+| `flights.location` | `DEPARTURE_FLIGHTS_LOCATION` | `--flights-location` | Flights (no key needed): default location (see below) |
+| `flights.nominatim_url` | `DEPARTURE_NOMINATIM_URL` | `--flights-nominatim-url` | Flights: Nominatim server used to find places, the public one by default |
+| `board.server` | `DEPARTURE_BOARD_SERVER` | `--board-server` | Hostname or IP address of the board server, `127.0.0.1` by default |
+| `board.port` | `DEPARTURE_BOARD_PORT` | `--board-port` | Port of the board server, 50051 by default |
+| `web.static_webroot` | `DEPARTURE_STATIC_WEBROOT` | `--web-static-webroot` | `departure-web`: front end to serve (see *Web front end*) |
+| `web.reload` | `UVICORN_RELOAD` | `--web-reload` / `--no-web-reload` | `departure-web`: restart when the code changes (see *Web API server*) |
+| `server.sdl2_dll_path` | `PYSDL2_DLL_PATH` | `--server-sdl2-dll-path` | `departure-server`, SDL2 back ends: directory of `SDL2.dll`, if SDL2 isn't installed |
 
 To set an environment variable with the name `SOME_VAR` and the value `some_value`:
 
 - Windows: open a Command Prompt, and enter `set SOME_VAR=some_value`. The environment variable will be remembered as long as the Command Prompt is open.
 - Linux: open a console, and enter `export SOME_VAR=some_value`. The environment variable will be remembered in the current shell as long as it remains open.
 
-
-
-Alternatively, you can use the `set_env_vars.bat.template` and `set_env_vars.sh.template` files in the repository to set the environment variables automatically:
-
-- Remove the `.template` extension from the file(s) of interest for your system (`set_env_vars.bat.template` for Windows, `set_env_vars.sh.template` for Linux).
-- Edit the file(s) to set the environment variables as explained above.
-- (Windows) In Command Prompt, enter `set_env_vars.bat` to set all defined environment variables.
-- (Linux) In a shell, enter `. ./set_env_vars.sh` or `source set_env_vars.sh` to set the environment variables.
+An empty environment variable counts as not set.
 
 
 
 ### Main CLI
 
-*Make sure you have set the environment variables you need as described above.*
+*Make sure you have set the settings you need as described above.*
 
 To get started, display the main CLI's help page.
 
@@ -136,7 +140,7 @@ The `departure <operator> board` commands require a running departure board serv
 
 ### Web API server
 
-*Make sure you have set the environment variables you need as described above.*
+*Make sure you have set the settings you need as described above.*
 
 To start the Departure web API server:
 
@@ -145,6 +149,8 @@ $ departure-web
 ```
 
 The server will run on port 8000, e.g. if installed locally browse to http://localhost:8000.
+
+`web.reload` (`--web-reload`) is for development: the server restarts when the code of `departure` changes. Leave it off in production: with reload, the server runs in a second process, which keeps running (and keeps port 8000) if the console is closed instead of stopped with Ctrl+C.
 
 
 
@@ -173,7 +179,7 @@ Alternatively, you can use a REST GUI client, such as [Insomnia](https://insomni
 To use the Departure web front end:
 
 - Download a release of the front-end from the Releases page of the [Departure front end](https://github.com/spujadas/departure-front-end) repository, and extract it to any directory.
-- Point the `DEPARTURE_STATIC_WEBROOT` environment variable to the directory you have just extracted the Departure front end to.
+- Set `web.static_webroot` in the configuration file (or the `DEPARTURE_STATIC_WEBROOT` environment variable, or the `--web-static-webroot` option) to the directory you have just extracted the Departure front end to.
 - Start the web API server (`departure-web`, see previous section).
 - Browse to the server on port 8000, e.g. http://localhost:8000.
 

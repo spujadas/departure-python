@@ -1,10 +1,11 @@
 import threading
-import os
 import logging
 import time
 
 import websockets.sync.client
 from websockets.protocol import State
+
+from departure.commons import config
 
 from . import data_updater, view_model
 
@@ -80,8 +81,8 @@ class BoardClient:
 
         end_event = threading.Event()
 
-        host = os.environ.get("DEPARTURE_BOARD_SERVER", "127.0.0.1")
-        port = os.environ.get("DEPARTURE_BOARD_PORT", "50051")
+        host = config.get("board.server")
+        port = config.get("board.port")
         ws = ReconnectingConnection(f"ws://{host}:{port}/board")
         ws.connect()  # fail fast if the board can't be reached on startup
 

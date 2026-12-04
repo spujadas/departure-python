@@ -60,7 +60,7 @@ async def start_client(station: Station, request: Request):
     station_code = station.code.upper()
     try:
         ns.check_params(station_code)
-        commons.check_env_vars()
+        commons.check_settings()
     except commons.NSException as e:
         logger.warning(str(e))
         return {"status": "error", "message": str(e)}

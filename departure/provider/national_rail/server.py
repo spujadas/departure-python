@@ -50,7 +50,7 @@ async def start_client(station: Station, request: Request):
     # check parameters
     station_code = station.code.upper()
     try:
-        commons.check_env_vars()
+        commons.check_settings()
         national_rail.check_params(station_code)
     except commons.NationalRailException as e:
         logger.warning(str(e))

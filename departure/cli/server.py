@@ -1,9 +1,11 @@
 import importlib
 import logging
 import pkgutil
+import sys
 
 import click
 
+from departure.commons import config
 from departure.commons.log import init_logging
 
 # initialise logging
@@ -14,12 +16,52 @@ logger = logging.getLogger(__name__)
 
 # CLI entry point
 @click.group()
-def entry_point():
+@config.options(config.SERVER)
+def entry_point(**kwargs):
     """
     Starts a departure board display server using the back end specified by COMMAND.
     Back ends are available as additional packages, see online documentation for full
     list.
+
+    Settings: options before COMMAND, else environment variables, else the configuration
+    file.
     """
+    config.apply_options(kwargs)
+
+
+def early_options(argv: list) -> dict:
+    """Values of the options of the group, which are needed before the back ends are
+    imported (pysdl2 reads PYSDL2_DLL_PATH when imported), by option name."""
+    names = {"--config"} | {
+        s.option for s in config.SETTINGS.values() if config.SERVER in s.commands
+    }
+    values = {}
+    i = 0
+    while i < len(argv) and argv[i].startswith("-"):  # until COMMAND
+        name, equals, value = argv[i].partition("=")
+        if name in names and not equals and i + 1 < len(argv):
+            value = argv[i + 1]
+            i += 1
+        if name in names:
+            values[name] = value
+        i += 1
+    return values
+
+
+def apply_early_options(argv: list) -> None:
+    values = early_options(argv)
+    try:
+        config.apply(
+            values.pop("--config", None),
+            **{
+                s.name: values.get(s.option)
+                for s in config.SETTINGS.values()
+                if config.SERVER in s.commands
+            },
+        )
+        config.export("server.sdl2_dll_path")
+    except config.ConfigException as e:
+        logger.error("%s", e)
 
 
 # find modules in namespace
@@ -53,7 +95,8 @@ def add_renderers(group: click.Group, ns_pkg) -> None:
         group.add_command(command_function, name=command_name)
 
 
-# import renderers if any
+# settings for the back ends, then import them if any
+apply_early_options(sys.argv[1:])
 try:
     # ignore pylint errors if no renderers available => will be caught at runtime
     # pylint: disable=no-name-in-module,import-error

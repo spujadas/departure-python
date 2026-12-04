@@ -17,7 +17,8 @@ def cli():
     """
     Information and departures for Île-de-France Mobilités (FR).
 
-    Requires IDFM_API_KEY environment variable (register at
+    Requires the idfm.api_key setting (see departure --help), e.g. the
+    IDFM_API_KEY environment variable (register at
     https://prim.iledefrance-mobilites.fr/).
 
     Stop IDs use the SIRI MonitoringRef format, e.g.

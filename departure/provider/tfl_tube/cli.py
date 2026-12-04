@@ -24,8 +24,8 @@ def cli():
     """
     Information and departures for London Underground (UK).
 
-    Note - Your TfL application key must be assigned to the TFL_APP_KEY environment
-    variable.
+    Note - Your TfL application key must be set: tfl.app_key setting (see departure
+    --help), e.g. the TFL_APP_KEY environment variable.
     """
 
 

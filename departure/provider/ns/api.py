@@ -3,10 +3,11 @@ API for Nederlandse Spoorwegen
 """
 
 import json
-import os
 import logging
 
 import requests
+
+from departure.commons import config
 
 from . import commons
 
@@ -14,14 +15,14 @@ logger = logging.getLogger(__name__)
 
 
 def api_request(url: str, payload: dict) -> str:
-    commons.check_env_vars()
+    commons.check_settings()
 
     try:
         response = requests.get(
             url,
             params=payload,
             timeout=15,
-            headers={"Ocp-Apim-Subscription-Key": os.environ["NS_API_KEY"]},
+            headers={"Ocp-Apim-Subscription-Key": config.get("ns.api_key")},
         )
     except requests.exceptions.Timeout:
         logger.warning("NS API HTTP request timed out")

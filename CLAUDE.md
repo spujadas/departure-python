@@ -71,7 +71,7 @@ Board layout variants follow the naming convention `ViewModel<Provider>_<width>_
 
 ### Web server
 
-`departure-web` (FastAPI, `web/api_server.py`) exposes active providers under `/national-rail`, `/ns`, `/idfm`, `/sncf`, `/tfl-tube`, `/flights`. All share a single `BoardClient` instance on the app. `DEPARTURE_STATIC_WEBROOT` env var activates static file serving for the Vue front-end.
+`departure-web` (FastAPI, `web/api_server.py`) exposes active providers under `/national-rail`, `/ns`, `/idfm`, `/sncf`, `/tfl-tube`, `/flights`. All share a single `BoardClient` instance on the app. The `web.static_webroot` setting activates static file serving for the Vue front-end.
 
 **Disabling a provider:** add its id (e.g. `'sncf'`) to `DISABLED_PROVIDERS` near the top of `api_server.py`. The set controls which routers are registered and is exposed at `GET /providers` so the Vue front-end hides the operator automatically. Remove from the set to re-enable; no other files need changing.
 
@@ -81,17 +81,23 @@ A FastAPI `lifespan` handler sets `board_client.running = False` on shutdown so 
 
 Wire format is WebSocket + MessagePack throughout. `board/messages.py` + `ViewModelWebSocket` are the only transport path. The specification is `PROTOCOL.md` in `departure-board-server-go`. The gRPC + protobuf layer has been removed.
 
-### Environment variables
+### Settings
 
-| Variable | Effect |
-|---|---|
-| `DEPARTURE_BOARD_SERVER` | Board server host (default `127.0.0.1`) |
-| `DEPARTURE_BOARD_PORT` | Board server port (default `50051`) |
-| `TFL_APP_KEY` | TfL API key |
-| `LDB_TOKEN` | National Rail API token |
-| `IDFM_API_KEY` | Île-de-France Mobilités (PRIM) API key |
-| `NS_API_KEY` | NS (Dutch railways) API key |
-| `DEPARTURE_FLIGHTS_LOCATION` | Default location for flights |
-| `DEPARTURE_NOMINATIM_URL` | Nominatim server used to find places (default: the public one) |
-| `DEPARTURE_STATIC_WEBROOT` | Path to Vue build output for static serving |
-| `DEPARTURE_CACHE_DIR` | Where the SNCF timetable database is stored (default `~/.cache/departure`) |
+`commons/config.py` is the single place where settings are read: use `config.get("section.key")` (or `config.require`), never `os.environ`. Priority: command line option > environment variable (empty = not set) > configuration file (TOML, `departure.toml.template`) > default. The file: `--config`, else `DEPARTURE_CONFIG`, else `departure.toml` in `%APPDATA%\departure` or `~/.config/departure`. Relative paths in it are relative to the file.
+
+`config.options(command)` adds `--config` and the options of the settings of `departure`, `departure-web` or `departure-server` (`Setting.commands`); `config.apply_options(kwargs)` applies them by copying them to the environment variables, so they reach the `--web-reload` subprocess of uvicorn and libraries reading the environment. `departure-server` applies its options before importing the back ends (`early_options`), since pysdl2 reads `PYSDL2_DLL_PATH` on import. Tests use an empty configuration file (`test/conftest.py`). To add a setting: an entry in `SETTINGS`, the template, `docs/index.md`.
+
+| Setting | Variable | Effect |
+|---|---|---|
+| `board.server` | `DEPARTURE_BOARD_SERVER` | Board server host (default `127.0.0.1`) |
+| `board.port` | `DEPARTURE_BOARD_PORT` | Board server port (default `50051`) |
+| `tfl.app_key` | `TFL_APP_KEY` | TfL API key |
+| `national_rail.token` | `LDB_TOKEN` | National Rail API token |
+| `idfm.api_key` | `IDFM_API_KEY` | Île-de-France Mobilités (PRIM) API key |
+| `ns.api_key` | `NS_API_KEY` | NS (Dutch railways) API key |
+| `flights.location` | `DEPARTURE_FLIGHTS_LOCATION` | Default location for flights |
+| `flights.nominatim_url` | `DEPARTURE_NOMINATIM_URL` | Nominatim server used to find places (default: the public one) |
+| `sncf.cache_dir` | `DEPARTURE_CACHE_DIR` | Where the SNCF timetable database is stored (default `~/.cache/departure`) |
+| `web.static_webroot` | `DEPARTURE_STATIC_WEBROOT` | Path to Vue build output for static serving |
+| `web.reload` | `UVICORN_RELOAD` | uvicorn reload: development only (in production, it leaves a process holding port 8000 if the console is closed) |
+| `server.sdl2_dll_path` | `PYSDL2_DLL_PATH` | `departure-server`, SDL2 back ends: directory of `SDL2.dll` |

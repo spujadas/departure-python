@@ -66,7 +66,7 @@ async def start_client(station_direction: StationDirection, request: Request):
             station_direction.station_id,
             station_direction.direction,
         )
-        commons.check_env_vars()
+        commons.check_settings()
     except commons.TflTubeException as e:
         logger.warning(str(e))
         return {"status": "error", "message": str(e)}

@@ -1,10 +1,9 @@
-import os
+from departure.commons import config
 
 
 class NationalRailException(Exception):
     pass
 
 
-def check_env_vars():
-    if "LDB_TOKEN" not in os.environ:
-        raise NationalRailException("missing env var LDB_TOKEN")
+def check_settings():
+    config.require("national_rail.token", NationalRailException)

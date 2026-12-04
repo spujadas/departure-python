@@ -1,7 +1,8 @@
-import os
 import logging
 
 import requests
+
+from departure.commons import config
 
 from .commons import IdfmException
 
@@ -11,7 +12,7 @@ _BASE_URL = "https://prim.iledefrance-mobilites.fr/marketplace"
 
 
 def _headers():
-    return {"apikey": os.environ.get("IDFM_API_KEY", "")}
+    return {"apikey": config.get("idfm.api_key") or ""}
 
 
 def _get(url, params=None):
