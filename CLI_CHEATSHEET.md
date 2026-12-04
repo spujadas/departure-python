@@ -7,18 +7,27 @@ pip install -e .
 departure --help
 ```
 
-## Environment variables
+## Settings
 
+Highest priority first: options of `departure` (before the operator) or `departure-web`, environment variables, the configuration file (`--config`, else `DEPARTURE_CONFIG`, else `departure.toml` in `%APPDATA%\departure` or `~/.config/departure`; see `departure.toml.template`).
 
-| Variable                 | Provider            | Where to get it                                                                           |
-| ------------------------ | ------------------- | ----------------------------------------------------------------------------------------- |
-| `TFL_APP_KEY`            | TfL Tube            | [api.tfl.gov.uk](https://api.tfl.gov.uk)                                                  |
-| `LDB_TOKEN`              | National Rail       | registration page no longer available (existing tokens still work)                        |
-| `NS_API_KEY`             | NS (Netherlands)    | [apiportal.ns.nl](https://apiportal.ns.nl)                                                |
-| `DEPARTURE_CACHE_DIR`    | SNCF (France)       | optional: where to store the timetable (default: `~/.cache/departure`); no API key needed |
-| `IDFM_API_KEY`           | IDFM (Paris region) | [prim.iledefrance-mobilites.fr](https://prim.iledefrance-mobilites.fr)                    |
-| `DEPARTURE_BOARD_SERVER` | board client        | host of the Go board server (default: `127.0.0.1`)                                        |
-| `DEPARTURE_BOARD_PORT`   | board client        | port of the Go board server (default: `50051`)                                            |
+```bash
+departure --config departure.toml --board-server 192.168.1.2 sncf board 87391003
+```
+
+| Setting                 | Environment variable         | Provider            | Where to get it                                                                           |
+| ----------------------- | ---------------------------- | ------------------- | ----------------------------------------------------------------------------------------- |
+| `tfl.app_key`           | `TFL_APP_KEY`                | TfL Tube            | [api.tfl.gov.uk](https://api.tfl.gov.uk)                                                  |
+| `national_rail.token`   | `LDB_TOKEN`                  | National Rail       | registration page no longer available (existing tokens still work)                        |
+| `ns.api_key`            | `NS_API_KEY`                 | NS (Netherlands)    | [apiportal.ns.nl](https://apiportal.ns.nl)                                                |
+| `sncf.cache_dir`        | `DEPARTURE_CACHE_DIR`        | SNCF (France)       | optional: where to store the timetable (default: `~/.cache/departure`); no API key needed |
+| `idfm.api_key`          | `IDFM_API_KEY`               | IDFM (Paris region) | [prim.iledefrance-mobilites.fr](https://prim.iledefrance-mobilites.fr)                    |
+| `flights.location`      | `DEPARTURE_FLIGHTS_LOCATION` | Flights             | optional: default location; no API key needed                                             |
+| `flights.nominatim_url` | `DEPARTURE_NOMINATIM_URL`    | Flights             | optional: Nominatim server (default: the public one)                                      |
+| `board.server`          | `DEPARTURE_BOARD_SERVER`     | board client        | host of the Go board server (default: `127.0.0.1`)                                        |
+| `board.port`            | `DEPARTURE_BOARD_PORT`       | board client        | port of the Go board server (default: `50051`)                                            |
+
+Options: the setting with dashes, e.g. `--tfl-app-key`, `--board-server`. See `departure --help`.
 
 
 ## General pattern
@@ -168,7 +177,7 @@ departure sncf board 87391003 [--layout 192] [--limit N] [--within-minutes N]
 
 ## Flights near a location — `flights`
 
-**Location:** airport code in capitals (`ORY`, `LFPO`), name of a place (`"Montmartre, Paris"`), or `latitude,longitude`. Default: `DEPARTURE_FLIGHTS_LOCATION`. `search` shows what a location matches (the first result is used). No API key.
+**Location:** airport code in capitals (`ORY`, `LFPO`), name of a place (`"Montmartre, Paris"`), or `latitude,longitude`. Default: the `flights.location` setting (`DEPARTURE_FLIGHTS_LOCATION`). `search` shows what a location matches (the first result is used). No API key.
 
 | Option                             | Description                                         |
 | ---------------------------------- | --------------------------------------------------- |
@@ -209,6 +218,9 @@ departure national-rail board PAD --limit 3 --within-minutes 30
 
 ```bash
 departure-web          # starts FastAPI server on http://localhost:8000
-                       # set DEPARTURE_STATIC_WEBROOT to serve the Vue UI too
+                       # set web.static_webroot to serve the Vue UI too
+departure-web --web-static-webroot ../departure-front-end/dist --no-web-reload
 ```
+
+`web.reload` (`UVICORN_RELOAD`, `--web-reload`) restarts the server when the code changes: development only. In production leave it off: with reload, the server runs in a second process, which keeps port 8000 if the console is closed instead of stopped with Ctrl+C.
 
