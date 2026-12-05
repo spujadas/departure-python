@@ -8,9 +8,6 @@ import click
 from departure.commons import config
 from departure.commons.log import init_logging
 
-# initialise logging
-init_logging()
-
 logger = logging.getLogger(__name__)
 
 
@@ -61,7 +58,10 @@ def apply_early_options(argv: list) -> None:
         )
         config.export("server.sdl2_dll_path")
     except config.ConfigException as e:
+        init_logging()
         logger.error("%s", e)
+    else:
+        init_logging()
 
 
 # find modules in namespace

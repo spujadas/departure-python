@@ -51,6 +51,11 @@ static_webroot = ""
 #   running (and keeps port 8000) if the console is closed instead of stopped with Ctrl+C.
 reload = false
 
+[log]
+# Logging level in the console: DEBUG (also lists the departures or flights at each
+# refresh), INFO (default), WARNING, ERROR or CRITICAL [DEPARTURE_LOG_LEVEL]
+level = "INFO"
+
 [server]
 # departure-server with an SDL2 back end: directory of SDL2.dll, if SDL2 isn't installed
 # [PYSDL2_DLL_PATH]

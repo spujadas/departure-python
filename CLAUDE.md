@@ -100,4 +100,5 @@ Wire format is WebSocket + MessagePack throughout. `board/messages.py` + `ViewMo
 | `sncf.cache_dir` | `DEPARTURE_CACHE_DIR` | Where the SNCF timetable database is stored (default `~/.cache/departure`) |
 | `web.static_webroot` | `DEPARTURE_STATIC_WEBROOT` | Path to Vue build output for static serving |
 | `web.reload` | `UVICORN_RELOAD` | uvicorn reload: development only (in production, it leaves a process holding port 8000 if the console is closed) |
+| `log.level` | `DEPARTURE_LOG_LEVEL` | Logging level of the `departure` logger (default `INFO`; `DEBUG` also logs the departures at each refresh). Set by `commons/log.init_logging()`, called once options are applied |
 | `server.sdl2_dll_path` | `PYSDL2_DLL_PATH` | `departure-server`, SDL2 back ends: directory of `SDL2.dll` |

@@ -1,3 +1,4 @@
+import logging
 import os
 
 import click
@@ -5,7 +6,7 @@ import pytest
 from click.testing import CliRunner
 
 from departure.cli import server
-from departure.commons import config
+from departure.commons import config, log
 
 CONFIG = """
 [tfl]
@@ -116,3 +117,58 @@ def test_server_early_options():
         "--config": "a.toml",
         "--server-sdl2-dll-path": "dlls",
     }
+
+
+def test_log_level(config_file, monkeypatch):
+    logger = logging.getLogger("departure")
+    monkeypatch.setattr(logger, "level", logger.level)  # restored after the test
+
+    log.init_logging()
+    assert logger.level == logging.INFO  # default
+
+    config_file.write_text('[log]\nlevel = "warning"\n', encoding="utf-8")
+    monkeypatch.setattr(config, "_file_cache", {})
+    log.init_logging()
+    assert logger.level == logging.WARNING
+
+    monkeypatch.setenv("DEPARTURE_LOG_LEVEL", "debug")
+    log.init_logging()
+    assert logger.level == logging.DEBUG
+    assert len([h for h in logger.handlers if h is log._console_handler]) == 1
+
+    monkeypatch.setenv("DEPARTURE_LOG_LEVEL", "loud")  # unknown: default
+    log.init_logging()
+    assert logger.level == logging.INFO
+
+
+def test_log_level_option(config_file):
+    seen = {}
+
+    @click.command()
+    @config.options(config.DEPARTURE)
+    def command(**kwargs):
+        config.apply_options(kwargs)
+        seen["level"] = config.get("log.level")
+
+    result = CliRunner().invoke(command, ["--log-level", "error"])
+    assert result.exit_code == 0, result.output
+    assert seen == {"level": "ERROR"}
+    result = CliRunner().invoke(command, ["--log-level", "loud"])
+    assert result.exit_code != 0
+
+
+def test_log_level_in_file(config_file):
+    config_file.write_text('[log]\nlevel = "loud"\n', encoding="utf-8")
+    with pytest.raises(config.ConfigException, match="log.level"):
+        config.get("log.level")
+
+
+def test_debug_output_only_if_logged():
+    logger = logging.getLogger("departure.test")
+    calls = []
+    logger.setLevel(logging.INFO)
+    log.log_function_stdout_to_debug(logger, calls.append, 1)
+    assert not calls
+    logger.setLevel(logging.DEBUG)
+    log.log_function_stdout_to_debug(logger, calls.append, 1)
+    assert calls == [1]

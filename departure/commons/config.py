@@ -35,6 +35,9 @@ DEPARTURE = "departure"
 WEB = "departure-web"
 SERVER = "departure-server"
 CLIENTS = (DEPARTURE, WEB)
+ALL_COMMANDS = (DEPARTURE, WEB, SERVER)
+
+LOG_LEVELS = ("DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL")
 
 
 class ConfigException(Exception):
@@ -50,6 +53,7 @@ class Setting:
     default: Any = None
     is_path: bool = False  # relative paths in the file are relative to the file
     is_flag: bool = False
+    choices: Optional[tuple] = None  # allowed values, case insensitive
 
     @property
     def option(self) -> str:
@@ -111,6 +115,15 @@ SETTINGS = {
             (WEB,),
             default=False,
             is_flag=True,
+        ),
+        Setting(
+            "log.level",
+            "DEPARTURE_LOG_LEVEL",
+            "Logging level: DEBUG (also the departures at each refresh), INFO, WARNING, "
+            "ERROR or CRITICAL [INFO].",
+            ALL_COMMANDS,
+            default="INFO",
+            choices=LOG_LEVELS,
         ),
         Setting(
             "server.sdl2_dll_path",
@@ -181,6 +194,10 @@ def read_file(path: pathlib.Path) -> dict:
             raise ConfigException(f"{name} in {path} must be a string or a number")
         else:
             value = str(value)
+            if setting.choices and value and value.upper() not in setting.choices:
+                raise ConfigException(
+                    f"{name} in {path} must be one of {', '.join(setting.choices)}"
+                )
             if setting.is_path and value:
                 value = str(path.parent / pathlib.Path(value).expanduser())
         values[name] = value
@@ -267,6 +284,11 @@ def options(command: str) -> Callable:
             function = click.option(
                 *decls,
                 f"setting_{setting.name.replace('.', '__')}",
+                type=(
+                    click.Choice(setting.choices, case_sensitive=False)
+                    if setting.choices
+                    else None
+                ),
                 default=None,
                 help=f"{setting.help} Env: {setting.env}.",
             )(function)

@@ -29,6 +29,8 @@ departure --config departure.toml --board-server 192.168.1.2 sncf board 87391003
 
 Options: the setting with dashes, e.g. `--tfl-app-key`, `--board-server`. See `departure --help`.
 
+Logging: `log.level` (`DEPARTURE_LOG_LEVEL`, `--log-level`), `INFO` by default. `DEBUG` also lists the departures or flights at each refresh, e.g. `departure --log-level debug flights board ORY`.
+
 
 ## General pattern
 

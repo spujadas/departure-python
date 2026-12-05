@@ -9,9 +9,6 @@ from departure.provider.idfm import cli as idfm
 from departure.provider.sncf import cli as sncf
 from departure.provider.tfl_tube import cli as tfl_tube
 
-# initialise logging
-init_logging()
-
 
 # CLI entry point
 @click.group()
@@ -25,6 +22,7 @@ def entry_point(**kwargs):
     variables, else the configuration file.
     """
     config.apply_options(kwargs)
+    init_logging()
 
 
 # add commands

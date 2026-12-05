@@ -67,6 +67,7 @@ The configuration file is the one given with `--config`, else the one in the `DE
 | `board.port` | `DEPARTURE_BOARD_PORT` | `--board-port` | Port of the board server, 50051 by default |
 | `web.static_webroot` | `DEPARTURE_STATIC_WEBROOT` | `--web-static-webroot` | `departure-web`: front end to serve (see *Web front end*) |
 | `web.reload` | `UVICORN_RELOAD` | `--web-reload` / `--no-web-reload` | `departure-web`: restart when the code changes (see *Web API server*) |
+| `log.level` | `DEPARTURE_LOG_LEVEL` | `--log-level` | Logging level in the console: `DEBUG` (also lists the departures or flights at each refresh), `INFO` by default, `WARNING`, `ERROR` or `CRITICAL` |
 | `server.sdl2_dll_path` | `PYSDL2_DLL_PATH` | `--server-sdl2-dll-path` | `departure-server`, SDL2 back ends: directory of `SDL2.dll`, if SDL2 isn't installed |
 
 To set an environment variable with the name `SOME_VAR` and the value `some_value`:
